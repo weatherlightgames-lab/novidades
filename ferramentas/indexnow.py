@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Avisa o Bing (e outros motores) por IndexNow das páginas que mudaram no último commit.
 
-Uso: python3 ferramentas/indexnow.py https://dominio.pt [REF_ANTERIOR]
+Uso: python3 ferramentas/indexnow.py https://dominio.pt [REF_ANTERIOR | tudo]
+- "tudo": envia todos os endereços do sitemap.xml (para a primeira vez).
 - Lê a chave do ficheiro <chave>.txt na raiz do repositório (tem de estar publicado no site).
 - Junta as páginas .html alteradas entre REF_ANTERIOR (por defeito HEAD~1) e HEAD.
 - Ignora ficheiros fora do site (ferramentas/, bot/, gerador/, .github/) e páginas de reencaminhamento.
@@ -14,6 +15,11 @@ raiz = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=Tr
 chaves = [f[:-4] for f in os.listdir(raiz) if re.fullmatch(r"[0-9a-f]{32}\.txt", f)]
 if not chaves: sys.exit("IndexNow: sem ficheiro de chave na raiz.")
 chave = chaves[0]
+if antes == "tudo":
+    urls = re.findall(r"<loc>([^<]+)</loc>", open(os.path.join(raiz, "sitemap.xml"), encoding="utf-8").read())[:10000]
+    dados = json.dumps({"host": base.split("//")[1], "key": chave, "keyLocation": f"{base}/{chave}.txt", "urlList": urls}).encode()
+    pedido = urllib.request.Request("https://api.indexnow.org/indexnow", data=dados, headers={"Content-Type": "application/json; charset=utf-8"})
+    with urllib.request.urlopen(pedido, timeout=30) as resp: print(f"IndexNow: {len(urls)} páginas do sitemap enviadas (HTTP {resp.status})."); sys.exit(0)
 r = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", antes, "HEAD", "--", "*.html"], capture_output=True, text=True, cwd=raiz)
 if r.returncode: print("IndexNow: diff falhou:", r.stderr.strip()); sys.exit(0)
 urls = []

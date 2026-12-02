@@ -1,0 +1,12 @@
+name: IndexNow (todas as páginas)
+# À mão: envia ao Bing (e outros motores) todas as páginas do sitemap. O bot já avisa sozinho das páginas que mudam.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ferramentas/indexnow.py https://novidades.weatherlightgames.pt tudo
