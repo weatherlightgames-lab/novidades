@@ -55,7 +55,7 @@ jobs:
             git add -A
             if ! git diff --cached --quiet; then
               git commit -qm "Novidades: $(date -u +%F\ %H:%M)"
-              for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && { python3 ferramentas/indexnow.py https://novidades.weatherlightgames.pt; break; }; sleep 5; done
             fi
           }
           passagem() {
