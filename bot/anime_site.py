@@ -184,7 +184,7 @@ def gerar(saida):
                         else f'<span class="eq-a sem" style="background:linear-gradient(135deg,{cor(f["id"])},#13232a)"><b>{html.escape(f["nome"])}</b></span>')
             tag, attr = ("a", f' href="/{f["id"]}/"') if f["id"] in por else ("div", "")
             cs.append(f'<{tag} class="anc eq"{attr}><span class="eq-im">{anime_im}</span>'
-                      f'<span class="anc-t"><small>{html.escape(p["pessoa"])} está a ver</small><strong>{html.escape(f["nome"])}</strong></span></{tag}>')
+                      f'<span class="anc-t"><small>{html.escape((p.get("artigo", "") + " " + p["pessoa"]).strip())} está a ver</small><strong>{html.escape(f["nome"])}</strong></span></{tag}>')
         equipa = f'<section class="sec"><h2>O que a equipa está a ver</h2><div class="equipa">{"".join(cs)}</div></section>'
     VISIVEIS = 9
     cartoes = [cartao_anime(fr[k], len(por[k]), site) for k in ativos]
