@@ -17,6 +17,7 @@ NOV = "https://novidades.weatherlightgames.pt"
 UTM = "utm_source=anime&utm_medium=site&utm_campaign=anime"
 CATS = ["Figuras", "Blind Boxes", "Peluches", "Model Kits", "Acessórios", "Outros"]
 SETS_POR_JOGO = {"one-piece": "One Piece Card Game", "pokemon": "Pokémon TCG", "digimon": "Digimon Card Game", "gundam": "Gundam Card Game"}
+MARCA_TCG = {"one-piece": "one-piece-card-game", "pokemon": "pokemon-tcg", "digimon": "digimon-card-game", "gundam": "gundam-card-game"}
 NOME_JOGO = {"one-piece": "One Piece Card Game", "pokemon": "Pokémon TCG", "digimon": "Digimon Card Game", "gundam": "Gundam Card Game"}
 
 
@@ -239,10 +240,17 @@ def gerar(saida):
         sabias = ""
         if f.get("tcg"):
             jn = NOME_JOGO.get(k, f["nome"] + " Card Game")
+            atual = sorted((x for x in P.SETS if x["jogo"] == SETS_POR_JOGO.get(k) and not P.set_futuro(x) and not P.set_anterior(x)),
+                           key=lambda x: x.get("lancamento", ""))
+            atual = atual[-1] if atual else None
+            marca = MARCA_TCG.get(k)
+            txt_set = (f' O set mais recente é o <a href="{NOV}/sets/{atual["slug"]}/"{P.NOVA}>{html.escape(P.set_nome(atual))}</a>.' if atual else "")
             sabias = (f'<section class="box sabias"><h2>Sabias que há um jogo de cartas colecionáveis de {html.escape(f["nome"])}?</h2>'
-                      f'<p class="m">Chama-se {html.escape(jn)} e joga-se todas as semanas na Weatherlight, em Évora, com eventos para quem está a começar.</p>'
+                      f'<p class="m">Chama-se {html.escape(jn)} e joga-se todas as semanas na Weatherlight, em Évora, com eventos para quem está a começar.{txt_set}</p>'
                       f'<p class="lks2"><a class="insc" href="https://eventos.weatherlightgames.pt/{f["tcg"]}/"{P.NOVA}>📅 Eventos de {html.escape(jn)}</a>'
-                      f'<a class="insc" href="{NOV}/tcg/"{P.NOVA}>🃏 Últimos lançamentos</a></p></section>')
+                      + (f'<a class="insc" href="{NOV}/sets/{atual["slug"]}/"{P.NOVA}>🆕 {html.escape(P.set_nome(atual))}</a>' if atual else "")
+                      + (f'<a class="insc" href="{P.loja_url(P.LOJA + "/brand/" + marca, UTM)}"{P.NOVA}>🛒 {html.escape(jn)} na loja</a>' if marca else "")
+                      + f'<a class="insc" href="{NOV}/tcg/"{P.NOVA}>🃏 Últimos lançamentos</a></p></section>')
         perguntas = [
             (f"Onde posso comprar produtos de {html.escape(f['nome'])} em Évora?",
              f"Na Weatherlight Games &amp; Collectibles, em Évora: na loja física ou na nossa <a href=\"{P.loja_url(P.LOJA + '/', UTM)}\"{P.NOVA}>loja online</a>, com envio para todo o país ou levantamento na loja."),
@@ -251,7 +259,7 @@ def gerar(saida):
             perguntas = perguntas + GUNDAM_FAQ
             corpo = (f'{gundam_corpo(lista)}\n<section class="box faq"><h2>Onde comprar</h2>{P.faq(perguntas[:1])}</section>\n'
                      f'<p class="ver"><a class="insc" href="/">← Todos os animes</a></p>')
-        else: corpo = (f'{filtros(lista)}\n<section class="sec"><div class="grid">{"".join(card(d) for d in lista)}</div></section>\n{sabias}\n'
+        else: corpo = ((sabias + "\n" if k == "pokemon" else "") + f'{filtros(lista)}\n<section class="sec"><div class="grid">{"".join(card(d) for d in lista)}</div></section>\n{"" if k == "pokemon" else sabias}\n'
                  f'<section class="box faq"><h2>Perguntas frequentes</h2>{P.faq(perguntas)}</section>\n{duvidas_html()}\n'
                  f'<p class="ver"><a class="insc" href="/">← Todos os animes</a></p>')
         desc = (f"{tipos_txt} de {f['nome']} na Weatherlight, loja de anime e colecionáveis em Évora (Alentejo, Portugal): "
