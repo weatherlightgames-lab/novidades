@@ -152,6 +152,44 @@ def catalogo_sets(atuais):
     if falta: print(f"Sets: {min(len(falta), 25)} produtos juntados ({len(falta)} em falta).")
 
 
+def catalogo_anime(atuais):
+    """Produtos de anime da loja (figuras, Blind Boxes, peluches, Model Kits…) para anime.weatherlightgames.pt.
+    Guarda bot/anime_produtos.json e publica /anime.json. Junta até 40 produtos novos por passagem e
+    volta a ler o stock de 20 dos mais antigos, para o site mostrar só o que está disponível."""
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    try: cfg = json.load(open(os.path.join(aqui, "anime.json")))
+    except (FileNotFoundError, ValueError): return
+    f = os.path.join(aqui, "anime_produtos.json")
+    try: cat = json.load(open(f))
+    except (FileNotFoundError, ValueError): cat = []
+    def franquia(texto):
+        return next((x["id"] for x in cfg["franquias"] if re.search(x["slug"], texto, re.I)), None)
+    exc = re.compile(cfg.get("excluir", "$^"), re.I)
+    por_url = {d["url"]: d for d in cat if d["url"] in atuais}
+    falta = sorted(u for u in atuais if u not in por_url and not exc.search(u.rsplit("/", 1)[-1]) and franquia(u.rsplit("/", 1)[-1]))
+    agora = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
+    for u in falta[:40]:
+        try:
+            d = dados_produto(u)
+            if not d.get("nome") or exc.search(d["nome"]): continue
+            d["franquia"] = franquia(u.rsplit("/", 1)[-1]) or next((x["id"] for x in cfg["franquias"] if re.search(x["rx"], d["nome"], re.I)), None)
+            d["data"] = d["lido"] = agora
+            por_url[u] = d
+        except Exception as e: print("Anime: falhou", u, e)
+    for d in sorted(por_url.values(), key=lambda d: d.get("lido", ""))[:20]:  # atualizar stock e preço dos mais antigos
+        try:
+            n = dados_produto(d["url"])
+            for k in ("preco", "stock", "imagem", "imagens", "nome"):
+                if n.get(k): d[k] = n[k]
+            d["lido"] = agora
+        except Exception as e: print("Anime: falhou", d["url"], e)
+    cat = sorted(por_url.values(), key=lambda d: d.get("data", ""), reverse=True)
+    json.dump(cat, open(f, "w"), ensure_ascii=False, indent=0)
+    raiz = os.path.dirname(aqui)
+    json.dump(cat, open(os.path.join(raiz, "anime.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    if falta: print(f"Anime: {min(len(falta), 40)} produtos juntados ({len(falta)} em falta).")
+
+
 def main():
     estado_f = sys.argv[1]
     webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
@@ -176,6 +214,8 @@ def main():
     sem_discord = os.environ.get("SEM_DISCORD", "").lower() in ("1", "true", "sim")
     try: catalogo_sets(atuais - set(novos))
     except Exception as e: print("Sets: falhou", e)
+    try: catalogo_anime(atuais)
+    except Exception as e: print("Anime: falhou", e)
     if novos:
         if not webhook and not sem_discord: sys.exit("Falta o segredo DISCORD_WEBHOOK.")
         ds = []
