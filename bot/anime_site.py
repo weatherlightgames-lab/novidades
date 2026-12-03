@@ -20,6 +20,30 @@ SETS_POR_JOGO = {"one-piece": "One Piece Card Game", "pokemon": "Pokémon TCG", 
 NOME_JOGO = {"one-piece": "One Piece Card Game", "pokemon": "Pokémon TCG", "digimon": "Digimon Card Game", "gundam": "Gundam Card Game"}
 
 
+# Perguntas sobre figuras (mesmas respostas do guia das Novidades e da Central de Ajuda)
+DUVIDAS = [
+    ("As figuras são oficiais?", "Sim. Todas as figuras da Weatherlight são produtos oficiais, licenciados e de fabricantes autorizados."),
+    ("Qual é a diferença entre uma Prize Figure e uma Scale Figure?",
+     "As Prize Figures foram criadas como prémio nas máquinas japonesas e têm ótima relação entre qualidade e preço, ideais para começar uma coleção. "
+     "As Scale Figures seguem uma escala definida (1/7, 1/8…), com mais detalhe e acabamentos mais elaborados."),
+    ("As figuras vêm montadas?", "A maioria chega praticamente pronta a expor. Às vezes basta encaixar a base ou pequenas peças, sem ferramentas nem cola."),
+    ("Como funcionam as Blind Boxes?",
+     "É uma caixa fechada: só descobres que figura te saiu depois de a abrir, e podem sair repetidas. Algumas coleções têm uma figura Secret, mais rara. "
+     "Vendemos as Blind Boxes seladas e não as abrimos, pesamos ou tentamos identificar antes da venda: a surpresa é igual para todos."),
+    ("Fazem pré-encomendas de figuras?", "Não fazemos pré-encomendas de figuras, mas se procuras uma em específico fala connosco: vemos se é possível encomendá-la."),
+]
+
+
+def duvidas_html():
+    return (f'<section class="box faq"><h2>Dúvidas sobre figuras e Blind Boxes?</h2>{P.faq(DUVIDAS)}'
+            f'<p class="lks2"><a class="insc" href="{NOV}/guia/#figuras"{P.NOVA}>📖 Guia: o que estou a comprar?</a>'
+            f'<a class="insc" href="{P.CA}"{P.NOVA}>❓ Central de Ajuda</a><a class="insc" href="{P.GL}"{P.NOVA}>🔤 Glossário</a></p></section>')
+
+
+def duvidas_ld(url):
+    return {"@type": "FAQPage", "url": url, "mainEntity": [{"@type": "Question", "name": p, "acceptedAnswer": {"@type": "Answer", "text": r}} for p, r in DUVIDAS]}
+
+
 def cor(fid):
     """Cor estável por anime (para os cartões sem imagem)."""
     h = int(hashlib.md5(fid.encode()).hexdigest()[:6], 16)
@@ -159,10 +183,9 @@ def gerar(saida):
         perguntas = [
             (f"Onde posso comprar produtos de {html.escape(f['nome'])} em Évora?",
              f"Na Weatherlight Games &amp; Collectibles, em Évora: na loja física ou na nossa <a href=\"{P.loja_url(P.LOJA + '/', UTM)}\"{P.NOVA}>loja online</a>, com envio para todo o país ou levantamento na loja."),
-            ("Os produtos são oficiais?", "Sim. Trabalhamos com distribuidores oficiais das marcas (Banpresto, Good Smile Company, Bandai e outras)."),
         ]
         corpo = (f'{filtros(lista)}\n<section class="sec"><div class="grid">{"".join(card(d) for d in lista)}</div></section>\n{sabias}\n'
-                 f'<section class="box faq"><h2>Perguntas frequentes</h2>{P.faq(perguntas)}</section>\n'
+                 f'<section class="box faq"><h2>Perguntas frequentes</h2>{P.faq(perguntas)}</section>\n{duvidas_html()}\n'
                  f'<p class="ver"><a class="insc" href="/">← Todos os animes</a></p>')
         desc = (f"{tipos_txt} de {f['nome']} na Weatherlight, loja de anime e colecionáveis em Évora (Alentejo, Portugal): "
                 f"{len(lista)} produto{'s' if len(lista) != 1 else ''} disponíve{'is' if len(lista) != 1 else 'l'} agora, na loja e online.")
@@ -171,7 +194,7 @@ def gerar(saida):
             "about": {"@id": ld_loja["@id"]}, "spatialCoverage": {"@type": "Place", "name": "Évora, Alentejo, Portugal"},
             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": P.produto_ld(d, ld_loja)} for i, d in enumerate(lista)]}},
             {"@type": "FAQPage", "url": url, "mainEntity": [{"@type": "Question", "name": re.sub("<[^>]+>", "", p).replace("&amp;", "&"),
-                                                             "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", r).replace("&amp;", "&")}} for p, r in perguntas]}]}
+                                                             "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", r).replace("&amp;", "&")}} for p, r in perguntas + DUVIDAS]}]}
         og = (BASE + im["src"]) if im.get("src") else next((P.quadrado(P.fotos(d)[0]) for d in lista if P.fotos(d)), "")
         escrever(saida, f"{k}/index.html", casca(f"{f['nome']} em Évora | Anime na Weatherlight", desc, url,
                  cab(h1, sub, f'<a href="/">Anime em Évora</a> › {html.escape(f["nome"])}', im.get("src"), im.get("foco", "50% 30%")), corpo, ld, og, js))
@@ -209,12 +232,12 @@ def gerar(saida):
     novos = sorted(disp, key=lambda d: d.get("data", ""), reverse=True)[:12]
     corpo = (f'{equipa}\n<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n'
              f'<section class="sec"><h2>Acabados de chegar</h2>{filtros(novos)}<div class="grid">{"".join(card(d) for d in novos)}</div>'
-             f'<p class="m small">Vê tudo o que chega à loja nas <a href="{NOV}/"{P.NOVA}>Novidades Weatherlight</a>.</p></section>')
+             f'<p class="m small">Vê tudo o que chega à loja nas <a href="{NOV}/"{P.NOVA}>Novidades Weatherlight</a>.</p></section>\n{duvidas_html()}')
     desc = ("Figuras, Blind Boxes e peluches de One Piece, Jujutsu Kaisen, Hatsune Miku e outros animes, na Weatherlight, "
             "loja de anime e colecionáveis em Évora (Alentejo, Portugal). Vê o que está disponível agora.")
     ld = {"@context": "https://schema.org", "@graph": [ld_loja, {
         "@type": "CollectionPage", "name": "Anime em Évora — Weatherlight", "url": BASE + "/", "inLanguage": "pt-PT", "about": {"@id": ld_loja["@id"]},
-        "hasPart": [{"@type": "CollectionPage", "name": f"{fr[k]['nome']} em Évora", "url": f"{BASE}/{k}/"} for k in ativos]}]}
+        "hasPart": [{"@type": "CollectionPage", "name": f"{fr[k]['nome']} em Évora", "url": f"{BASE}/{k}/"} for k in ativos]}, duvidas_ld(BASE + "/")]}
     escrever(saida, "index.html", casca("Anime em Évora | Figuras, Blind Boxes e peluches na Weatherlight", desc, BASE + "/",
              cab_home(ld_loja),
              corpo, ld, "", js))
