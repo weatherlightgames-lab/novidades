@@ -88,8 +88,8 @@
   {
    "id": "gundam",
    "nome": "Gundam",
-   "slug": "gundam|gunpla",
-   "rx": "Gundam|Gunpla",
+   "slug": "gundam|gunpla|^model-kit-(?:hg[a-z]*|mg|mgex|mgsd|rg|pg|eg|entry-grade|sd|re-100|full-mechanics|1-144|1-100|1-60)-(?!.*(?:ryuoumaru|hueckebein))",
+   "rx": "Gundam|Gunpla|\\b(?:HG[A-Z]*|MG|RG|PG|Entry Grade)\\b(?!.*(?:Ryuoumaru|Hueckebein))",
    "tcg": "gundam"
   },
   {

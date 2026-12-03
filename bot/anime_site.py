@@ -91,6 +91,62 @@ def filtros(lista):
             + '</div></div>')
 
 
+# ---- Gundam: página que junta tudo o que há de Gundam em Évora ----
+GRAUS = [
+    ("Entry Grade", r"\bentry grade\b|\beg\b", "1/144 · Ideal para começar: monta-se à mão, sem cola nem tinta."),
+    ("High Grade (HG)", r"\bhg[a-z]*\b", "1/144 · O mais popular: equilibra simplicidade e detalhe, com muita variedade de modelos."),
+    ("Real Grade (RG)", r"\brg\b", "1/144 · Mais detalhe no mesmo tamanho do HG, e mais exigente de montar."),
+    ("Master Grade (MG)", r"\bmg[a-z]*\b", "1/100 · Modelos maiores e mais complexos, com estrutura interna."),
+    ("Perfect Grade (PG)", r"\bpg\b", "1/60 · O topo da Bandai: enormes e cheios de detalhe."),
+    ("SD Gundam", r"\bsd\b|sdcs|sdex", "Versões pequenas e “cabeçudas”, rápidas e divertidas de montar."),
+]
+GUNDAM_FAQ = [
+    ("O que é Gunpla?", "São os Model Kits de Gundam (Gundam + Plastic Model), da Bandai. Na Weatherlight, em Évora, tens Entry Grade, High Grade, Real Grade e Master Grade."),
+    ("Qual é o melhor Gunpla para começar?", "Um Entry Grade (EG) ou um High Grade (HG). Têm instruções claras e montagem simples; alguns fazem-se em cerca de uma hora."),
+    ("Preciso de cola ou tinta para montar um Gunpla?", "Não. As peças encaixam por pressão (Snap-Fit). Para começar basta um alicate de corte (Nipper) e uma lima ou esponja abrasiva para as pequenas marcas."),
+    ("Onde posso jogar Gundam Card Game e Gundam Assemble em Évora?", "Na Weatherlight, em Évora, com eventos regulares e eventos especiais. As datas estão no nosso calendário de eventos."),
+]
+
+
+def grau(nome):
+    n = (nome or "").lower()
+    return next((g for g, rx, _ in GRAUS if re.search(rx, n)), "Outros Model Kits")
+
+
+def gundam_corpo(lista):
+    kits = [d for d in lista if d["tipo"] == "Model Kits"]
+    resto = [d for d in lista if d["tipo"] != "Model Kits"]
+    grupos = ""
+    for g, _, txt in GRAUS + [("Outros Model Kits", "", "Kits especiais, acessórios e outras escalas.")]:
+        gl = [d for d in kits if grau(d["nome"]) == g]
+        if gl:
+            grupos += (f'<section class="dia sec"><h3 class="gr">{g} <small>{len(gl)}</small></h3><p class="m gr-t">{txt}</p>'
+                       f'<div class="grid">{"".join(card(d) for d in gl)}</div></section>')
+    if resto:
+        grupos += f'<section class="dia sec"><h3 class="gr">Figuras e outros produtos</h3><div class="grid">{"".join(card(d) for d in resto)}</div></section>'
+    ev = "https://eventos.weatherlightgames.pt"
+    loja = lambda c: P.loja_url(f"{P.LOJA}/category/{c}", UTM)
+    indice = ('<nav class="gnav"><a href="#gunpla">🤖 Gunpla</a><a href="#cartas">🃏 Gundam Card Game</a>'
+              '<a href="#assemble">⚔️ Gundam Assemble</a><a href="#perguntas">❓ Perguntas</a></nav>')
+    gunpla = (f'<h2 id="gunpla" class="gh">Gunpla em Évora</h2>'
+              f'<p class="m">Os Model Kits de Gundam disponíveis agora na Weatherlight, organizados por grau. '
+              f'Não sabes por onde começar? Vê o <a href="{NOV}/guia/#modelkits"{P.NOVA}>guia de Model Kits</a> ou fala connosco na loja.</p>'
+              f'{filtros(lista)}{grupos}')
+    cartas = (f'<section class="box sabias" id="cartas"><h2>Gundam Card Game em Évora</h2>'
+              f'<p class="m">O jogo de cartas colecionáveis de Gundam joga-se todas as semanas na Weatherlight, com eventos regulares, Release Events '
+              f'e eventos para quem está a começar. O set mais recente é o <a href="{NOV}/sets/gd06/"{P.NOVA}>GD06 Stardust Trails</a>.</p>'
+              f'<p class="lks2"><a class="insc" href="{ev}/gundam/"{P.NOVA}>📅 Eventos de Gundam Card Game</a>'
+              f'<a class="insc" href="{NOV}/sets/gd06/"{P.NOVA}>🆕 GD06 Stardust Trails</a>'
+              f'<a class="insc" href="{loja("gundam-card-game-booster-displays")}"{P.NOVA}>🛒 Cartas na loja</a></p></section>')
+    assemble = (f'<section class="box sabias" id="assemble"><h2>Gundam Assemble em Évora</h2>'
+                f'<p class="m">O jogo de miniaturas de Gundam da Bandai, mais pequeno e rápido do que os outros jogos de miniaturas. '
+                f'Cada jogador monta um Squad de 3 Mobile Suits e 9 Tactics Cards. Na Weatherlight há Demo Events para aprender a jogar e Friendly Battles.</p>'
+                f'<p class="lks2"><a class="insc" href="{ev}/gundam-assemble/"{P.NOVA}>📅 Eventos de Gundam Assemble</a>'
+                f'<a class="insc" href="{loja("gundam-assemble")}"{P.NOVA}>🛒 Gundam Assemble na loja</a></p></section>')
+    faq = f'<section class="box faq" id="perguntas"><h2>Perguntas frequentes sobre Gundam</h2>{P.faq(GUNDAM_FAQ)}</section>'
+    return f'{indice}\n{gunpla}\n{cartas}\n{assemble}\n{faq}'
+
+
 def cartao_anime(f, n, site, href=True, rodape=None):
     im = site.get("imagens", {}).get(f["id"], {})
     fundo = (f'background-image:url({im["src"]});background-position:{im.get("foco", "50% 30%")}' if im.get("src")
@@ -122,7 +178,9 @@ CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5re
        ""
        ".eq-im{display:grid;height:5rem}.eq-p,.eq-a{background-size:cover;background-repeat:no-repeat;background-position:50% 30%}"
        ".eq-a.sem{display:grid;place-items:center}.eq-a.sem b{color:#eef3f3;font-weight:500;font-size:.85rem;text-transform:uppercase;text-align:center;padding:0 .6rem}"
-       ".eq .anc-t small{font-size:.75rem}")
+       ".eq .anc-t small{font-size:.75rem}"
+       ".gnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.6rem}.gnav a{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.35rem .8rem;text-decoration:none;color:inherit;font-size:.85rem}.gnav a:hover{border-color:var(--sea-2)}"
+       ".gh{margin:0 0 .4rem}.gr{font-weight:500;font-size:1.05rem;margin:0 0 .15rem}.gr small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.3rem}.gr-t{margin:0 0 .7rem;font-size:.85rem}")
 
 
 def casca(titulo, desc, url, cab, corpo, ld, og="", js=""):
@@ -188,7 +246,11 @@ def gerar(saida):
             (f"Onde posso comprar produtos de {html.escape(f['nome'])} em Évora?",
              f"Na Weatherlight Games &amp; Collectibles, em Évora: na loja física ou na nossa <a href=\"{P.loja_url(P.LOJA + '/', UTM)}\"{P.NOVA}>loja online</a>, com envio para todo o país ou levantamento na loja."),
         ]
-        corpo = (f'{filtros(lista)}\n<section class="sec"><div class="grid">{"".join(card(d) for d in lista)}</div></section>\n{sabias}\n'
+        if k == "gundam":
+            perguntas = perguntas + GUNDAM_FAQ
+            corpo = (f'{gundam_corpo(lista)}\n<section class="box faq"><h2>Onde comprar</h2>{P.faq(perguntas[:1])}</section>\n'
+                     f'<p class="ver"><a class="insc" href="/">← Todos os animes</a></p>')
+        else: corpo = (f'{filtros(lista)}\n<section class="sec"><div class="grid">{"".join(card(d) for d in lista)}</div></section>\n{sabias}\n'
                  f'<section class="box faq"><h2>Perguntas frequentes</h2>{P.faq(perguntas)}</section>\n{duvidas_html()}\n'
                  f'<p class="ver"><a class="insc" href="/">← Todos os animes</a></p>')
         desc = (f"{tipos_txt} de {f['nome']} na Weatherlight, loja de anime e colecionáveis em Évora (Alentejo, Portugal): "
@@ -198,9 +260,14 @@ def gerar(saida):
             "about": {"@id": ld_loja["@id"]}, "spatialCoverage": {"@type": "Place", "name": "Évora, Alentejo, Portugal"},
             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": P.produto_ld(d, ld_loja)} for i, d in enumerate(lista)]}},
             {"@type": "FAQPage", "url": url, "mainEntity": [{"@type": "Question", "name": re.sub("<[^>]+>", "", p).replace("&amp;", "&"),
-                                                             "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", r).replace("&amp;", "&")}} for p, r in perguntas + DUVIDAS]}]}
+                                                             "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", r).replace("&amp;", "&")}} for p, r in perguntas + ([] if k == "gundam" else DUVIDAS)]}]}
         og = (BASE + im["src"]) if im.get("src") else next((P.quadrado(P.fotos(d)[0]) for d in lista if P.fotos(d)), "")
-        escrever(saida, f"{k}/index.html", casca(f"{f['nome']} em Évora | Anime na Weatherlight", desc, url,
+        if k == "gundam":
+            sub = "Gunpla, Gundam Card Game e Gundam Assemble na Weatherlight, em Évora"
+            desc = (f"Tudo de Gundam em Évora: {len(lista)} produtos disponíveis (Gunpla HG, RG, MG, Entry Grade e mais), "
+                    "Gundam Card Game e Gundam Assemble com eventos na Weatherlight, loja de hobby em Évora, no Alentejo.")
+        titulo = "Gundam em Évora | Gunpla, Gundam Card Game e Gundam Assemble" if k == "gundam" else f"{f['nome']} em Évora | Anime na Weatherlight"
+        escrever(saida, f"{k}/index.html", casca(titulo, desc, url,
                  cab(h1, sub, f'<a href="/">Anime em Évora</a> › {html.escape(f["nome"])}', im.get("src"), im.get("foco", "50% 30%")), corpo, ld, og, js))
         urls.append(url)
 
