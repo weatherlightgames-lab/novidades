@@ -1,5 +1,715 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/mini-figura-re-ment-jojo-s-bizarre-adventure-on-desk-desktop-figure-6-cm",
+"nome": "Mini Figura Re-Ment: JoJo’s Bizarre Adventure - on DESK Desktop Figure (6 cm)",
+"preco": 13.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/5ffe965-191953-20_mini-figura-re-ment-jojos-bizarre-adventure-on-desk-desktop-figure-6-cm_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/5ffe965-191953-20_mini-figura-re-ment-jojos-bizarre-adventure-on-desk-desktop-figure-6-cm_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f383b5c-191956-20_mini-figura-re-ment-jojos-bizarre-adventure-on-desk-desktop-figure-6-cm_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2884ff9-191959-20_mini-figura-re-ment-jojos-bizarre-adventure-on-desk-desktop-figure-6-cm_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/fa76edf-192002-20_mini-figura-re-ment-jojos-bizarre-adventure-on-desk-desktop-figure-6-cm_d.jpg"
+],
+"marca": "Re-Ment",
+"gtin": "4521121700342",
+"stock": "InStock",
+"franquia": "jojo",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/mini-figura-re-ment-jojo-s-bizarre-adventure-stardust-crusaders-stand-on-desk-destiny-part-3-6-cm",
+"nome": "Mini Figura Re-Ment: JoJo's Bizarre Adventure: Stardust Crusaders - STAND on DESK - Destiny - Part 3 (6 cm)",
+"preco": 13.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/5fe0a98-093649-35_jojos-bizarre-adventure-desktop-figures-stardust-crusaders-part-3-blind-box_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/5fe0a98-093649-35_jojos-bizarre-adventure-desktop-figures-stardust-crusaders-part-3-blind-box_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c473858-093645-35_jojos-bizarre-adventure-desktop-figures-stardust-crusaders-part-3-blind-box_b.jpg"
+],
+"marca": "Re-Ment",
+"gtin": "4521121700755",
+"stock": "InStock",
+"franquia": "jojo",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/mini-figura-stasto-chainsaw-man-gashapon-capsule-onemutan-5-cm",
+"nome": "Mini Figura Stasto: Chainsaw Man - Gashapon Capsule - Onemutan (5 cm)",
+"preco": 5.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/06fba8c-182440-08_mini-figura-stasto-chainsaw-man-gashapon-capsule-onemutan-5-cm_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/06fba8c-182440-08_mini-figura-stasto-chainsaw-man-gashapon-capsule-onemutan-5-cm_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/84cf9b6-182447-08_mini-figura-stasto-chainsaw-man-gashapon-capsule-onemutan-5-cm_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/fb420c3-182501-08_mini-figura-stasto-chainsaw-man-gashapon-capsule-onemutan-5-cm_d.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/76319a7-182453-08_mini-figura-stasto-chainsaw-man-gashapon-capsule-onemutan-5-cm_c.jpg"
+],
+"marca": null,
+"gtin": "4589675718589",
+"stock": "InStock",
+"franquia": "chainsaw-man",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/mini-figura-stasto-dandadan-gashapon-capsule-onemutan-vol-2-5-cm",
+"nome": "Mini Figura Stasto: Dandadan - Gashapon Capsule - Onemutan vol 2 (5 cm)",
+"preco": 5.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/72efb6d-163203-22_mini-figura-stasto-dandadan-gashapon-capsule-onemutan-vol-2-5-cm_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/72efb6d-163203-22_mini-figura-stasto-dandadan-gashapon-capsule-onemutan-vol-2-5-cm_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/fa1ffd4-163206-22_mini-figura-stasto-dandadan-gashapon-capsule-onemutan-vol-2-5-cm_b.jpg"
+],
+"marca": null,
+"gtin": "4589675717384",
+"stock": "InStock",
+"franquia": "dandadan",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/mini-figura-stasto-jujutsu-kaisen-culling-game-gashapon-capsule-onemutan-5-cm",
+"nome": "Mini Figura Stasto: Jujutsu Kaisen: Culling Game - Gashapon Capsule - Onemutan (5 cm)",
+"preco": 5.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/082bcc1-181621-07_mini-figura-stasto-jujutsu-kaisen-culling-game-gashapon-capsule-onemutan-5-cm_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/082bcc1-181621-07_mini-figura-stasto-jujutsu-kaisen-culling-game-gashapon-capsule-onemutan-5-cm_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9297ddc-181357-07_mini-figura-stasto-jujutsu-kaisen-culling-game-gashapon-capsule-onemutan-5-cm_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2f9b892-181403-07_mini-figura-stasto-jujutsu-kaisen-culling-game-gashapon-capsule-onemutan-5-cm_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/42ac67b-181413-07_mini-figura-stasto-jujutsu-kaisen-culling-game-gashapon-capsule-onemutan-5-cm_d.jpg"
+],
+"marca": null,
+"gtin": "4589675718534",
+"stock": "InStock",
+"franquia": "jujutsu-kaisen",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/mini-figura-yume-jujutsu-kaisen-bobble-hero-bobble-head-6-cm",
+"nome": "Mini Figura Yume: Jujutsu Kaisen - Bobble Hero Bobble-Head (6 cm)",
+"preco": 8.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/888fde9-194016-315_mini-figura-yume-jujutsu-kaisen-bobble-hero-bobble-head-6-cm_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/888fde9-194016-315_mini-figura-yume-jujutsu-kaisen-bobble-hero-bobble-head-6-cm_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/90d0b34-194013-315_mini-figura-yume-jujutsu-kaisen-bobble-hero-bobble-head-6-cm_b.jpg"
+],
+"marca": "YuMe",
+"gtin": "4895217512004",
+"stock": "InStock",
+"franquia": "jujutsu-kaisen",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/mini-figura-yume-palverse-oshi-no-ko-9-cm",
+"nome": "Mini Figura YuMe: PalVerse - Oshi no Ko (9 cm)",
+"preco": 14.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/104c85f-142814-11_mini-figura-yume-palverse-oshi-no-ko-9-cm_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/104c85f-142814-11_mini-figura-yume-palverse-oshi-no-ko-9-cm_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/10518b1-142818-11_mini-figura-yume-palverse-oshi-no-ko-9-cm_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/e4e10ed-142822-11_mini-figura-yume-palverse-oshi-no-ko-9-cm_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/53d224e-142826-11_mini-figura-yume-palverse-oshi-no-ko-9-cm_d.jpg"
+],
+"marca": "YuMe",
+"gtin": "4895217518303",
+"stock": "InStock",
+"franquia": "oshi-no-ko",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-1-144-rx-78f00-e-gundam-ex-001-g-l-r-s-s-feather-unit",
+"nome": "Model Kit: 1/144 RX-78F00/E Gundam (EX-001 G.L.R.S.S. Feather Unit)",
+"preco": 41.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/ded854e-121051-158_model-kit-1144-rx-78f00e-gundam-ex-001-glrss-feather-unit_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/ded854e-121051-158_model-kit-1144-rx-78f00e-gundam-ex-001-glrss-feather-unit_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d7084f6-121055-158_model-kit-1144-rx-78f00e-gundam-ex-001-glrss-feather-unit_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b0b17c4-121059-158_model-kit-1144-rx-78f00e-gundam-ex-001-glrss-feather-unit_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/79e4315-121102-158_model-kit-1144-rx-78f00e-gundam-ex-001-glrss-feather-unit_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102735836",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-digimon-figure-rise-standard-amplified-beelzemon",
+"nome": "Model Kit Bandai: Digimon - Figure-Rise Standard Amplified - Beelzemon",
+"preco": 59.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1f6f429-201041-155_model-kit-bandai-digimon-figure-rise-standard-amplified-beelzemon_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1f6f429-201041-155_model-kit-bandai-digimon-figure-rise-standard-amplified-beelzemon_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d553fae-201046-155_model-kit-bandai-digimon-figure-rise-standard-amplified-beelzemon_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/865f00a-201050-155_model-kit-bandai-digimon-figure-rise-standard-amplified-beelzemon_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4a35165-201054-155_model-kit-bandai-digimon-figure-rise-standard-amplified-beelzemon_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102620804",
+"stock": "OutOfStock",
+"franquia": "digimon",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-digimon-figure-rise-standard-magnamon",
+"nome": "Model Kit Bandai: Digimon - Figure-Rise Standard - Magnamon",
+"preco": 32.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7059bb5-105539-52_model-kit-bandai-digimon-figure-rise-standard-magnamon_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7059bb5-105539-52_model-kit-bandai-digimon-figure-rise-standard-magnamon_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/70099c5-105534-52_model-kit-bandai-digimon-figure-rise-standard-magnamon_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c12b8c2-105530-52_model-kit-bandai-digimon-figure-rise-standard-magnamon_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3558752-105526-52_model-kit-bandai-digimon-figure-rise-standard-magnamon_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102621764",
+"stock": "OutOfStock",
+"franquia": "digimon",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-chopper-robo-super-2-and-3-heavy-armor-and-horn-dozer",
+"nome": "Model Kit Bandai: One Piece - Chopper Robo Super 2&3 (Heavy Armor & Horn Dozer)",
+"preco": 22.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d5cf2b2-125614-173_model-kit-bandai-one-piece-chopper-robo-super-23-heavy-armor-horn-dozer_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d5cf2b2-125614-173_model-kit-bandai-one-piece-chopper-robo-super-23-heavy-armor-horn-dozer_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2b660c0-125618-173_model-kit-bandai-one-piece-chopper-robo-super-23-heavy-armor-horn-dozer_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3dd4ba8-125622-173_model-kit-bandai-one-piece-chopper-robo-super-23-heavy-armor-horn-dozer_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f671a92-125625-173_model-kit-bandai-one-piece-chopper-robo-super-23-heavy-armor-horn-dozer_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102699053",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-chopper-robo-super-4-and-5-kung-fu-tracer-and-walk-hopper",
+"nome": "Model Kit Bandai: One Piece - Chopper Robo Super 4&5 (Kung Fu Tracer & Walk Hopper)",
+"preco": 22.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c5dc1c9-130359-174_model-kit-bandai-one-piece-chopper-robo-super-45-kung-fu-tracer-walk-hopper_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c5dc1c9-130359-174_model-kit-bandai-one-piece-chopper-robo-super-45-kung-fu-tracer-walk-hopper_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d19fb5c-130402-174_model-kit-bandai-one-piece-chopper-robo-super-45-kung-fu-tracer-walk-hopper_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1815f5c-130405-174_model-kit-bandai-one-piece-chopper-robo-super-45-kung-fu-tracer-walk-hopper_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/deec94c-130408-174_model-kit-bandai-one-piece-chopper-robo-super-45-kung-fu-tracer-walk-hopper_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102699060",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-ark-maxim",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Ark Maxim",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1792769-200446-36_model-kit-bandai-one-piece-grand-ship-collection-ark-maxim_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1792769-200446-36_model-kit-bandai-one-piece-grand-ship-collection-ark-maxim_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/08d51ef-200440-36_model-kit-bandai-one-piece-grand-ship-collection-ark-maxim_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/fbf565e-200435-36_model-kit-bandai-one-piece-grand-ship-collection-ark-maxim_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/173aa5d-200427-36_model-kit-bandai-one-piece-grand-ship-collection-ark-maxim_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102574305",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-baratie",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Baratie",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c72bf7c-174758-18_model-kit-bandai-one-piece-grand-ship-collection-baratie_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c72bf7c-174758-18_model-kit-bandai-one-piece-grand-ship-collection-baratie_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/e5a8a8b-174757-18_model-kit-bandai-one-piece-grand-ship-collection-baratie_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b575f35-174755-18_model-kit-bandai-one-piece-grand-ship-collection-baratie_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/84f7d12-174753-18_model-kit-bandai-one-piece-grand-ship-collection-baratie_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102574251",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-dragon-s-ship",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Dragon's Ship",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/082e845-194214-35_model-kit-bandai-one-piece-grand-ship-collection-dragons-ship_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/082e845-194214-35_model-kit-bandai-one-piece-grand-ship-collection-dragons-ship_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/75926bd-194209-35_model-kit-bandai-one-piece-grand-ship-collection-dragons-ship_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/aebb46b-194204-35_model-kit-bandai-one-piece-grand-ship-collection-dragons-ship_c.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102574244",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-garp-s-ship",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Garp's Ship",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3600774-190533-22_model-kit-bandai-one-piece-grand-ship-collection-garps-ship_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3600774-190533-22_model-kit-bandai-one-piece-grand-ship-collection-garps-ship_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d40024d-190531-22_model-kit-bandai-one-piece-grand-ship-collection-garps-ship_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3e1ec41-190530-22_model-kit-bandai-one-piece-grand-ship-collection-garps-ship_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/960d518-190528-22_model-kit-bandai-one-piece-grand-ship-collection-garps-ship_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102574237",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-going-merry",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Going Merry",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/604082c-154602-02_model-kit-bandai-one-piece-grand-ship-collection-going-merry_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/604082c-154602-02_model-kit-bandai-one-piece-grand-ship-collection-going-merry_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7efb619-154601-02_model-kit-bandai-one-piece-grand-ship-collection-going-merry_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8b2274f-154559-02_model-kit-bandai-one-piece-grand-ship-collection-going-merry_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1b1122c-154558-02_model-kit-bandai-one-piece-grand-ship-collection-going-merry_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102639448",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-going-merry-a-netflix-series-one-piece",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Going Merry - A Netflix Series: One Piece",
+"preco": 29.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7400699-185818-137_model-kit-bandai-one-piece-grand-ship-collection-going-merry-a-netflix-series-one-piece_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7400699-185818-137_model-kit-bandai-one-piece-grand-ship-collection-going-merry-a-netflix-series-one-piece_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c9e0488-185823-137_model-kit-bandai-one-piece-grand-ship-collection-going-merry-a-netflix-series-one-piece_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/067b274-185828-137_model-kit-bandai-one-piece-grand-ship-collection-going-merry-a-netflix-series-one-piece_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/834515a-185834-137_model-kit-bandai-one-piece-grand-ship-collection-going-merry-a-netflix-series-one-piece_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102699046",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-kuja-pirates-ship",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Kuja Pirates Ship",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4dc2361-175249-20_model-kit-bandai-one-piece-grand-ship-collection-kuja-pirates-ship_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4dc2361-175249-20_model-kit-bandai-one-piece-grand-ship-collection-kuja-pirates-ship_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/51f1dc2-175247-20_model-kit-bandai-one-piece-grand-ship-collection-kuja-pirates-ship_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/669ce56-175246-20_model-kit-bandai-one-piece-grand-ship-collection-kuja-pirates-ship_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/efae76d-175244-20_model-kit-bandai-one-piece-grand-ship-collection-kuja-pirates-ship_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102556189",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-marine-ship",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Marine Ship",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1f13c8c-155257-03_model-kit-bandai-one-piece-grand-ship-collection-marine-ship_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1f13c8c-155257-03_model-kit-bandai-one-piece-grand-ship-collection-marine-ship_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d46ceb5-155256-03_model-kit-bandai-one-piece-grand-ship-collection-marine-ship_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/5a7dc2d-155254-03_model-kit-bandai-one-piece-grand-ship-collection-marine-ship_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4e3ccaf-155252-03_model-kit-bandai-one-piece-grand-ship-collection-marine-ship_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102556196",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-moby-dick",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Moby Dick",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6b2e735-175011-19_model-kit-bandai-one-piece-grand-ship-collection-moby-dick_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6b2e735-175011-19_model-kit-bandai-one-piece-grand-ship-collection-moby-dick_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/0ab7cb8-175009-19_model-kit-bandai-one-piece-grand-ship-collection-moby-dick_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/67ed22e-175008-19_model-kit-bandai-one-piece-grand-ship-collection-moby-dick_c.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102574299",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-oro-jackson",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Oro Jackson",
+"preco": 29.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a664006-212602-37_model-kit-bandai-one-piece-grand-ship-collection-oro-jackson_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a664006-212602-37_model-kit-bandai-one-piece-grand-ship-collection-oro-jackson_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c11f085-212557-37_model-kit-bandai-one-piece-grand-ship-collection-oro-jackson_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/395e652-212552-37_model-kit-bandai-one-piece-grand-ship-collection-oro-jackson_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d121c7b-212547-37_model-kit-bandai-one-piece-grand-ship-collection-oro-jackson_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102640222",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-queen-mama-chanter",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Queen Mama Chanter",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f1282c2-183112-21_model-kit-bandai-one-piece-grand-ship-collection-queen-mama-chanter_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f1282c2-183112-21_model-kit-bandai-one-piece-grand-ship-collection-queen-mama-chanter_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d076f15-183110-21_model-kit-bandai-one-piece-grand-ship-collection-queen-mama-chanter_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/12fbd3b-183108-21_model-kit-bandai-one-piece-grand-ship-collection-queen-mama-chanter_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/59b2c74-183107-21_model-kit-bandai-one-piece-grand-ship-collection-queen-mama-chanter_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102580108",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-red-force",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Red Force",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1558527-174454-17_model-kit-bandai-one-piece-grand-ship-collection-red-force_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1558527-174454-17_model-kit-bandai-one-piece-grand-ship-collection-red-force_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/523ea49-174452-17_model-kit-bandai-one-piece-grand-ship-collection-red-force_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/466a5b5-174451-17_model-kit-bandai-one-piece-grand-ship-collection-red-force_c.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102574282",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-spade-pirates-ship",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Spade Pirates' Ship",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2a5d9ac-181146-68_model-kit-bandai-one-piece-grand-ship-collection-spade-pirates_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2a5d9ac-181146-68_model-kit-bandai-one-piece-grand-ship-collection-spade-pirates_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/53ca8e2-181141-68_model-kit-bandai-one-piece-grand-ship-collection-spade-pirates_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/29d7203-181135-68_model-kit-bandai-one-piece-grand-ship-collection-spade-pirates_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7ecf9ab-181128-68_model-kit-bandai-one-piece-grand-ship-collection-spade-pirates_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102557223",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Thousand Sunny",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/556276a-154001-01_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/556276a-154001-01_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/410b296-153959-01_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7d7f109-153958-01_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/653e877-153956-01_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102574268",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny-flying-model",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Thousand Sunny (Flying Model)",
+"preco": 29.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/cb7c544-213532-38_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny-flying-model_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/cb7c544-213532-38_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny-flying-model_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/697f76c-213521-38_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny-flying-model_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/de6eda5-213517-38_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny-flying-model_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/73a11b9-213511-38_model-kit-bandai-one-piece-grand-ship-collection-thousand-sunny-flying-model_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102577948",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-bandai-one-piece-grand-ship-collection-trafalgar-law-s-submarine",
+"nome": "Model Kit Bandai: One Piece - Grand Ship Collection - Trafalgar Law's Submarine",
+"preco": 23.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/080bc55-190929-23_model-kit-bandai-one-piece-grand-ship-collection-trafalgar-laws-submarine_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/080bc55-190929-23_model-kit-bandai-one-piece-grand-ship-collection-trafalgar-laws-submarine_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2ad97e7-190927-23_model-kit-bandai-one-piece-grand-ship-collection-trafalgar-laws-submarine_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/ec61dd0-190925-23_model-kit-bandai-one-piece-grand-ship-collection-trafalgar-laws-submarine_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/517d114-190924-23_model-kit-bandai-one-piece-grand-ship-collection-trafalgar-laws-submarine_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102574220",
+"stock": "InStock",
+"franquia": "one-piece",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-entry-grade-1-144-rx-78-2-gundam",
+"nome": "Model Kit: Entry Grade 1/144 RX-78-2 Gundam",
+"preco": 9.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8176aa1-145404-09_model-kit-hgce-1144-destiny-gundam_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8176aa1-145404-09_model-kit-hgce-1144-destiny-gundam_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/472a96a-145403-09_model-kit-hgce-1144-destiny-gundam_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/36c81d0-145401-09_model-kit-hgce-1144-destiny-gundam_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/50fd623-145359-09_model-kit-hgce-1144-destiny-gundam_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102610645",
+"stock": "OutOfStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-entry-grade-1-144-strike-gundam",
+"nome": "Model Kit: Entry Grade 1/144 Strike Gundam",
+"preco": 9.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/fd51dae-145846-10_model-kit-entry-grade-1144-strike-gundam_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/fd51dae-145846-10_model-kit-entry-grade-1144-strike-gundam_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4823ce4-145844-10_model-kit-entry-grade-1144-strike-gundam_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/dec597f-145843-10_model-kit-entry-grade-1144-strike-gundam_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4622e89-145841-10_model-kit-entry-grade-1144-strike-gundam_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102634917",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-entry-grade-1-144-wing-gundam",
+"nome": "Model Kit: Entry Grade 1/144 Wing Gundam",
+"preco": 12.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/88123ac-143936-143_model-kit-entry-grade-1144-wing-gundam_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/88123ac-143936-143_model-kit-entry-grade-1144-wing-gundam_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/07b6f75-143941-143_model-kit-entry-grade-1144-wing-gundam_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/005ec3e-143946-143_model-kit-entry-grade-1144-wing-gundam_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/86ccfd0-143950-143_model-kit-entry-grade-1144-wing-gundam_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102687067",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-00-gundam",
+"nome": "Model Kit: HG 1/144 00 Gundam",
+"preco": 15.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8d566f8-112026-76_model-kit-hg-1144-00-gundam_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8d566f8-112026-76_model-kit-hg-1144-00-gundam_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b04e7f3-112021-76_model-kit-hg-1144-00-gundam_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/db729e3-112016-76_model-kit-hg-1144-00-gundam_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b93ee3e-112013-76_model-kit-hg-1144-00-gundam_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102592347",
+"stock": "OutOfStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-altron-gundam",
+"nome": "Model Kit: HG 1/144 Altron Gundam",
+"preco": 30.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/76dd542-200656-66_model-kit-hgac-1144-xxxg-01s2-altron-gundam_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/76dd542-200656-66_model-kit-hgac-1144-xxxg-01s2-altron-gundam_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/70191d5-200651-66_model-kit-hgac-1144-xxxg-01s2-altron-gundam_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/28c0105-200647-66_model-kit-hgac-1144-xxxg-01s2-altron-gundam_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f142cc5-200641-66_model-kit-hgac-1144-xxxg-01s2-altron-gundam_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102688385",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-aerial",
+"nome": "Model Kit: HG 1/144 Gundam Aerial",
+"preco": 19.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4988afb-173217-85_model-kit-hg-1144-gundam-aerial_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4988afb-173217-85_model-kit-hg-1144-gundam-aerial_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/48a6892-173213-85_model-kit-hg-1144-gundam-aerial_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/313efc9-173208-85_model-kit-hg-1144-gundam-aerial_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9a72846-173203-85_model-kit-hg-1144-gundam-aerial_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102630308",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-aerial-rebuild",
+"nome": "Model Kit: HG 1/144 Gundam Aerial Rebuild",
+"preco": 22.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7adbc90-143501-140_model-kit-hg-1144-gundam-aerial-rebuild_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7adbc90-143501-140_model-kit-hg-1144-gundam-aerial-rebuild_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a5c7527-143507-140_model-kit-hg-1144-gundam-aerial-rebuild_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/62b5b32-143511-140_model-kit-hg-1144-gundam-aerial-rebuild_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/5c4207a-143516-140_model-kit-hg-1144-gundam-aerial-rebuild_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102650962",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-astaroth",
+"nome": "Model Kit: HG 1/144 Gundam Astaroth",
+"preco": 14.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c02a6b1-165346-142_model-kit-hg-1144-gundam-astaroth_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c02a6b1-165346-142_model-kit-hg-1144-gundam-astaroth_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c4cd05c-165351-142_model-kit-hg-1144-gundam-astaroth_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f41fba6-165355-142_model-kit-hg-1144-gundam-astaroth_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1d44f33-165359-142_model-kit-hg-1144-gundam-astaroth_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102591555",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-barbatos",
+"nome": "Model Kit: HG 1/144 Gundam Barbatos",
+"preco": 15.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9ca6571-162301-135_model-kit-hg-1144-gundam-barbatos_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9ca6571-162301-135_model-kit-hg-1144-gundam-barbatos_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d45961d-162305-135_model-kit-hg-1144-gundam-barbatos_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6f412a1-162309-135_model-kit-hg-1144-gundam-barbatos_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/505b428-162312-135_model-kit-hg-1144-gundam-barbatos_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102579775",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-barbatos-lupus",
+"nome": "Model Kit: HG 1/144 Gundam Barbatos Lupus",
+"preco": 15.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bfd98b5-120915-166_model-kit-hg-1144-gundam-barbatos-lupus_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bfd98b5-120915-166_model-kit-hg-1144-gundam-barbatos-lupus_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9109dd5-120919-166_model-kit-hg-1144-gundam-barbatos-lupus_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/99cb386-120922-166_model-kit-hg-1144-gundam-barbatos-lupus_c.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102554468",
+"stock": "InStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-beguir-beu",
+"nome": "Model Kit: HG 1/144 Gundam Beguir-Beu",
+"preco": 21.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f98f06e-174746-33_model-kit-hg-1144-gundam-beguir-beu_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f98f06e-174746-33_model-kit-hg-1144-gundam-beguir-beu_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7074707-174743-33_model-kit-hg-1144-gundam-beguir-beu_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/5ab8e41-174740-33_model-kit-hg-1144-gundam-beguir-beu_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/fa60b63-174736-33_model-kit-hg-1144-gundam-beguir-beu_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102621665",
+"stock": "OutOfStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-calibarn",
+"nome": "Model Kit: HG 1/144 Gundam Calibarn",
+"preco": 25.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8f69a72-101304-28_model-kit-hg-1144-gundam-calibarn_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8f69a72-101304-28_model-kit-hg-1144-gundam-calibarn_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/93dd09c-101302-28_model-kit-hg-1144-gundam-calibarn_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/df93816-101301-28_model-kit-hg-1144-gundam-calibarn_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b5f26d5-101259-28_model-kit-hg-1144-gundam-calibarn_d.jpg"
+],
+"marca": "Bandai Spirits",
+"gtin": "4573102653222",
+"stock": "OutOfStock",
+"franquia": "gundam",
+"data": "2026-12-03T18:01:56+00:00",
+"lido": "2026-12-03T18:01:56+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/funko-pop-one-piece-sabo",
 "nome": "Funko POP! One Piece - Sabo",
 "preco": 14.9,
@@ -1701,7 +2411,7 @@
 "stock": "InStock",
 "franquia": "spy-x-family",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-pop-up-parade-spy-x-family-yor-forger-17-cm",
@@ -1719,7 +2429,7 @@
 "stock": "InStock",
 "franquia": "spy-x-family",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-pop-up-parade-the-apothecary-diaries-maomao-17-cm",
@@ -1737,7 +2447,7 @@
 "stock": "InStock",
 "franquia": "apothecary-diaries",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-character-vocal-series-01-hatsune-miku-luminasta-christmas-2025-20-cm",
@@ -1755,7 +2465,7 @@
 "stock": "InStock",
 "franquia": "hatsune-miku",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-dandadan-figurizma-okarun-transformed-key-visual-ver-25-cm",
@@ -1773,7 +2483,7 @@
 "stock": "InStock",
 "franquia": "dandadan",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-dandadan-figurizma-okarun-transformed-visual-ver-1-5-25-cm",
@@ -1791,7 +2501,7 @@
 "stock": "InStock",
 "franquia": "dandadan",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-dandadan-luminasta-momo-vol-2-ver-1-5-18-cm",
@@ -1809,7 +2519,7 @@
 "stock": "InStock",
 "franquia": "dandadan",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-dandadan-luminasta-okarun-transformed-vol-2-ver-1-5-18-cm",
@@ -1827,7 +2537,7 @@
 "stock": "InStock",
 "franquia": "dandadan",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-demon-slayer-kimetsu-no-yaiba-xross-link-anime-tanjiro-kamado-15-cm",
@@ -1845,7 +2555,7 @@
 "stock": "InStock",
 "franquia": "demon-slayer",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-demon-slayer-xross-link-nezuko-kamado-20-cm",
@@ -1863,7 +2573,7 @@
 "stock": "InStock",
 "franquia": "demon-slayer",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-fern-flower-garden-18-cm",
@@ -1880,7 +2590,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-fern-ordinary-offensive-magic-zoltraak-18-cm",
@@ -1898,7 +2608,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-frieren-19-cm",
@@ -1916,7 +2626,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-ubel-spell-that-slashes-almost-anything-ver-27-cm",
@@ -1934,7 +2644,7 @@
 "stock": "OutOfStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-yumemirize-fern-nap-12-cm",
@@ -1952,7 +2662,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-yumemirize-frieren-nap-21-cm",
@@ -1970,7 +2680,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-hatsune-miku-luminasta-conceptual-series-vol-2-21-cm",
@@ -1988,7 +2698,7 @@
 "stock": "InStock",
 "franquia": "hatsune-miku",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-jujutsu-kaisen-culling-game-xstellar-yuji-itadori-22-cm",
@@ -2006,7 +2716,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-jujutsu-kaisen-hidden-inventory-premature-death-luminasta-satoru-gojo-fierce-battle-18-cm",
@@ -2024,7 +2734,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-luminasta-spy-family-yor-forger-thorn-princess-mission-extend-19-cm",
@@ -2042,7 +2752,7 @@
 "stock": "InStock",
 "franquia": "spy-x-family",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-03T16:52:15+00:00"
+"lido": "2026-12-03T18:01:56+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/acrylic-figure-megahouse-dandadan-acrylic-chara-catcher-9-cm",
