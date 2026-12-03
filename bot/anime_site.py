@@ -170,7 +170,7 @@ CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5re
        ".sabias{border-left:3px solid var(--brass)}.sabias h2{margin-bottom:.4rem}"
        ".sec{margin:0 0 2rem}"
        ".animes .mais,.animes .vm{display:none}.animes.aberto .mais,.animes.aberto .vm{display:grid}.animes.aberto .vt{display:none}"
-       ".vt-im{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:1px;background:#13232a;padding:0}"
+       ".vt-im{position:relative;display:grid;place-items:stretch;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:1px;background:#13232a;padding:0}"
        ".vt-im i{display:block;background-size:cover;background-repeat:no-repeat;opacity:.85}"
        ".vt-im b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:400;font-size:1.15rem;background:rgba(19,35,42,.45)}"
        ".vm{font:inherit;text-align:left;cursor:pointer;padding:0}.vm:hover{border-color:var(--sea-2)}.vm-im{background:var(--foam);display:grid;place-items:center}.vm-im b{font-weight:400;font-size:1.2rem;color:var(--sea-2)}"
@@ -285,7 +285,7 @@ def gerar(saida):
             cs.append(f'<{tag} class="anc eq"{attr}><span class="eq-im">{anime_im}</span>'
                       f'<span class="anc-t"><small>{html.escape((p.get("artigo", "") + " " + p["pessoa"]).strip())} está a ver</small><strong>{html.escape(f["nome"])}</strong></span></{tag}>')
         equipa = f'<section class="sec"><h2>O que a equipa está a ver</h2><div class="equipa">{"".join(cs)}</div></section>'
-    VISIVEIS = 9
+    VISIVEIS = 14  # 3 linhas de 5 (com o "Ver todos")
     cartoes = [cartao_anime(fr[k], len(por[k]), site) for k in ativos]
     if len(cartoes) > VISIVEIS + 1:
         cartoes = cartoes[:VISIVEIS] + [c.replace('<a class="anc"', '<a class="anc mais"', 1) for c in cartoes[VISIVEIS:]]
