@@ -231,7 +231,7 @@ CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5re
        ".gh{margin:0 0 .4rem}.gr{font-weight:500;font-size:1.05rem;margin:0 0 .15rem}.gr small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.3rem}.gr-t{margin:0 0 .7rem;font-size:.85rem}"
        ".natal{display:grid;grid-template-columns:9rem 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:3px solid #b23a2e;border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;margin:0 0 2rem}.natal:hover{border-color:#b23a2e}"
        ".natal-im{height:4.6rem;background:url(/img/prendas.webp) 50% 55%/cover no-repeat}.natal-t{padding:.6rem 1rem;display:grid;gap:.15rem}.natal-t strong{font-weight:500}.natal-t small{color:var(--muted);font-size:.8rem}"
-       ".pedido{border-left-color:var(--sea-2)}")
+       ".pedido{border-left-color:var(--sea-2)}.faixa{margin-bottom:1.75rem}")
 
 
 def casca(titulo, desc, url, cab, corpo, ld, og="", js="", lingua="pt", alt=None):
