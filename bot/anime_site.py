@@ -85,9 +85,13 @@ CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5re
        ".equipa .anc-t strong{font-weight:400;font-size:.88rem;line-height:1.3}.pre{font-size:.72rem;color:var(--brass);margin-left:.4rem}"
        ".sabias{border-left:3px solid var(--brass)}.sabias h2{margin-bottom:.4rem}"
        ".sec{margin:0 0 2rem}"
-       ".animes .mais{display:none}.animes.aberto .mais{display:grid}"
+       ".animes .mais,.animes .vm{display:none}.animes.aberto .mais,.animes.aberto .vm{display:grid}.animes.aberto .vt{display:none}"
+       ".vt-im{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:1px;background:#13232a;padding:0}"
+       ".vt-im i{display:block;background-size:cover;background-repeat:no-repeat;opacity:.85}"
+       ".vt-im b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:400;font-size:1.15rem;background:rgba(19,35,42,.45)}"
+       ".vm{font:inherit;text-align:left;cursor:pointer;padding:0}.vm:hover{border-color:var(--sea-2)}.vm-im{background:var(--foam);display:grid;place-items:center}.vm-im b{font-weight:400;font-size:1.2rem;color:var(--sea-2)}"
        ".vt{font:inherit;text-align:left;cursor:pointer;padding:0}.vt:hover{border-color:var(--sea-2)}"
-       ".vt-im{background:var(--foam);display:grid;place-items:center}.vt-im b{font-weight:400;font-size:1.25rem;color:var(--sea-2)}"
+       ""
        ".eq-im{display:grid;height:5rem}.eq-p,.eq-a{background-size:cover;background-repeat:no-repeat;background-position:50% 30%}"
        ".eq-a.sem{display:grid;place-items:center}.eq-a.sem b{color:#eef3f3;font-weight:500;font-size:.85rem;text-transform:uppercase;text-align:center;padding:0 .6rem}"
        ".eq .anc-t small{font-size:.75rem}")
@@ -190,9 +194,17 @@ def gerar(saida):
     cartoes = [cartao_anime(fr[k], len(por[k]), site) for k in ativos]
     if len(cartoes) > VISIVEIS + 1:
         cartoes = cartoes[:VISIVEIS] + [c.replace('<a class="anc"', '<a class="anc mais"', 1) for c in cartoes[VISIVEIS:]]
-        cartoes.insert(VISIVEIS, f'<button type="button" class="anc vt" onclick="this.parentNode.classList.add(\'aberto\');this.remove()">'
-                                 f'<span class="anc-im vt-im"><b>+{len(ativos) - VISIVEIS}</b></span><span class="anc-t"><strong>Ver todos</strong>'
+        def ladrilho(k):
+            im = site.get("imagens", {}).get(k, {})
+            return (f'<i style="background-image:url({im["src"]});background-position:{im.get("foco", "50% 30%")}"></i>' if im.get("src")
+                    else f'<i style="background:linear-gradient(135deg,{cor(k)},#13232a)"></i>')
+        escondidos = ativos[VISIVEIS:]
+        mosaico = "".join(ladrilho(k) for k in escondidos[:6])
+        cartoes.insert(VISIVEIS, f'<button type="button" class="anc vt" aria-expanded="false" onclick="this.parentNode.classList.add(\'aberto\');this.setAttribute(\'aria-expanded\',\'true\')">'
+                                 f'<span class="anc-im vt-im">{mosaico}<b>+{len(escondidos)}</b></span><span class="anc-t"><strong>Ver todos</strong>'
                                  f'<small>{len(ativos)} animes na loja</small></span></button>')
+        cartoes.append('<button type="button" class="anc vm" onclick="const g=this.parentNode;g.classList.remove(\'aberto\');g.querySelector(\'.vt\').setAttribute(\'aria-expanded\',\'false\');g.scrollIntoView({block:\'nearest\'})">'
+                       '<span class="anc-im vm-im"><b>↑</b></span><span class="anc-t"><strong>Ver menos</strong><small>Voltar aos principais</small></span></button>')
     grelha = "".join(cartoes)
     novos = sorted(disp, key=lambda d: d.get("data", ""), reverse=True)[:12]
     corpo = (f'{equipa}\n<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n'
