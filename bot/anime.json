@@ -219,5 +219,5 @@
    "tcg": ""
   }
  ],
- "excluir": "booster|-deck|starter|card-game|tcg|sleeves|playmat|binder|deck-box|toploader|elite-trainer|assemble|album"
+ "excluir": "booster|-deck|starter|card-game|tcg|sleeves|playmat|binder|deck-box|toploader|elite-trainer|assemble|album|alcove|portfolio|deck-protector|card-sleeves|^up-"
 }

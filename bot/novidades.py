@@ -165,7 +165,7 @@ def catalogo_anime(atuais):
     def franquia(texto):
         return next((x["id"] for x in cfg["franquias"] if re.search(x["slug"], texto, re.I)), None)
     exc = re.compile(cfg.get("excluir", "$^"), re.I)
-    por_url = {d["url"]: d for d in cat if d["url"] in atuais}
+    por_url = {d["url"]: d for d in cat if d["url"] in atuais and not exc.search(d["url"].rsplit("/", 1)[-1]) and not exc.search(d.get("nome") or "")}
     falta = sorted(u for u in atuais if u not in por_url and not exc.search(u.rsplit("/", 1)[-1]) and franquia(u.rsplit("/", 1)[-1]))
     agora = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
     for u in falta[:40]:
