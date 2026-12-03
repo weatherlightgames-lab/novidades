@@ -84,7 +84,10 @@ CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem
        ".equipa{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem}"
        ".equipa .anc-t strong{font-size:.95rem}.pre{font-size:.72rem;color:var(--brass);margin-left:.4rem}"
        ".sabias{border-left:3px solid var(--brass)}.sabias h2{margin-bottom:.4rem}"
-       ".sec{margin:0 0 2rem}")
+       ".sec{margin:0 0 2rem}"
+       ".eq-im{display:grid;grid-template-columns:1fr 1fr;height:9.5rem}.eq-p,.eq-a{background-size:cover;background-repeat:no-repeat;background-position:50% 30%}"
+       ".eq-a.sem{display:grid;place-items:center}.eq-a.sem b{color:#eef3f3;font-weight:500;font-size:.85rem;text-transform:uppercase;text-align:center;padding:0 .6rem}"
+       ".eq .anc-t small{font-size:.78rem}")
 
 
 def casca(titulo, desc, url, cab, corpo, ld, og="", js=""):
@@ -160,13 +163,18 @@ def gerar(saida):
         cs = []
         for p in site["equipa"]:
             f = fr.get(p["anime"]) or {"id": p["anime"], "nome": p.get("nome_anime", p["anime"])}
-            cs.append(cartao_anime(f, len(por.get(f["id"], [])), site, href=f["id"] in por, rodape=f'{html.escape(p["pessoa"])} está a ver'))
+            im = site.get("imagens", {}).get(f["id"], {})
+            anime_im = (f'<span class="eq-a" style="background-image:url({im["src"]});background-position:{im.get("foco", "50% 30%")}"></span>' if im.get("src")
+                        else f'<span class="eq-a sem" style="background:linear-gradient(135deg,{cor(f["id"])},#13232a)"><b>{html.escape(f["nome"])}</b></span>')
+            tag, attr = ("a", f' href="/{f["id"]}/"') if f["id"] in por else ("div", "")
+            cs.append(f'<{tag} class="anc eq"{attr}><span class="eq-im"><span class="eq-p" style="background-image:url({p.get("foto", "")})" role="img" aria-label="{html.escape(p["pessoa"])}"></span>{anime_im}</span>'
+                      f'<span class="anc-t"><small>{html.escape(p["pessoa"])} está a ver</small><strong>{html.escape(f["nome"])}</strong></span></{tag}>')
         equipa = f'<section class="sec"><h2>O que a equipa está a ver</h2><div class="equipa">{"".join(cs)}</div></section>'
     grelha = "".join(cartao_anime(fr[k], len(por[k]), site) for k in ativos)
     novos = sorted(disp, key=lambda d: d.get("data", ""), reverse=True)[:12]
     corpo = (f'<p class="intro-cat">Figuras, Blind Boxes, peluches e Model Kits dos teus animes favoritos, na loja física em Évora e na loja online. '
              f'Mostramos aqui só o que está disponível agora, e a lista atualiza-se sozinha sempre que chega algo novo.</p>\n'
-             f'<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n{equipa}\n'
+             f'{equipa}\n<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n'
              f'<section class="sec"><h2>Acabados de chegar</h2>{filtros(novos)}<div class="grid">{"".join(card(d) for d in novos)}</div>'
              f'<p class="m small">Vê tudo o que chega à loja nas <a href="{NOV}/"{P.NOVA}>Novidades Weatherlight</a>.</p></section>')
     desc = ("Figuras, Blind Boxes e peluches de One Piece, Jujutsu Kaisen, Hatsune Miku e outros animes, na Weatherlight, "
