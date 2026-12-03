@@ -81,16 +81,16 @@ CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5r
        ".anc-im{height:5rem;background-size:cover;background-repeat:no-repeat;display:grid;place-items:center}"
        ".anc-im.sem b{color:#eef3f3;font-weight:400;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:0 1rem;line-height:1.25}"
        ".anc-t{padding:.5rem .7rem;display:grid;gap:.1rem}.anc-t small{color:var(--muted);font-size:.75rem}.animes .anc-t strong{font-weight:400;font-size:.88rem;line-height:1.3}"
-       ".equipa{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem}"
-       ".equipa .anc-t strong{font-size:.95rem}.pre{font-size:.72rem;color:var(--brass);margin-left:.4rem}"
+       ".equipa{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.6rem}"
+       ".equipa .anc-t strong{font-weight:400;font-size:.88rem;line-height:1.3}.pre{font-size:.72rem;color:var(--brass);margin-left:.4rem}"
        ".sabias{border-left:3px solid var(--brass)}.sabias h2{margin-bottom:.4rem}"
        ".sec{margin:0 0 2rem}"
        ".animes .mais{display:none}.animes.aberto .mais{display:grid}"
        ".vt{font:inherit;text-align:left;cursor:pointer;padding:0}.vt:hover{border-color:var(--sea-2)}"
        ".vt-im{background:var(--foam);display:grid;place-items:center}.vt-im b{font-weight:400;font-size:1.6rem;color:var(--sea-2)}"
-       ".eq-im{display:grid;height:7.5rem}.eq-p,.eq-a{background-size:cover;background-repeat:no-repeat;background-position:50% 30%}"
+       ".eq-im{display:grid;height:5rem}.eq-p,.eq-a{background-size:cover;background-repeat:no-repeat;background-position:50% 30%}"
        ".eq-a.sem{display:grid;place-items:center}.eq-a.sem b{color:#eef3f3;font-weight:500;font-size:.85rem;text-transform:uppercase;text-align:center;padding:0 .6rem}"
-       ".eq .anc-t small{font-size:.78rem}")
+       ".eq .anc-t small{font-size:.75rem}")
 
 
 def casca(titulo, desc, url, cab, corpo, ld, og="", js=""):
