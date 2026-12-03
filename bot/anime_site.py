@@ -75,17 +75,17 @@ def cartao_anime(f, n, site, href=True, rodape=None):
             f'<span class="anc-t"><strong>{html.escape(f["nome"])}</strong><small>{info}</small></span></{tag}>')
 
 
-CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem}"
+CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.6rem}"
        ".anc{display:grid;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit}"
        "a.anc:hover{border-color:var(--sea-2)}"
-       ".anc-im{height:8.5rem;background-size:cover;background-repeat:no-repeat;display:grid;place-items:center}"
-       ".anc-im.sem b{color:#eef3f3;font-weight:500;font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:0 1rem;line-height:1.25}"
-       ".anc-t{padding:.65rem .85rem;display:grid;gap:.15rem}.anc-t small{color:var(--muted);font-size:.8rem}"
-       ".equipa{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem}"
+       ".anc-im{height:5rem;background-size:cover;background-repeat:no-repeat;display:grid;place-items:center}"
+       ".anc-im.sem b{color:#eef3f3;font-weight:400;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:0 1rem;line-height:1.25}"
+       ".anc-t{padding:.5rem .7rem;display:grid;gap:.1rem}.anc-t small{color:var(--muted);font-size:.75rem}.animes .anc-t strong{font-weight:400;font-size:.88rem;line-height:1.3}"
+       ".equipa{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem}"
        ".equipa .anc-t strong{font-size:.95rem}.pre{font-size:.72rem;color:var(--brass);margin-left:.4rem}"
        ".sabias{border-left:3px solid var(--brass)}.sabias h2{margin-bottom:.4rem}"
        ".sec{margin:0 0 2rem}"
-       ".eq-im{display:grid;grid-template-columns:1fr 1fr;height:9.5rem}.eq-p,.eq-a{background-size:cover;background-repeat:no-repeat;background-position:50% 30%}"
+       ".eq-im{display:grid;height:7.5rem}.eq-p,.eq-a{background-size:cover;background-repeat:no-repeat;background-position:50% 30%}"
        ".eq-a.sem{display:grid;place-items:center}.eq-a.sem b{color:#eef3f3;font-weight:500;font-size:.85rem;text-transform:uppercase;text-align:center;padding:0 .6rem}"
        ".eq .anc-t small{font-size:.78rem}")
 
@@ -167,7 +167,7 @@ def gerar(saida):
             anime_im = (f'<span class="eq-a" style="background-image:url({im["src"]});background-position:{im.get("foco", "50% 30%")}"></span>' if im.get("src")
                         else f'<span class="eq-a sem" style="background:linear-gradient(135deg,{cor(f["id"])},#13232a)"><b>{html.escape(f["nome"])}</b></span>')
             tag, attr = ("a", f' href="/{f["id"]}/"') if f["id"] in por else ("div", "")
-            cs.append(f'<{tag} class="anc eq"{attr}><span class="eq-im"><span class="eq-p" style="background-image:url({p.get("foto", "")})" role="img" aria-label="{html.escape(p["pessoa"])}"></span>{anime_im}</span>'
+            cs.append(f'<{tag} class="anc eq"{attr}><span class="eq-im">{anime_im}</span>'
                       f'<span class="anc-t"><small>{html.escape(p["pessoa"])} está a ver</small><strong>{html.escape(f["nome"])}</strong></span></{tag}>')
         equipa = f'<section class="sec"><h2>O que a equipa está a ver</h2><div class="equipa">{"".join(cs)}</div></section>'
     grelha = "".join(cartao_anime(fr[k], len(por[k]), site) for k in ativos)
