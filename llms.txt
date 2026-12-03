@@ -23,6 +23,7 @@
 - [Feed RSS](https://novidades.weatherlightgames.pt/feed.xml)
 - [Loja online](https://www.weatherlightgames.pt/)
 - [Calendário de eventos](https://eventos.weatherlightgames.pt/)
+- [Anime em Évora: produtos por anime](https://anime.weatherlightgames.pt/)
 
 ## Últimas novidades
 

@@ -620,13 +620,19 @@ def categoria(chave, dados, ld_loja):
         jogos = ('<section class="sec"><h2>Jogar na Weatherlight</h2><nav class="help" aria-label="Eventos por jogo">' + "".join(
             f'<a href="{EVENTOS}/{pasta}/"{NOVA}><strong>{nome}</strong><span>Eventos semanais e especiais</span></a>'
             for _, nome, pasta in JOGOS if pasta != "gundam-assemble") + "</nav></section>")
+    anime = ""
+    if chave in ("Figuras", "Model Kits", "Blind Boxes", "Peluches"):
+        extra = (' Os Gunpla estão também organizados por grau na <a href="https://anime.weatherlightgames.pt/gundam/"' + NOVA + '>página de Gundam</a>.') if chave == "Model Kits" else ""
+        anime = ('<section class="box sabias"><h2>Procuras algo do teu anime favorito?</h2><p class="m">No <a href="https://anime.weatherlightgames.pt/"' + NOVA
+                 + '>Anime em Évora</a> tens tudo o que está disponível agora, organizado por anime: One Piece, Frieren, Jujutsu Kaisen, Hatsune Miku e muitos mais.'
+                 + extra + '</p><p class="lks2"><a class="insc" href="https://anime.weatherlightgames.pt/"' + NOVA + '>🌸 Escolhe o teu anime</a></p></section>\n')
     lanc = sets_cartoes(dados) if chave == "TCG" else ""
     if lanc: lanc = f'<section class="sec lanc"><h2>Últimos lançamentos</h2>{lanc}</section>\n'
     ant = sets_cartoes(dados, True) if chave == "TCG" else ""
     if ant: ant = f'<section class="sec lanc"><h2>Lançamentos anteriores</h2>{ant}</section>\n'
     corpo = (f'<p class="intro-cat">{c["intro"]}</p>\n' + lanc
              + (dias_html(lista) or '<section class="box"><p class="m">As novidades desta categoria aparecem aqui assim que chegam à loja.</p></section>')
-             + f"\n{ant}{guia_box}\n<section class=\"box faq\"><h2>Perguntas frequentes</h2>{faq(c['faq'])}</section>\n{jogos}\n"
+             + f"\n{ant}{anime}{guia_box}\n<section class=\"box faq\"><h2>Perguntas frequentes</h2>{faq(c['faq'])}</section>\n{jogos}\n"
              f'<p class="ver"><a class="insc" href="/">← Todas as novidades</a></p>')
     desc = f"{c['h1']}: as novidades de {c['nome']} na Weatherlight, loja de hobby em Évora (Alentejo, Portugal), com guia e perguntas frequentes."
     ld = {"@context": "https://schema.org", "@graph": [ld_loja, {
@@ -708,7 +714,7 @@ def visita_en(ld_loja):
 # ---------------- páginas dos sets (últimos lançamentos de cada jogo) ----------------
 try: SETS = json.load(open(os.path.join(AQUI, "sets.json")))
 except (FileNotFoundError, ValueError): SETS = []
-CSS_SETS = (".faixa{position:relative;z-index:0;height:calc(clamp(150px,24vw,320px) + 120px);margin-top:-120px;overflow:hidden;background:#13232a}"
+CSS_SETS = (".sabias{border-left:3px solid var(--brass)}.sabias h2{margin-bottom:.4rem}.faixa{position:relative;z-index:0;height:calc(clamp(150px,24vw,320px) + 120px);margin-top:-120px;overflow:hidden;background:#13232a}"
             "header.cf{z-index:2;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 120px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 120px),transparent)}"
             "header.cf::after{display:none}header.cf .wrap{padding-bottom:8.5rem}"
             ".faixa img{display:block;width:100%;height:100%;object-fit:cover}"
@@ -858,7 +864,7 @@ def gerar():
            f'    <p class="lede">Trading Card Games, Acessórios, Figuras de Anime, Model Kits, Miniaturas, TTRPGs, Blind Boxes e Peluches: tudo o que chega à Weatherlight aparece agora aqui, no próprio dia. Encontras na nossa <a href="{loja_url(LOJA + "/")}"{NOVA}>loja online</a> e na loja física em Évora.</p>\n'
            f'    <div class="info"><span>{html.escape(end.get("streetAddress", ""))}, {html.escape(end.get("postalCode", ""))} Évora</span><span>{TELEFONE}</span>'
            f'<a href="{loja_url(LOJA + "/")}"{NOVA}>Loja online</a><a href="{INSTAGRAM}"{NOVA}>Instagram</a><a href="{TIKTOK}"{NOVA}>TikTok</a>'
-           f'<a href="{DISCORD}"{NOVA}>🔔 Alertas no Discord</a><a href="{EVENTOS}/"{NOVA}>📅 Eventos</a><a href="/vens-de-fora/">📍 Vens de fora de Évora?</a><a href="/en/" hreflang="en" lang="en">🇬🇧 English</a></div>\n  </div>\n</header>')
+           f'<a href="{DISCORD}"{NOVA}>🔔 Alertas no Discord</a><a href="{EVENTOS}/"{NOVA}>📅 Eventos</a><a href="https://anime.weatherlightgames.pt/"{NOVA}>🌸 Anime</a><a href="/vens-de-fora/">📍 Vens de fora de Évora?</a><a href="/en/" hreflang="en" lang="en">🇬🇧 English</a></div>\n  </div>\n</header>')
     ajuda = (f'<nav class="help" aria-label="Ajuda para as primeiras compras">\n'
              f'      <a href="/primeira-compra/"><strong>Primeira compra online?</strong><span>Pagamentos, envios, levantamento em Évora e devoluções</span></a>\n'
              f'      <a href="/guia/"><strong>O que estou a comprar?</strong><span>Booster, Display, Prize Figure, HG ou RG… explicado por categoria</span></a>\n'
@@ -907,7 +913,7 @@ def gerar():
         f"# Novidades Weatherlight\n\n> Produtos que acabaram de chegar à Weatherlight Games & Collectibles, loja de hobby em Évora "
         f"(Alentejo, Portugal): Trading Card Games, acessórios, figuras de anime, Model Kits, miniaturas, TTRPGs, blind boxes e peluches. Atualizado de hora a hora.\n\n"
         f"- [Novidades Weatherlight]({url})\n- [Primeira compra: pagamentos, envios, levantamento e devoluções]({BASE}/primeira-compra/)\n"
-        f"- [Guia de produtos por categoria]({BASE}/guia/)\n- [Arquivo de novidades por mês]({BASE}/arquivo/)\n" + "".join(f"- [{v['h1']}]({BASE}/{v['slug']}/)\n" for v in CATEGORIAS.values()) + "".join(f"- [{set_nome(s)} ({s['jogo']}) em Évora]({BASE}/sets/{s['slug']}/)\n" for s in SETS) + f"- [Vens de fora de Évora? (Montemor-o-Novo, Vendas Novas, Estremoz, Beja…)]({BASE}/vens-de-fora/)\n- [English version]({BASE}/en/)\n- [Feed RSS]({url}feed.xml)\n- [Loja online]({LOJA}/)\n- [Calendário de eventos]({EVENTOS}/)\n\n"
+        f"- [Guia de produtos por categoria]({BASE}/guia/)\n- [Arquivo de novidades por mês]({BASE}/arquivo/)\n" + "".join(f"- [{v['h1']}]({BASE}/{v['slug']}/)\n" for v in CATEGORIAS.values()) + "".join(f"- [{set_nome(s)} ({s['jogo']}) em Évora]({BASE}/sets/{s['slug']}/)\n" for s in SETS) + f"- [Vens de fora de Évora? (Montemor-o-Novo, Vendas Novas, Estremoz, Beja…)]({BASE}/vens-de-fora/)\n- [English version]({BASE}/en/)\n- [Feed RSS]({url}feed.xml)\n- [Loja online]({LOJA}/)\n- [Calendário de eventos]({EVENTOS}/)\n- [Anime em Évora: produtos por anime](https://anime.weatherlightgames.pt/)\n\n"
         "## Últimas novidades\n\n" + "".join(f"- [{d['nome']}]({d['url']}) · {preco(d.get('preco'))}\n" for d in vis[:40]))
     return url
 
