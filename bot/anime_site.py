@@ -30,6 +30,10 @@ DUVIDAS = [
     ("Como funcionam as Blind Boxes?",
      "É uma caixa fechada: só descobres que figura te saiu depois de a abrir, e podem sair repetidas. Algumas coleções têm uma figura Secret, mais rara. "
      "Vendemos as Blind Boxes seladas e não as abrimos, pesamos ou tentamos identificar antes da venda: a surpresa é igual para todos."),
+    ("Como devo limpar e conservar uma figura?",
+     "O ideal é remover o pó regularmente com um pano macio ou um pincel de cerdas suaves e evitar a exposição prolongada à luz solar direta ou a ambientes com muita humidade."),
+    ("Posso pedir ajuda para escolher uma figura?",
+     "Claro! Quer estejas à procura da tua primeira figura ou de uma peça específica, podemos aconselhar-te de acordo com o teu orçamento, a tua série favorita ou o tipo de figura que procuras."),
     ("Fazem pré-encomendas de figuras?", "Não fazemos pré-encomendas de figuras, mas se procuras uma em específico fala connosco: vemos se é possível encomendá-la."),
 ]
 
