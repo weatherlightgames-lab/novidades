@@ -107,6 +107,19 @@ def cab(titulo, sub, crumbs, banner=None, foco="50% 30%"):
             f'    <h1>{titulo}</h1>\n    <p class="sub">{sub}</p>\n  </div>\n</header>')
 
 
+def cab_home(ld_loja):
+    end = ld_loja.get("address", {}); loja = P.loja_url(P.LOJA + "/", UTM)
+    return (f'<header class="home">\n  <div class="wrap">\n    <span class="eyebrow">Só o que está disponível · Évora</span>\n'
+            f'    <h1>Anime <em>em Évora</em></h1>\n'
+            f'    <p class="sub">O universo do anime na Weatherlight, a tua loja de hobby em Évora, no Alentejo</p>\n'
+            f'    <p class="lede">Figuras, Blind Boxes, Peluches e Model Kits dos teus animes favoritos. Mostramos aqui só o que está disponível agora, '
+            f'e a lista atualiza-se sozinha sempre que chega algo novo. Encontras na nossa <a href="{loja}"{P.NOVA}>loja online</a> e na loja física em Évora.</p>\n'
+            f'    <div class="info"><span>{html.escape(end.get("streetAddress", ""))}, {html.escape(end.get("postalCode", ""))} Évora</span><span>{P.TELEFONE}</span>'
+            f'<a href="{loja}"{P.NOVA}>Loja online</a><a href="{P.INSTAGRAM}"{P.NOVA}>Instagram</a><a href="{P.TIKTOK}"{P.NOVA}>TikTok</a>'
+            f'<a href="{NOV}/"{P.NOVA}>🆕 Novidades</a><a href="https://eventos.weatherlightgames.pt/"{P.NOVA}>📅 Eventos</a>'
+            f'<a href="{NOV}/vens-de-fora/"{P.NOVA}>📍 Vens de fora de Évora?</a></div>\n  </div>\n</header>')
+
+
 def escrever(saida, rel, txt):
     f = os.path.join(saida, rel); os.makedirs(os.path.dirname(f) or saida, exist_ok=True); open(f, "w").write(txt)
 
@@ -182,9 +195,7 @@ def gerar(saida):
                                  f'<small>{len(ativos)} animes na loja</small></span></button>')
     grelha = "".join(cartoes)
     novos = sorted(disp, key=lambda d: d.get("data", ""), reverse=True)[:12]
-    corpo = (f'<p class="intro-cat">Figuras, Blind Boxes, peluches e Model Kits dos teus animes favoritos, na loja física em Évora e na loja online. '
-             f'Mostramos aqui só o que está disponível agora, e a lista atualiza-se sozinha sempre que chega algo novo.</p>\n'
-             f'{equipa}\n<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n'
+    corpo = (f'{equipa}\n<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n'
              f'<section class="sec"><h2>Acabados de chegar</h2>{filtros(novos)}<div class="grid">{"".join(card(d) for d in novos)}</div>'
              f'<p class="m small">Vê tudo o que chega à loja nas <a href="{NOV}/"{P.NOVA}>Novidades Weatherlight</a>.</p></section>')
     desc = ("Figuras, Blind Boxes e peluches de One Piece, Jujutsu Kaisen, Hatsune Miku e outros animes, na Weatherlight, "
@@ -193,8 +204,7 @@ def gerar(saida):
         "@type": "CollectionPage", "name": "Anime em Évora — Weatherlight", "url": BASE + "/", "inLanguage": "pt-PT", "about": {"@id": ld_loja["@id"]},
         "hasPart": [{"@type": "CollectionPage", "name": f"{fr[k]['nome']} em Évora", "url": f"{BASE}/{k}/"} for k in ativos]}]}
     escrever(saida, "index.html", casca("Anime em Évora | Figuras, Blind Boxes e peluches na Weatherlight", desc, BASE + "/",
-             cab("Anime <em>em Évora</em>", "O universo do anime na Weatherlight, a tua loja de hobby em Évora, no Alentejo",
-                 f'<a href="https://www.weatherlightgames.pt/?{UTM}"{P.NOVA}>Weatherlight Games &amp; Collectibles</a> › Anime'),
+             cab_home(ld_loja),
              corpo, ld, "", js))
 
     # ---- sitemap, robots, llms.txt ----
