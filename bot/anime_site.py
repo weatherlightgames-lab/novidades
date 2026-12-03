@@ -148,6 +148,53 @@ def gundam_corpo(lista):
     return f'{indice}\n{gunpla}\n{cartas}\n{assemble}\n{faq}'
 
 
+# ---- Pedido de figura (por e-mail) ----
+def pedido_html(lingua="pt", anime=None):
+    from urllib.parse import quote
+    e = P.loja_ld().get("email", "")
+    if not e: return ""
+    if lingua == "en":
+        assunto, corpo = "Figure request", f"Hi! I'm looking for:\n\nAnime: {anime or ''}\nCharacter / product:\nName:\n"
+        return (f'<section class="box sabias pedido"><h2>Looking for a figure we don\'t have?</h2>'
+                f'<p class="m">Tell us which one: we\'ll check whether we can order it for you.</p>'
+                f'<p class="lks2"><a class="insc" href="mailto:{e}?subject={quote(assunto)}&amp;body={quote(corpo)}">✉️ Request a figure</a></p></section>')
+    assunto, corpo = "Pedido de figura", f"Olá! Procuro:\n\nAnime: {anime or ''}\nPersonagem / produto:\nNome:\n"
+    return (f'<section class="box sabias pedido"><h2>Procuras uma figura que não temos?</h2>'
+            f'<p class="m">Diz-nos qual é: vemos se a conseguimos encomendar para ti. Não fazemos pré-encomendas, mas tentamos sempre ajudar.</p>'
+            f'<p class="lks2"><a class="insc" href="mailto:{e}?subject={quote(assunto)}&amp;body={quote(corpo)}">✉️ Pedir uma figura</a></p></section>')
+
+
+def misturar(lista):
+    """Ordena alternando os animes (para uma lista variada em vez de 10 produtos seguidos do mesmo)."""
+    grupos = {}
+    for d in sorted(lista, key=lambda d: d.get("data", ""), reverse=True): grupos.setdefault(d.get("franquia"), []).append(d)
+    out, filas = [], sorted(grupos.values(), key=len, reverse=True)
+    while any(filas):
+        for f in filas:
+            if f: out.append(f.pop(0))
+    return out
+
+
+# ---- Prendas de Natal (por preço) ----
+FAIXAS = [("ate-15", "Até 15 €", 0, 15), ("ate-30", "Até 30 €", 15, 30), ("ate-50", "Até 50 €", 30, 50), ("colecionadores", "Para colecionadores", 50, 10**6)]
+PRENDAS_FAQ = [
+    ("Qual é a melhor prenda para um fã de anime?", "Uma figura ou um peluche da personagem favorita é sempre uma aposta segura. As Prize Figures têm ótima relação entre qualidade e preço; as Scale Figures são para quem já coleciona."),
+    ("E se não souber qual é o anime favorito?", "As Blind Boxes são uma boa escolha: são uma surpresa para quem as abre. Também podes passar pela loja em Évora e ajudamos-te a escolher."),
+    ("Posso comprar online e levantar na loja?", "Sim. Na loja online podes escolher envio para todo o país ou levantamento na loja, em Évora."),
+]
+
+
+def prendas_html(disp):
+    seccoes, nav = "", []
+    for slug, nome, mn, mx in FAIXAS:
+        gl = misturar([d for d in disp if isinstance(d.get("preco"), (int, float)) and mn < d["preco"] <= mx])[:24]
+        if not gl: continue
+        nav.append(f'<a href="#{slug}">{nome}</a>')
+        seccoes += (f'<section class="dia sec" id="{slug}"><h2>{nome}</h2>'
+                    f'<div class="grid">{"".join(card(d) for d in gl)}</div></section>')
+    return seccoes, nav
+
+
 def cartao_anime(f, n, site, href=True, rodape=None):
     im = site.get("imagens", {}).get(f["id"], {})
     fundo = (f'background-image:url({im["src"]});background-position:{im.get("foco", "50% 30%")}' if im.get("src")
@@ -181,11 +228,14 @@ CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5re
        ".eq-a.sem{display:grid;place-items:center}.eq-a.sem b{color:#eef3f3;font-weight:500;font-size:.85rem;text-transform:uppercase;text-align:center;padding:0 .6rem}"
        ".eq .anc-t small{font-size:.75rem}"
        ".gnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.6rem}.gnav a{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.35rem .8rem;text-decoration:none;color:inherit;font-size:.85rem}.gnav a:hover{border-color:var(--sea-2)}"
-       ".gh{margin:0 0 .4rem}.gr{font-weight:500;font-size:1.05rem;margin:0 0 .15rem}.gr small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.3rem}.gr-t{margin:0 0 .7rem;font-size:.85rem}")
+       ".gh{margin:0 0 .4rem}.gr{font-weight:500;font-size:1.05rem;margin:0 0 .15rem}.gr small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.3rem}.gr-t{margin:0 0 .7rem;font-size:.85rem}"
+       ".natal{display:grid;grid-template-columns:9rem 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:3px solid #b23a2e;border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;margin:0 0 2rem}.natal:hover{border-color:#b23a2e}"
+       ".natal-im{height:4.6rem;background:url(/img/prendas.webp) 50% 55%/cover no-repeat}.natal-t{padding:.6rem 1rem;display:grid;gap:.15rem}.natal-t strong{font-weight:500}.natal-t small{color:var(--muted);font-size:.8rem}"
+       ".pedido{border-left-color:var(--sea-2)}")
 
 
-def casca(titulo, desc, url, cab, corpo, ld, og="", js=""):
-    t = P.casca(titulo, desc, url, cab, corpo, ld, og, js)
+def casca(titulo, desc, url, cab, corpo, ld, og="", js="", lingua="pt", alt=None):
+    t = P.casca(titulo, desc, url, cab, corpo, ld, og, js, lingua=lingua, alt=alt)
     t = t.replace('href="/primeira-compra/"', f'href="{NOV}/primeira-compra/"')
     t = re.sub(r'<link rel="alternate" type="application/rss\+xml"[^>]*>\n', "", t)
     t = t.replace('content="Novidades WL"', 'content="Anime WL"')
@@ -208,7 +258,7 @@ def cab_home(ld_loja):
             f'    <div class="info"><span>{html.escape(end.get("streetAddress", ""))}, {html.escape(end.get("postalCode", ""))} Évora</span><span>{P.TELEFONE}</span>'
             f'<a href="{loja}"{P.NOVA}>Loja online</a><a href="{P.INSTAGRAM}"{P.NOVA}>Instagram</a><a href="{P.TIKTOK}"{P.NOVA}>TikTok</a>'
             f'<a href="{NOV}/"{P.NOVA}>🆕 Novidades</a><a href="https://eventos.weatherlightgames.pt/"{P.NOVA}>📅 Eventos</a>'
-            f'<a href="{NOV}/vens-de-fora/"{P.NOVA}>📍 Vens de fora de Évora?</a></div>\n  </div>\n</header>')
+            f'<a href="{NOV}/vens-de-fora/"{P.NOVA}>📍 Vens de fora de Évora?</a><a href="/prendas/">🎄 Prendas</a><a href="/en/" hreflang="en" lang="en">🇬🇧 English</a></div>\n  </div>\n</header>')
 
 
 def escrever(saida, rel, txt):
@@ -222,7 +272,7 @@ def gerar(saida):
     for d in disp:
         if d.get("franquia") in fr: por.setdefault(d["franquia"], []).append(d)
     # Ordem da grelha: conta só o que não é Model Kit (senão os Gunpla põem o Gundam sempre à frente)
-    ativos = sorted(por, key=lambda k: (-sum(d["tipo"] != "Model Kits" for d in por[k]), -len(por[k]), fr[k]["nome"]))
+    ativos = sorted(por, key=lambda k: (-sum(d["tipo"] in ("Figuras", "Blind Boxes", "Peluches") or (d["tipo"] == "Outros" and k != "gundam") for d in por[k]), -len(por[k]), fr[k]["nome"]))
     ld_loja = P.loja_ld(); ld_loja["@id"] = P.LOJA + "/#loja"
     hoje = dt.date.today().isoformat()
     urls = [BASE + "/"]
@@ -257,10 +307,10 @@ def gerar(saida):
         ]
         if k == "gundam":
             perguntas = perguntas + GUNDAM_FAQ
-            corpo = (f'{gundam_corpo(lista)}\n<section class="box faq"><h2>Onde comprar</h2>{P.faq(perguntas[:1])}</section>\n'
+            corpo = (f'{gundam_corpo(lista)}\n{pedido_html(anime="Gundam")}\n<section class="box faq"><h2>Onde comprar</h2>{P.faq(perguntas[:1])}</section>\n'
                      f'<p class="ver"><a class="insc" href="/">← Todos os animes</a></p>')
         else: corpo = ((sabias + "\n" if k == "pokemon" else "") + f'{filtros(lista)}\n<section class="sec"><div class="grid">{"".join(card(d) for d in lista)}</div></section>\n{"" if k == "pokemon" else sabias}\n'
-                 f'<section class="box faq"><h2>Perguntas frequentes</h2>{P.faq(perguntas)}</section>\n{duvidas_html()}\n'
+                 f'{pedido_html(anime=f["nome"])}\n<section class="box faq"><h2>Perguntas frequentes</h2>{P.faq(perguntas)}</section>\n{duvidas_html()}\n'
                  f'<p class="ver"><a class="insc" href="/">← Todos os animes</a></p>')
         desc = (f"{tipos_txt} de {f['nome']} na Weatherlight, loja de anime e colecionáveis em Évora (Alentejo, Portugal): "
                 f"{len(lista)} produto{'s' if len(lista) != 1 else ''} disponíve{'is' if len(lista) != 1 else 'l'} agora, na loja e online.")
@@ -309,11 +359,15 @@ def gerar(saida):
         cartoes.append('<button type="button" class="anc vm" onclick="const g=this.parentNode;g.classList.remove(\'aberto\');g.querySelector(\'.vt\').setAttribute(\'aria-expanded\',\'false\');g.scrollIntoView({block:\'nearest\'})">'
                        '<span class="anc-im vm-im"><b>↑</b></span><span class="anc-t"><strong>Ver menos</strong><small>Voltar aos principais</small></span></button>')
     grelha = "".join(cartoes)
-    novos = sorted((d for d in disp if not (d.get("franquia") == "gundam" and d["tipo"] in ("Model Kits", "Acessórios"))),
+    sem_gunpla = [d for d in disp if not (d.get("franquia") == "gundam" and d["tipo"] not in ("Figuras", "Blind Boxes", "Peluches"))]  # kits, tintas e ferramentas ficam na página de Gundam
+    novos = sorted(sem_gunpla,
                    key=lambda d: d.get("data", ""), reverse=True)[:12]  # os Gunpla ficam na página de Gundam
-    corpo = (f'{equipa}\n<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n'
+    mes, dia = dt.date.today().month, dt.date.today().day
+    natal = ('<a class="natal" href="/prendas/"><span class="natal-im"></span><span class="natal-t"><strong>🎄 Prendas de anime para o Natal</strong>'
+             '<small>Ideias por preço: até 15 €, até 30 €, até 50 € e para colecionadores →</small></span></a>\n') if (mes == 12 and dia <= 25) or (mes == 11 and dia >= 15) else ""
+    corpo = (f'{natal}{equipa}\n<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n'
              f'<section class="sec"><h2>Acabados de chegar</h2>{filtros(novos)}<div class="grid">{"".join(card(d) for d in novos)}</div>'
-             f'<p class="m small">Vê tudo o que chega à loja nas <a href="{NOV}/"{P.NOVA}>Novidades Weatherlight</a>.</p></section>\n{duvidas_html()}')
+             f'<p class="m small">Vê tudo o que chega à loja nas <a href="{NOV}/"{P.NOVA}>Novidades Weatherlight</a>.</p></section>\n{pedido_html()}\n{duvidas_html()}')
     desc = ("Figuras, Blind Boxes e peluches de One Piece, Jujutsu Kaisen, Hatsune Miku e outros animes, na Weatherlight, "
             "loja de anime e colecionáveis em Évora (Alentejo, Portugal). Vê o que está disponível agora.")
     ld = {"@context": "https://schema.org", "@graph": [ld_loja, {
@@ -321,7 +375,67 @@ def gerar(saida):
         "hasPart": [{"@type": "CollectionPage", "name": f"{fr[k]['nome']} em Évora", "url": f"{BASE}/{k}/"} for k in ativos]}, duvidas_ld(BASE + "/")]}
     escrever(saida, "index.html", casca("Anime em Évora | Figuras, Blind Boxes e peluches na Weatherlight", desc, BASE + "/",
              cab_home(ld_loja),
-             corpo, ld, "", js))
+             corpo, ld, "", js, alt={"pt": BASE + "/", "en": BASE + "/en/"}))
+
+    # ---- prendas de Natal ----
+    url = BASE + "/prendas/"
+    seccoes, nav = prendas_html([d for d in sem_gunpla if d["tipo"] != "Acessórios"] + [d for d in disp if d.get("franquia") == "gundam" and d["tipo"] == "Model Kits" and (d.get("preco") or 0) <= 30][:4])
+    tops = "".join(f'<a href="/{k}/">{html.escape(fr[k]["nome"])}</a>' for k in ativos[:12])
+    corpo = (f'<p class="intro-cat">Não sabes o que oferecer a um fã de anime? Juntámos tudo o que está disponível agora na Weatherlight e arrumámos por preço. '
+             f'A lista atualiza-se sozinha. Compra na <a href="{P.loja_url(P.LOJA + "/", UTM)}"{P.NOVA}>loja online</a>, com envio para todo o país, ou passa pela loja em Évora.</p>\n'
+             f'<nav class="gnav">{"".join(nav)}</nav>\n{filtros(disp)}\n{seccoes}\n'
+             f'<section class="sec"><h2>Prendas por anime</h2><nav class="gnav">{tops}</nav></section>\n{pedido_html()}\n'
+             f'<section class="box faq"><h2>Perguntas sobre prendas</h2>{P.faq(PRENDAS_FAQ)}</section>\n{duvidas_html()}\n'
+             f'<p class="ver"><a class="insc" href="/">← Anime em Évora</a></p>')
+    ld = {"@context": "https://schema.org", "@graph": [ld_loja, {
+        "@type": "CollectionPage", "name": "Prendas de anime em Évora — Weatherlight", "url": url, "inLanguage": "pt-PT", "about": {"@id": ld_loja["@id"]},
+        "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": P.produto_ld(d, ld_loja)}
+                                                                for i, d in enumerate(misturar(sem_gunpla)[:60])]}},
+        {"@type": "FAQPage", "url": url, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in PRENDAS_FAQ]}]}
+    im = site.get("prendas", {})
+    escrever(saida, "prendas/index.html", casca("Prendas de anime em Évora | Ideias de Natal por preço na Weatherlight",
+             "Ideias de prendas de anime para o Natal, por preço (até 15 €, 30 €, 50 € e para colecionadores): figuras, Blind Boxes e peluches disponíveis agora na Weatherlight, em Évora.",
+             url, cab("Prendas de anime <em>em Évora</em>", "Ideias para o Natal, por preço, na Weatherlight, em Évora",
+                      '<a href="/">Anime em Évora</a> › Prendas', im.get("src"), im.get("foco", "50% 50%")),
+             corpo, ld, (BASE + im["src"]) if im.get("src") else "", js))
+    urls.append(url)
+
+    # ---- English ----
+    url = BASE + "/en/"
+    end = ld_loja.get("address", {})
+    def card_en(d):
+        c = card(d); t = d["tipo"]
+        return c.replace(f'>{html.escape(t)}</span></span>', f'>{html.escape(P.TIPO_EN.get(t, t))}</span></span>', 1).replace('Pré-venda', 'Pre-order')
+    novos_en = sorted(sem_gunpla, key=lambda d: d.get("data", ""), reverse=True)[:12]
+    tiles = "".join(cartao_anime(fr[k], len(por[k]), site, rodape=f'{len(por[k])} in store') for k in ativos[:15])
+    faq_en = [
+        ("Are the figures official?", "Yes. Every figure at Weatherlight is an official, licensed product from authorised manufacturers."),
+        ("What is the difference between a Prize Figure and a Scale Figure?", "Prize Figures were made as prizes for Japanese arcade machines and offer great value, ideal to start a collection. Scale Figures follow a set scale (1/7, 1/8…) with more detail and finer finishes."),
+        ("How do Blind Boxes work?", "It's a sealed box: you only find out which figure you got when you open it. Some series have a rarer Secret figure."),
+        ("Can I buy in the shop in Évora?", "Yes. Everything on this page is in stock right now: visit us in Évora's historic centre or order online with shipping across Portugal."),
+    ]
+    corpo = (f'<section class="sec"><h2>Pick your anime</h2><div class="animes">{tiles}</div>'
+             f'<p class="m small">Each anime page is in Portuguese, but product names are in English.</p></section>\n'
+             f'<section class="sec"><h2>Just arrived</h2><div class="grid">{"".join(card_en(d) for d in novos_en)}</div></section>\n'
+             f'{pedido_html("en")}\n<section class="box faq"><h2>Questions</h2>{P.faq(faq_en)}</section>\n'
+             f'<p class="ver"><a class="insc" href="https://eventos.weatherlightgames.pt/en/"{P.NOVA}>🏰 Visiting Weatherlight in Évora</a>'
+             f'<a class="insc" href="/">🇵🇹 Versão portuguesa</a></p>')
+    cab_en = (f'<header class="home">\n  <div class="wrap">\n    <span class="eyebrow">In stock now · Évora</span>\n'
+              f'    <h1>Anime <em>in Évora</em></h1>\n'
+              f'    <p class="sub">Figures, Blind Boxes and plushies at Weatherlight, your hobby shop in Évora, Alentejo</p>\n'
+              f'    <p class="lede">Visiting Évora? Weatherlight is a hobby shop in the historic centre with official anime figures, Blind Boxes, plushies and Model Kits. '
+              f'This page shows only what is in stock right now and updates itself whenever something new arrives.</p>\n'
+              f'    <div class="info"><span>{html.escape(end.get("streetAddress", ""))}, {html.escape(end.get("postalCode", ""))} Évora</span><span>{P.TELEFONE}</span>'
+              f'<a href="{ld_loja.get("hasMap", "")}"{P.NOVA}>📍 Map</a><a href="{P.loja_url(P.LOJA + "/", UTM)}"{P.NOVA}>Online shop</a>'
+              f'<a href="{P.INSTAGRAM}"{P.NOVA}>Instagram</a><a href="/" hreflang="pt" lang="pt">🇵🇹 Português</a></div>\n  </div>\n</header>')
+    ld = {"@context": "https://schema.org", "@graph": [ld_loja, {
+        "@type": "CollectionPage", "name": "Anime in Évora — Weatherlight", "url": url, "inLanguage": "en", "about": {"@id": ld_loja["@id"]},
+        "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": P.produto_ld(d, ld_loja)} for i, d in enumerate(novos_en)]}},
+        {"@type": "FAQPage", "url": url, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq_en]}]}
+    escrever(saida, "en/index.html", casca("Anime in Évora | Figures, Blind Boxes and plushies at Weatherlight",
+             "Official anime figures, Blind Boxes and plushies in stock now at Weatherlight, a hobby shop in Évora's historic centre (Alentejo, Portugal).",
+             url, cab_en, corpo, ld, "", js, lingua="en", alt={"pt": BASE + "/", "en": url}))
+    urls.append(url)
 
     # ---- sitemap, robots, llms.txt ----
     escrever(saida, "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -331,7 +445,7 @@ def gerar(saida):
              "> Produtos de anime disponíveis na Weatherlight, loja de hobby em Évora (Alentejo, Portugal): figuras, Blind Boxes, peluches e Model Kits. "
              "Loja física e online (envios para todo o país).\n\n## Animes\n\n"
              + "".join(f"- [{fr[k]['nome']} em Évora]({BASE}/{k}/): {len(por[k])} produtos disponíveis\n" for k in ativos)
-             + f"\n## Mais\n\n- [Novidades Weatherlight]({NOV}/)\n- [Eventos e torneios]( https://eventos.weatherlightgames.pt/)\n- [Loja online](https://www.weatherlightgames.pt/)\n")
+             + f"\n## Mais\n\n- [Prendas de anime por preço]({BASE}/prendas/)\n- [Anime in Évora (English)]({BASE}/en/)\n- [Novidades Weatherlight]({NOV}/)\n- [Eventos e torneios]( https://eventos.weatherlightgames.pt/)\n- [Loja online](https://www.weatherlightgames.pt/)\n")
     # páginas de animes que deixaram de ter stock: ficam com aviso e ligação para a página principal
     for k in fr:
         if k not in por and os.path.exists(os.path.join(saida, k, "index.html")):
