@@ -75,19 +75,19 @@ def cartao_anime(f, n, site, href=True, rodape=None):
             f'<span class="anc-t"><strong>{html.escape(f["nome"])}</strong><small>{info}</small></span></{tag}>')
 
 
-CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.6rem}"
+CSS = (".animes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.6rem}"
        ".anc{display:grid;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit}"
        "a.anc:hover{border-color:var(--sea-2)}"
-       ".anc-im{height:5rem;background-size:cover;background-repeat:no-repeat;display:grid;place-items:center}"
-       ".anc-im.sem b{color:#eef3f3;font-weight:400;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:0 1rem;line-height:1.25}"
-       ".anc-t{padding:.5rem .7rem;display:grid;gap:.1rem}.anc-t small{color:var(--muted);font-size:.75rem}.animes .anc-t strong{font-weight:400;font-size:.88rem;line-height:1.3}"
-       ".equipa{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.6rem}"
+       ".anc-im{height:3.6rem;background-size:cover;background-repeat:no-repeat;display:grid;place-items:center}"
+       ".anc-im.sem b{color:#eef3f3;font-weight:400;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:0 1rem;line-height:1.25}"
+       ".anc-t{padding:.5rem .7rem;display:grid;gap:.1rem}.anc-t small{color:var(--muted);font-size:.75rem}.animes .anc-t{padding:.45rem .65rem}.animes .anc-t strong{font-weight:400;font-size:.82rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.animes .anc-t small{font-size:.7rem}"
+       ".equipa{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem}"
        ".equipa .anc-t strong{font-weight:400;font-size:.88rem;line-height:1.3}.pre{font-size:.72rem;color:var(--brass);margin-left:.4rem}"
        ".sabias{border-left:3px solid var(--brass)}.sabias h2{margin-bottom:.4rem}"
        ".sec{margin:0 0 2rem}"
        ".animes .mais{display:none}.animes.aberto .mais{display:grid}"
        ".vt{font:inherit;text-align:left;cursor:pointer;padding:0}.vt:hover{border-color:var(--sea-2)}"
-       ".vt-im{background:var(--foam);display:grid;place-items:center}.vt-im b{font-weight:400;font-size:1.6rem;color:var(--sea-2)}"
+       ".vt-im{background:var(--foam);display:grid;place-items:center}.vt-im b{font-weight:400;font-size:1.25rem;color:var(--sea-2)}"
        ".eq-im{display:grid;height:5rem}.eq-p,.eq-a{background-size:cover;background-repeat:no-repeat;background-position:50% 30%}"
        ".eq-a.sem{display:grid;place-items:center}.eq-a.sem b{color:#eef3f3;font-weight:500;font-size:.85rem;text-transform:uppercase;text-align:center;padding:0 .6rem}"
        ".eq .anc-t small{font-size:.75rem}")
@@ -186,7 +186,7 @@ def gerar(saida):
             cs.append(f'<{tag} class="anc eq"{attr}><span class="eq-im">{anime_im}</span>'
                       f'<span class="anc-t"><small>{html.escape(p["pessoa"])} está a ver</small><strong>{html.escape(f["nome"])}</strong></span></{tag}>')
         equipa = f'<section class="sec"><h2>O que a equipa está a ver</h2><div class="equipa">{"".join(cs)}</div></section>'
-    VISIVEIS = 7
+    VISIVEIS = 9
     cartoes = [cartao_anime(fr[k], len(por[k]), site) for k in ativos]
     if len(cartoes) > VISIVEIS + 1:
         cartoes = cartoes[:VISIVEIS] + [c.replace('<a class="anc"', '<a class="anc mais"', 1) for c in cartoes[VISIVEIS:]]
