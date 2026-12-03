@@ -220,7 +220,8 @@ def gerar(saida):
     por = {}
     for d in disp:
         if d.get("franquia") in fr: por.setdefault(d["franquia"], []).append(d)
-    ativos = sorted(por, key=lambda k: (-len(por[k]), fr[k]["nome"]))
+    # Ordem da grelha: conta só o que não é Model Kit (senão os Gunpla põem o Gundam sempre à frente)
+    ativos = sorted(por, key=lambda k: (-sum(d["tipo"] != "Model Kits" for d in por[k]), -len(por[k]), fr[k]["nome"]))
     ld_loja = P.loja_ld(); ld_loja["@id"] = P.LOJA + "/#loja"
     hoje = dt.date.today().isoformat()
     urls = [BASE + "/"]
@@ -300,7 +301,8 @@ def gerar(saida):
         cartoes.append('<button type="button" class="anc vm" onclick="const g=this.parentNode;g.classList.remove(\'aberto\');g.querySelector(\'.vt\').setAttribute(\'aria-expanded\',\'false\');g.scrollIntoView({block:\'nearest\'})">'
                        '<span class="anc-im vm-im"><b>↑</b></span><span class="anc-t"><strong>Ver menos</strong><small>Voltar aos principais</small></span></button>')
     grelha = "".join(cartoes)
-    novos = sorted(disp, key=lambda d: d.get("data", ""), reverse=True)[:12]
+    novos = sorted((d for d in disp if not (d.get("franquia") == "gundam" and d["tipo"] in ("Model Kits", "Acessórios"))),
+                   key=lambda d: d.get("data", ""), reverse=True)[:12]  # os Gunpla ficam na página de Gundam
     corpo = (f'{equipa}\n<section class="sec"><h2>Escolhe o teu anime</h2><div class="animes">{grelha}</div></section>\n'
              f'<section class="sec"><h2>Acabados de chegar</h2>{filtros(novos)}<div class="grid">{"".join(card(d) for d in novos)}</div>'
              f'<p class="m small">Vê tudo o que chega à loja nas <a href="{NOV}/"{P.NOVA}>Novidades Weatherlight</a>.</p></section>\n{duvidas_html()}')
