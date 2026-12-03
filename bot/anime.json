@@ -1,36 +1,223 @@
 {
  "_nota": "Universos do site anime.weatherlightgames.pt. 'slug' procura no endereço do produto na loja; 'rx' no nome. 'tcg' liga ao jogo de cartas (página do calendário). Produtos de TCG (boosters, decks) ficam de fora.",
  "franquias": [
-  {"id": "one-piece", "nome": "One Piece", "slug": "one-piece", "rx": "\\bOne Piece\\b", "tcg": "one-piece"},
-  {"id": "dragon-ball", "nome": "Dragon Ball", "slug": "dragon-ball", "rx": "Dragon Ball", "tcg": ""},
-  {"id": "naruto", "nome": "Naruto", "slug": "naruto|boruto", "rx": "Naruto|Boruto", "tcg": ""},
-  {"id": "demon-slayer", "nome": "Demon Slayer", "slug": "demon-slayer|kimetsu", "rx": "Demon Slayer|Kimetsu", "tcg": ""},
-  {"id": "jujutsu-kaisen", "nome": "Jujutsu Kaisen", "slug": "jujutsu", "rx": "Jujutsu", "tcg": ""},
-  {"id": "my-hero-academia", "nome": "My Hero Academia", "slug": "my-hero-academia|boku-no-hero", "rx": "My Hero Academia|Boku no Hero", "tcg": ""},
-  {"id": "chainsaw-man", "nome": "Chainsaw Man", "slug": "chainsaw-man", "rx": "Chainsaw Man", "tcg": ""},
-  {"id": "spy-x-family", "nome": "Spy x Family", "slug": "spy-x-family|spy-family", "rx": "Spy ?x ?Family", "tcg": ""},
-  {"id": "attack-on-titan", "nome": "Attack on Titan", "slug": "attack-on-titan|shingeki", "rx": "Attack on Titan|Shingeki", "tcg": ""},
-  {"id": "hatsune-miku", "nome": "Hatsune Miku", "slug": "hatsune-miku|miku|vocaloid", "rx": "Hatsune Miku|Vocaloid", "tcg": ""},
-  {"id": "pokemon", "nome": "Pokémon", "slug": "pokemon", "rx": "Pok[eé]mon", "tcg": "pokemon"},
-  {"id": "digimon", "nome": "Digimon", "slug": "digimon", "rx": "Digimon", "tcg": "digimon"},
-  {"id": "gundam", "nome": "Gundam", "slug": "gundam|gunpla", "rx": "Gundam|Gunpla", "tcg": "gundam"},
-  {"id": "slime", "nome": "That Time I Got Reincarnated as a Slime", "slug": "reincarnated-as-a-slime|tensura", "rx": "Reincarnated as a Slime|Tensura", "tcg": ""},
-  {"id": "frieren", "nome": "Frieren", "slug": "frieren", "rx": "Frieren", "tcg": ""},
-  {"id": "kaguya-sama", "nome": "Kaguya-sama: Love Is War", "slug": "kaguya", "rx": "Kaguya", "tcg": ""},
-  {"id": "apothecary-diaries", "nome": "The Apothecary Diaries", "slug": "apothecary|kusuriya", "rx": "Apothecary|Kusuriya", "tcg": ""},
-  {"id": "sailor-moon", "nome": "Sailor Moon", "slug": "sailor-moon", "rx": "Sailor Moon", "tcg": ""},
-  {"id": "evangelion", "nome": "Evangelion", "slug": "evangelion", "rx": "Evangelion", "tcg": ""},
-  {"id": "re-zero", "nome": "Re:Zero", "slug": "re-zero|rezero", "rx": "Re:? ?Zero", "tcg": ""},
-  {"id": "bleach", "nome": "Bleach", "slug": "bleach", "rx": "\\bBleach\\b", "tcg": ""},
-  {"id": "hunter-x-hunter", "nome": "Hunter x Hunter", "slug": "hunter-x-hunter", "rx": "Hunter ?x ?Hunter", "tcg": ""},
-  {"id": "jojo", "nome": "JoJo's Bizarre Adventure", "slug": "jojo", "rx": "JoJo", "tcg": ""},
-  {"id": "dandadan", "nome": "Dandadan", "slug": "dandadan", "rx": "Dan ?Da ?Dan", "tcg": ""},
-  {"id": "sakamoto-days", "nome": "Sakamoto Days", "slug": "sakamoto", "rx": "Sakamoto", "tcg": ""},
-  {"id": "solo-leveling", "nome": "Solo Leveling", "slug": "solo-leveling", "rx": "Solo Leveling", "tcg": ""},
-  {"id": "blue-lock", "nome": "Blue Lock", "slug": "blue-lock", "rx": "Blue Lock", "tcg": ""},
-  {"id": "haikyu", "nome": "Haikyu!!", "slug": "haikyu", "rx": "Haikyu", "tcg": ""},
-  {"id": "oshi-no-ko", "nome": "Oshi no Ko", "slug": "oshi-no-ko", "rx": "Oshi no Ko", "tcg": ""},
-  {"id": "sword-art-online", "nome": "Sword Art Online", "slug": "sword-art-online", "rx": "Sword Art Online", "tcg": ""}
+  {
+   "id": "one-piece",
+   "nome": "One Piece",
+   "slug": "one-piece",
+   "rx": "\\bOne Piece\\b",
+   "tcg": "one-piece"
+  },
+  {
+   "id": "dragon-ball",
+   "nome": "Dragon Ball",
+   "slug": "dragon-ball",
+   "rx": "Dragon Ball",
+   "tcg": ""
+  },
+  {
+   "id": "naruto",
+   "nome": "Naruto",
+   "slug": "naruto|boruto",
+   "rx": "Naruto|Boruto",
+   "tcg": ""
+  },
+  {
+   "id": "demon-slayer",
+   "nome": "Demon Slayer",
+   "slug": "demon-slayer|kimetsu",
+   "rx": "Demon Slayer|Kimetsu",
+   "tcg": ""
+  },
+  {
+   "id": "jujutsu-kaisen",
+   "nome": "Jujutsu Kaisen",
+   "slug": "jujutsu",
+   "rx": "Jujutsu",
+   "tcg": ""
+  },
+  {
+   "id": "my-hero-academia",
+   "nome": "My Hero Academia",
+   "slug": "my-hero-academia|boku-no-hero",
+   "rx": "My Hero Academia|Boku no Hero",
+   "tcg": ""
+  },
+  {
+   "id": "chainsaw-man",
+   "nome": "Chainsaw Man",
+   "slug": "chainsaw-man",
+   "rx": "Chainsaw Man",
+   "tcg": ""
+  },
+  {
+   "id": "spy-x-family",
+   "nome": "Spy x Family",
+   "slug": "spy-x-family|spy-family",
+   "rx": "Spy ?x ?Family",
+   "tcg": ""
+  },
+  {
+   "id": "attack-on-titan",
+   "nome": "Attack on Titan",
+   "slug": "attack-on-titan|shingeki",
+   "rx": "Attack on Titan|Shingeki",
+   "tcg": ""
+  },
+  {
+   "id": "hatsune-miku",
+   "nome": "Hatsune Miku",
+   "slug": "hatsune-miku|miku|vocaloid",
+   "rx": "Hatsune Miku|Vocaloid",
+   "tcg": ""
+  },
+  {
+   "id": "pokemon",
+   "nome": "Pokémon",
+   "slug": "pokemon",
+   "rx": "Pok[eé]mon",
+   "tcg": "pokemon"
+  },
+  {
+   "id": "digimon",
+   "nome": "Digimon",
+   "slug": "digimon",
+   "rx": "Digimon",
+   "tcg": "digimon"
+  },
+  {
+   "id": "gundam",
+   "nome": "Gundam",
+   "slug": "gundam|gunpla",
+   "rx": "Gundam|Gunpla",
+   "tcg": "gundam"
+  },
+  {
+   "id": "slime",
+   "nome": "That Time I Got Reincarnated as a Slime",
+   "slug": "reincarnated-as-a-slime|tensura",
+   "rx": "Reincarnated as a Slime|Tensura",
+   "tcg": ""
+  },
+  {
+   "id": "frieren",
+   "nome": "Frieren",
+   "slug": "frieren",
+   "rx": "Frieren",
+   "tcg": ""
+  },
+  {
+   "id": "kaguya-sama",
+   "nome": "Kaguya-sama: Love Is War",
+   "slug": "kaguya",
+   "rx": "Kaguya",
+   "tcg": ""
+  },
+  {
+   "id": "apothecary-diaries",
+   "nome": "The Apothecary Diaries",
+   "slug": "apothecary|kusuriya",
+   "rx": "Apothecary|Kusuriya",
+   "tcg": ""
+  },
+  {
+   "id": "ramparts-of-ice",
+   "nome": "Ramparts of Ice",
+   "slug": "ramparts",
+   "rx": "Ramparts of Ice",
+   "tcg": ""
+  },
+  {
+   "id": "sailor-moon",
+   "nome": "Sailor Moon",
+   "slug": "sailor-moon",
+   "rx": "Sailor Moon",
+   "tcg": ""
+  },
+  {
+   "id": "evangelion",
+   "nome": "Evangelion",
+   "slug": "evangelion",
+   "rx": "Evangelion",
+   "tcg": ""
+  },
+  {
+   "id": "re-zero",
+   "nome": "Re:Zero",
+   "slug": "re-zero|rezero",
+   "rx": "Re:? ?Zero",
+   "tcg": ""
+  },
+  {
+   "id": "bleach",
+   "nome": "Bleach",
+   "slug": "bleach",
+   "rx": "\\bBleach\\b",
+   "tcg": ""
+  },
+  {
+   "id": "hunter-x-hunter",
+   "nome": "Hunter x Hunter",
+   "slug": "hunter-x-hunter",
+   "rx": "Hunter ?x ?Hunter",
+   "tcg": ""
+  },
+  {
+   "id": "jojo",
+   "nome": "JoJo's Bizarre Adventure",
+   "slug": "jojo",
+   "rx": "JoJo",
+   "tcg": ""
+  },
+  {
+   "id": "dandadan",
+   "nome": "Dandadan",
+   "slug": "dandadan",
+   "rx": "Dan ?Da ?Dan",
+   "tcg": ""
+  },
+  {
+   "id": "sakamoto-days",
+   "nome": "Sakamoto Days",
+   "slug": "sakamoto",
+   "rx": "Sakamoto",
+   "tcg": ""
+  },
+  {
+   "id": "solo-leveling",
+   "nome": "Solo Leveling",
+   "slug": "solo-leveling",
+   "rx": "Solo Leveling",
+   "tcg": ""
+  },
+  {
+   "id": "blue-lock",
+   "nome": "Blue Lock",
+   "slug": "blue-lock",
+   "rx": "Blue Lock",
+   "tcg": ""
+  },
+  {
+   "id": "haikyu",
+   "nome": "Haikyu!!",
+   "slug": "haikyu",
+   "rx": "Haikyu",
+   "tcg": ""
+  },
+  {
+   "id": "oshi-no-ko",
+   "nome": "Oshi no Ko",
+   "slug": "oshi-no-ko",
+   "rx": "Oshi no Ko",
+   "tcg": ""
+  },
+  {
+   "id": "sword-art-online",
+   "nome": "Sword Art Online",
+   "slug": "sword-art-online",
+   "rx": "Sword Art Online",
+   "tcg": ""
+  }
  ],
  "excluir": "booster|-deck|starter|card-game|tcg|sleeves|playmat|binder|deck-box|toploader|elite-trainer|assemble|album"
 }
