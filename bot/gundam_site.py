@@ -353,7 +353,7 @@ def gerar(saida, cal):
              f'<p class="lks2">{bt("/gunpla/", "🤖 Ver todos os Gunpla", False)}</p></section>\n'
              + (f'<section class="sec"><h2>Gundam Card Game acabado de chegar</h2>{grelha(recentes([d for d in cartas if d["tipo"] == "TCG"] or cartas, 4))}'
                 f'<p class="lks2">{bt("/gundam-card-game/", "🃏 Ver tudo de Gundam Card Game", False)}</p></section>\n' if cartas else "")
-             + (f'<section class="sec"><h2>Gundam Assemble acabado de chegar</h2>{grelha(recentes([d for d in assemble if not re.search(r"color|paint", d["nome"], re.I)] or assemble, 4))}'
+             + (f'<section class="sec"><h2>Gundam Assemble acabado de chegar</h2>{grelha(recentes([d for d in assemble if not re.search(r"acrysion|aqueous|\bcolor\b", d["nome"], re.I)] or assemble, 4))}'
                 f'<p class="lks2">{bt("/gundam-assemble/", "⚔️ Ver tudo de Gundam Assemble", False)}</p></section>\n' if assemble else "")
              + f'<section class="sec"><h2>Escolhe por grau</h2><div class="tiles">{graus_t}</div></section>\n'
              + (f'<section class="sec"><h2>Escolhe por série</h2><div class="tiles">{series_t}</div></section>\n' if series_t else "")
