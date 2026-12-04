@@ -226,7 +226,8 @@ CSS = (".tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,
        ".etapas h2{margin:0 0 .3rem;font-size:1.15rem}.etapas .grid{margin-top:.8rem}"
        ".regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin:.6rem 0 1rem}.regras div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}"
        ".regras b{display:block;font-weight:500;margin-bottom:.2rem}.regras span{font-size:.88rem;color:var(--muted)}"
-       ".gnav span{color:var(--muted);font-size:.78rem;margin-left:.25rem}")
+       ".gnav span{color:var(--muted);font-size:.78rem;margin-left:.25rem}"
+       ".faixa{height:calc(clamp(110px,15vw,210px) + 120px)}")
 
 
 def casca(titulo, desc, url, cab, corpo, ld, og="", js="", lingua="pt", alt=None):
