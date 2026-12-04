@@ -16,6 +16,10 @@ on:
         description: "URL(s) de produto para juntar só ao site, sem anunciar no Discord."
         required: false
         default: ""
+      atualizar:
+        description: "Atualizar preços e stock já: parte do endereço dos produtos (ou expressão regular, ex.: digimon.*booster)."
+        required: false
+        default: ""
       sem_discord:
         description: "Uma passagem normal, mas sem anunciar no Discord (os produtos novos só entram no site)."
         type: boolean
@@ -43,6 +47,7 @@ jobs:
       CICLO: ${{ (github.event_name == 'schedule' || github.event.inputs.ciclo == 'true') && '1' || '' }}
       TESTE: ${{ github.event.inputs.teste }}
       ADICIONAR: ${{ github.event.inputs.adicionar }}
+      ATUALIZAR: ${{ github.event.inputs.atualizar }}
       SEM_DISCORD: ${{ github.event.inputs.sem_discord }}
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +66,7 @@ jobs:
           passagem() {
             git fetch -q origin main && git reset -q --hard origin/main
             if [ -n "$TESTE" ]; then python3 bot/novidades.py bot/vistos.json --teste $TESTE
+            elif [ -n "$ATUALIZAR" ]; then python3 bot/novidades.py bot/vistos.json --atualizar "$ATUALIZAR"
             elif [ -n "$ADICIONAR" ]; then python3 bot/novidades.py bot/vistos.json --adicionar $ADICIONAR
             else python3 bot/novidades.py bot/vistos.json; fi
             python3 bot/pagina.py --sincronizar

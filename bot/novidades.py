@@ -9,7 +9,8 @@ e publica-os no canal ✨│novidades-wl através de um webhook (segredo DISCORD
 
 Os produtos anunciados também entram no site novidades.weatherlightgames.pt (ver bot/pagina.py).
 
-Uso: python3 bot/novidades.py bot/vistos.json [--teste URL ...] [--adicionar URL ...]
+Uso: python3 bot/novidades.py bot/vistos.json [--teste URL ...] [--adicionar URL ...] [--atualizar PADRÃO]
+  --atualizar  volta a ler preço e stock dos produtos cujo endereço corresponde ao padrão, em todos os sites
   --teste      publica esses produtos no Discord (e na página) já
   --adicionar  junta esses produtos só à página, sem os publicar no Discord
 """
@@ -227,9 +228,39 @@ def catalogo_gundam(atuais):
     if falta: print(f"Gundam: {min(len(falta), 40)} produtos juntados ({len(falta)} em falta).")
 
 
+def atualizar(padrao):
+    """Volta a ler preço, stock, nome e imagens dos produtos cujo endereço corresponde ao padrão (expressão regular),
+    em todos os sítios onde estão guardados: novidades (dados.json), sets, anime e Gundam."""
+    rx = re.compile(padrao, re.I)
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    ficheiros = [os.path.join(os.path.dirname(aqui), "dados.json")] + [os.path.join(aqui, f) for f in ("sets_produtos.json", "anime_produtos.json", "gundam_produtos.json")]
+    listas = {}
+    for f in ficheiros:
+        try: listas[f] = json.load(open(f))
+        except (FileNotFoundError, ValueError): pass
+    urls = sorted({d["url"] for l in listas.values() for d in l if rx.search(d["url"].rsplit("/", 1)[-1])})
+    novos = {}
+    for u in urls:
+        try: novos[u] = dados_produto(u)
+        except Exception as e: print("Atualizar: falhou", u, e)
+    for f, l in listas.items():
+        n = 0
+        for d in l:
+            x = novos.get(d["url"])
+            if not x: continue
+            for k in ("preco", "stock", "imagem", "imagens", "nome"):
+                if x.get(k) not in (None, "", []): d[k] = x[k]
+            d["lido"] = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime()); n += 1
+        if n: json.dump(l, open(f, "w"), ensure_ascii=False, indent=0 if f.endswith("produtos.json") else 1)
+    for u, x in novos.items(): print("Atualizado:", u.rsplit("/", 1)[-1], "→", x.get("preco"), x.get("stock"))
+    print(f"Atualizar: {len(novos)} de {len(urls)} produtos lidos.")
+
+
 def main():
     estado_f = sys.argv[1]
     webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
+    if "--atualizar" in sys.argv:
+        atualizar(sys.argv[sys.argv.index("--atualizar") + 1]); pagina.gerar(); return
     for modo in ("--teste", "--adicionar"):  # produtos indicados à mão
         if modo in sys.argv:
             urls = [u.split("?")[0].rstrip("/") for u in sys.argv[sys.argv.index(modo) + 1:]]
