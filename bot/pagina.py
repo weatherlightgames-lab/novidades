@@ -622,7 +622,7 @@ def categoria(chave, dados, ld_loja):
             for _, nome, pasta in JOGOS if pasta != "gundam-assemble") + "</nav></section>")
     anime = ""
     if chave in ("Figuras", "Model Kits", "Blind Boxes", "Peluches"):
-        extra = (' Os Gunpla estão também organizados por grau na <a href="https://anime.weatherlightgames.pt/gundam/"' + NOVA + '>página de Gundam</a>.') if chave == "Model Kits" else ""
+        extra = (' Para Gunpla, vê o <a href="https://gundam.weatherlightgames.pt/"' + NOVA + '>Gundam em Évora</a>, com os kits por grau e por série e o guia do primeiro Gunpla.') if chave == "Model Kits" else ""
         anime = ('<section class="box sabias"><h2>Procuras algo do teu anime favorito?</h2><p class="m">No <a href="https://anime.weatherlightgames.pt/"' + NOVA
                  + '>Anime em Évora</a> tens tudo o que está disponível agora, organizado por anime: One Piece, Frieren, Jujutsu Kaisen, Hatsune Miku e muitos mais.'
                  + extra + '</p><p class="lks2"><a class="insc" href="https://anime.weatherlightgames.pt/"' + NOVA + '>🌸 Escolhe o teu anime</a></p></section>\n')
@@ -913,7 +913,7 @@ def gerar():
         f"# Novidades Weatherlight\n\n> Produtos que acabaram de chegar à Weatherlight Games & Collectibles, loja de hobby em Évora "
         f"(Alentejo, Portugal): Trading Card Games, acessórios, figuras de anime, Model Kits, miniaturas, TTRPGs, blind boxes e peluches. Atualizado de hora a hora.\n\n"
         f"- [Novidades Weatherlight]({url})\n- [Primeira compra: pagamentos, envios, levantamento e devoluções]({BASE}/primeira-compra/)\n"
-        f"- [Guia de produtos por categoria]({BASE}/guia/)\n- [Arquivo de novidades por mês]({BASE}/arquivo/)\n" + "".join(f"- [{v['h1']}]({BASE}/{v['slug']}/)\n" for v in CATEGORIAS.values()) + "".join(f"- [{set_nome(s)} ({s['jogo']}) em Évora]({BASE}/sets/{s['slug']}/)\n" for s in SETS) + f"- [Vens de fora de Évora? (Montemor-o-Novo, Vendas Novas, Estremoz, Beja…)]({BASE}/vens-de-fora/)\n- [English version]({BASE}/en/)\n- [Feed RSS]({url}feed.xml)\n- [Loja online]({LOJA}/)\n- [Calendário de eventos]({EVENTOS}/)\n- [Anime em Évora: produtos por anime](https://anime.weatherlightgames.pt/)\n\n"
+        f"- [Guia de produtos por categoria]({BASE}/guia/)\n- [Arquivo de novidades por mês]({BASE}/arquivo/)\n" + "".join(f"- [{v['h1']}]({BASE}/{v['slug']}/)\n" for v in CATEGORIAS.values()) + "".join(f"- [{set_nome(s)} ({s['jogo']}) em Évora]({BASE}/sets/{s['slug']}/)\n" for s in SETS) + f"- [Vens de fora de Évora? (Montemor-o-Novo, Vendas Novas, Estremoz, Beja…)]({BASE}/vens-de-fora/)\n- [English version]({BASE}/en/)\n- [Feed RSS]({url}feed.xml)\n- [Loja online]({LOJA}/)\n- [Calendário de eventos]({EVENTOS}/)\n- [Anime em Évora: produtos por anime](https://anime.weatherlightgames.pt/)\n- [Gundam em Évora: Gunpla, Gundam Card Game e Gundam Assemble](https://gundam.weatherlightgames.pt/)\n\n"
         "## Últimas novidades\n\n" + "".join(f"- [{d['nome']}]({d['url']}) · {preco(d.get('preco'))}\n" for d in vis[:40]))
     return url
 

@@ -202,7 +202,7 @@ def cartao_anime(f, n, site, href=True, rodape=None):
     sem = "" if im.get("src") else f'<b>{html.escape(f["nome"])}</b>'
     info = rodape if rodape is not None else (f'{n} produto{"s" if n != 1 else ""} na loja' if n else "Brevemente na loja")
     tag = "a" if href else "div"
-    attr = f' href="/{f["id"]}/"' if href else ""
+    attr = (' href="https://gundam.weatherlightgames.pt/"' if f["id"] == "gundam" else f' href="/{f["id"]}/"') if href else ""
     return (f'<{tag} class="anc" data-n="{n}"{attr}><span class="anc-im{" sem" if sem else ""}" style="{fundo}">{sem}</span>'
             f'<span class="anc-t"><strong>{html.escape(f["nome"])}</strong><small>{info}</small></span></{tag}>')
 
@@ -282,6 +282,12 @@ def gerar(saida):
     for k in ativos:
         f, lista = fr[k], por[k]
         url = f"{BASE}/{k}/"
+        if k == "gundam":  # o Gundam tem site próprio: esta página só reencaminha
+            escrever(saida, "gundam/index.html", '<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Gundam em Évora</title>'
+                     '<meta name="robots" content="noindex"><link rel="canonical" href="https://gundam.weatherlightgames.pt/">'
+                     '<meta http-equiv="refresh" content="0; url=https://gundam.weatherlightgames.pt/"></head>'
+                     '<body><p><a href="https://gundam.weatherlightgames.pt/">Gundam em Évora</a></p></body></html>')
+            continue
         im = site.get("imagens", {}).get(k, {})
         h1 = f"{html.escape(f['nome'])} <em>em Évora</em>"
         tipos = [t for t in CATS if any(d["tipo"] == t for d in lista)]
