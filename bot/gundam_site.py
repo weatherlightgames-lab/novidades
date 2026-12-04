@@ -227,7 +227,10 @@ CSS = (".tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,
        ".regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin:.6rem 0 1rem}.regras div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}"
        ".regras b{display:block;font-weight:500;margin-bottom:.2rem}.regras span{font-size:.88rem;color:var(--muted)}"
        ".gnav span{color:var(--muted);font-size:.78rem;margin-left:.25rem}"
-       ".faixa{height:calc(clamp(110px,15vw,210px) + 120px)}")
+       ".faixa{height:calc(clamp(110px,15vw,210px) + 120px)}"
+       ".ver div{display:grid;gap:.25rem}.ver small{color:var(--sea-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.ver a{font-size:.85rem}"
+       ".uc{margin:.4rem 0 0;padding-left:1.3rem;display:grid;gap:.35rem}.uc b{font-weight:500}"
+       ".gl{margin:0;display:grid;gap:.7rem}.gl dt{font-weight:500}.gl dd{margin:.15rem 0 0;color:var(--muted)}.gl dd a{white-space:nowrap}")
 
 
 def casca(titulo, desc, url, cab, corpo, ld, og="", js="", lingua="pt", alt=None):
@@ -300,6 +303,156 @@ FAQ_ASSEMBLE = [
 ]
 
 
+# ---------------- Fase 3: ver Gundam, glossário, inglês ----------------
+VER = [
+    {"perfil": "Nunca vi Gundam e quero começar por algo atual", "titulo": "The Witch from Mercury (2022)", "serie": "witch-from-mercury",
+     "txt": "Uma história independente, com 24 episódios em duas temporadas. Não precisas de saber nada antes, e é a série que mais trouxe gente nova ao Gundam nos últimos anos."},
+    {"perfil": "Gosto de histórias de guerra mais duras", "titulo": "Iron-Blooded Orphans (2015)", "serie": "iron-blooded-orphans",
+     "txt": "50 episódios, independente de todas as outras séries. Crianças-soldado em Marte, política e combates corpo a corpo com Mobile Suits pesados."},
+    {"perfil": "Quero o clássico, por onde tudo começou", "titulo": "Mobile Suit Gundam (1979)", "serie": "universal-century",
+     "txt": "A série original da Guerra de Um Ano, com Amuro Ray e Char Aznable. Se preferires algo mais curto, há a versão em três filmes. Depois seguem-se Zeta Gundam, ZZ e Char's Counterattack."},
+    {"perfil": "Quero ação e Mobile Suits espetaculares", "titulo": "Gundam 00 (2007)", "serie": "gundam-00",
+     "txt": "Duas temporadas e um filme. Uma organização com quatro Gundams tenta acabar com todas as guerras pela força: um ótimo ponto de entrada."},
+    {"perfil": "Adoro personagens e dramas a sério", "titulo": "Gundam SEED (2002)", "serie": "seed",
+     "txt": "SEED, SEED Destiny e o filme SEED Freedom (2024). Muito popular, com alguns dos Gundams mais famosos: Strike, Freedom e Justice."},
+    {"perfil": "Gosto de séries dos anos 90", "titulo": "Gundam Wing (1995)", "serie": "wing",
+     "txt": "Cinco pilotos, cinco Gundams e uma banda sonora que marcou uma geração. Continua em Endless Waltz."},
+    {"perfil": "Já vi o original e quero uma surpresa", "titulo": "GQuuuuuuX (2025)", "serie": "gquuuuuux",
+     "txt": "12 episódios que imaginam outro desfecho para a Guerra de Um Ano. Aproveita-se muito mais depois de veres a série original."},
+    {"perfil": "Monto Gunpla e quero uma série sobre isso", "titulo": "Gundam Build Fighters (2013)", "serie": "build",
+     "txt": "25 episódios sobre quem monta e batalha com Gunpla. Leve, divertida e cheia de referências a todas as outras séries."},
+]
+UC = [("Mobile Suit Gundam", "1979", "A Guerra de Um Ano (ano 0079)"), ("The 08th MS Team", "1996", "A guerra vista do chão, durante a Guerra de Um Ano (OVA)"),
+      ("Gundam 0080: War in the Pocket", "1989", "Uma história curta e marcante, no fim da guerra (OVA)"), ("Gundam 0083: Stardust Memory", "1991", "O regresso de Zeon, em 0083 (OVA)"),
+      ("Zeta Gundam", "1985", "A guerra Gryps (0087)"), ("Gundam ZZ", "1986", "A primeira guerra de Neo Zeon (0088)"),
+      ("Char's Counterattack", "1988", "O confronto final entre Amuro e Char (filme, 0093)"), ("Gundam Unicorn", "2010", "Banagher e o Unicorn (OVA, 0096)"),
+      ("Hathaway", "2021", "Filmes, em 0105")]
+LINHAS = [("Universal Century", "A linha original: Gundam, Zeta, Unicorn, Hathaway…"), ("Future Century", "G Gundam"), ("After Colony", "Gundam Wing"),
+          ("After War", "Gundam X"), ("Correct Century", "Turn A Gundam"), ("Cosmic Era", "SEED e SEED Destiny"), ("Anno Domini", "Gundam 00"),
+          ("Advanced Generation", "Gundam AGE"), ("Regild Century", "Reconguista in G"), ("Post Disaster", "Iron-Blooded Orphans"), ("Ad Stella", "The Witch from Mercury")]
+FAQ_VER = [
+    ("Por onde devo começar a ver Gundam?", "Se nunca viste nada, começa por The Witch from Mercury, Iron-Blooded Orphans ou Gundam 00: são independentes e não precisas de saber nada antes. Se queres o clássico, começa por Mobile Suit Gundam (1979)."),
+    ("Tenho de ver as séries de Gundam por ordem?", "Não. Gundam tem várias linhas temporais independentes. Só o Universal Century (a linha original) se vê de preferência por ordem."),
+    ("Qual é a série de Gundam mais fácil para começar?", "The Witch from Mercury: é recente, curta (24 episódios) e não depende de nenhuma outra série."),
+    ("Preciso de ver Gundam para montar Gunpla ou jogar?", "Não. Muita gente começa pelos kits ou pelos jogos e só depois vê as séries. Mas conhecer a história dá outro gosto ao teu Mobile Suit preferido."),
+]
+GLOSSARIO = [
+    ("Action Base", "Suporte para expor o Gunpla em pose de voo ou de combate.", "/ferramentas/"),
+    ("Base (Gundam Card Game)", "Carta que fica em jogo a proteger-te, como a EX Base com que começas cada partida.", "/gundam-card-game/"),
+    ("Beam Saber", "A espada de energia dos Mobile Suits, uma das armas mais icónicas de Gundam.", ""),
+    ("Decal", "Autocolante de detalhe. Os de água (Water Slide) são mais finos e ficam com aspeto pintado.", "/ferramentas/"),
+    ("Entry Grade (EG)", "O grau mais simples de Gunpla, 1/144: as peças soltam-se à mão.", "/gunpla/entry-grade/"),
+    ("Gate", "O ponto onde a peça está ligada à grelha. É aí que se corta com o alicate.", "/primeiro-gunpla/"),
+    ("Grau (Grade)", "A categoria de um Gunpla, que indica tamanho, detalhe e dificuldade: EG, HG, RG, MG, PG e SD.", "/gunpla/"),
+    ("Gundam Assemble", "O jogo de miniaturas de Gundam da Bandai.", "/gundam-assemble/"),
+    ("Gundam Card Game", "O jogo de cartas colecionáveis de Gundam da Bandai.", "/gundam-card-game/"),
+    ("Gundam Marker", "Marcador feito para Gunpla, para retocar detalhes e fazer panel lining.", "/ferramentas/"),
+    ("Gunpla", "Model Kit de Gundam (Gundam + Plastic Model), da Bandai.", "/gunpla/"),
+    ("High Grade (HG)", "O grau mais popular de Gunpla, 1/144, com a maior variedade de modelos.", "/gunpla/hg/"),
+    ("Inner Frame", "Estrutura interna que existe nos Real Grade, Master Grade e Perfect Grade.", "/gunpla/mg/"),
+    ("Kitbash", "Juntar peças de vários kits para criar um Mobile Suit personalizado.", ""),
+    ("Marca de corte (Nub)", "O resto de plástico que fica na peça depois de a cortar. Sai com uma lima ou esponja abrasiva.", "/primeiro-gunpla/"),
+    ("Master Grade (MG)", "Gunpla 1/100, com estrutura interna completa.", "/gunpla/mg/"),
+    ("Mobile Suit", "Os robôs pilotados do universo Gundam. Nem todos são Gundams: o Zaku também é um Mobile Suit.", ""),
+    ("Newtype", "Pessoas com capacidades especiais de perceção no Universal Century, como Amuro e Char.", "/ver-gundam/"),
+    ("Nipper", "Alicate de corte para soltar as peças da grelha. A única ferramenta indispensável.", "/ferramentas/"),
+    ("Panel lining", "Escurecer as linhas entre painéis para dar profundidade ao kit.", "/ferramentas/"),
+    ("Perfect Grade (PG)", "O topo dos Gunpla, 1/60, enorme e cheio de detalhe.", "/gunpla/pg/"),
+    ("Pilot (Gundam Card Game)", "Carta de personagem que se junta a uma Unit para a tornar mais forte.", "/gundam-card-game/"),
+    ("Real Grade (RG)", "Gunpla 1/144 com detalhe de kit grande e estrutura interna.", "/gunpla/rg/"),
+    ("Resource", "No Gundam Card Game, as cartas do Resource Deck (10) que pagam o que jogas.", "/gundam-card-game/"),
+    ("Runner", "A grelha de plástico onde vêm as peças, identificada por uma letra.", "/primeiro-gunpla/"),
+    ("SD (Super Deformed)", "Gunpla pequenos e cabeçudos, rápidos de montar.", "/gunpla/sd/"),
+    ("Shield (Gundam Card Game)", "As 6 cartas de proteção com que cada jogador começa.", "/gundam-card-game/"),
+    ("Snap-Fit", "Encaixe por pressão: os Gunpla montam-se sem cola.", "/primeiro-gunpla/"),
+    ("Squad (Gundam Assemble)", "O grupo de Mobile Suits que cada jogador leva para a batalha.", "/gundam-assemble/"),
+    ("Straight build", "Montar o kit tal como vem, sem pintura nem modificações.", "/primeiro-gunpla/"),
+    ("Tactics Card", "No Gundam Assemble, cartas com ações especiais que mudam o rumo do combate.", "/gundam-assemble/"),
+    ("Topcoat", "Verniz em spray (mate, acetinado ou brilhante) que uniformiza e protege o acabamento.", "/ferramentas/"),
+    ("Universal Century", "A linha temporal original de Gundam, iniciada em 1979.", "/series/universal-century/"),
+    ("Zeon", "O Principado de Zeon, o lado inimigo da Federação da Terra na série original.", "/ver-gundam/"),
+]
+
+
+def fase3(saida, site, disp, ev, ld_loja, pagina, por_serie, series_ok, gunpla, pedido):
+    ok = {s["id"] for s in series_ok}
+    # ---- Por onde começar a ver Gundam ----
+    cards = ""
+    for v in VER:
+        n = len(por_serie.get(v["serie"], []))
+        link = (f'<a href="/series/{v["serie"]}/">{n_txt(n)} desta série →</a>' if v["serie"] in ok else "")
+        cards += f'<div><small>{html.escape(v["perfil"])}</small><b>{v["titulo"]}</b><span>{v["txt"]}</span>{link}</div>'
+    uc = "".join(f'<li><b>{t}</b> <span class="m">({a})</span> · {d}</li>' for t, a, d in UC)
+    linhas = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in LINHAS)
+    corpo = (f'<p class="intro-cat">Gundam tem mais de 45 anos e dezenas de séries, mas não tens de ver tudo nem começar pelo princípio. '
+             f'Há várias linhas temporais independentes, por isso podes escolher a que combina contigo. Aqui fica a nossa sugestão, da Weatherlight, em Évora.</p>\n'
+             f'<section class="sec"><h2>Escolhe pelo teu gosto</h2><div class="regras ver">{cards}</div></section>\n'
+             f'<section class="box"><h2>Universal Century: a ordem da linha original</h2><p class="m">Se começaste pelo clássico e queres continuar, esta é a ordem cronológica, dentro da história, das principais séries e filmes (entre parênteses, o ano de estreia):</p>'
+             f'<ol class="uc">{uc}</ol></section>\n'
+             f'<section class="box"><h2>As linhas temporais de Gundam</h2><p class="m">Cada linha temporal é um universo à parte: podes ver qualquer uma sem conhecer as outras.</p>'
+             f'<div class="regras">{linhas}</div></section>\n'
+             f'{caixa_loja("Já escolheste a tua série? Monta o Mobile Suit preferido: vê o guia <a href=\"/primeiro-gunpla/\">O meu primeiro Gunpla</a>.", [bt("/gunpla/", "🤖 Gunpla por série", False), bt("/primeiro-gunpla/", "📖 O meu primeiro Gunpla", False)])}\n'
+             f'<section class="box faq"><h2>Perguntas sobre ver Gundam</h2>{P.faq(FAQ_VER)}</section>')
+    pagina("ver-gundam/", "Por onde começar a ver Gundam? | Guia da Weatherlight, em Évora",
+           "Por onde começar a ver Gundam: que série escolher conforme o teu gosto (Witch from Mercury, Iron-Blooded Orphans, 00, o clássico de 1979), a ordem do Universal Century e as linhas temporais.",
+           cab("Por onde começar a <em>ver Gundam</em>?", "O guia da Weatherlight, em Évora, para entrar no universo Gundam", migalhas("Por onde começar a ver Gundam?"), site, "ver"),
+           corpo, [lambda u: faq_ld(u, FAQ_VER)], "ver")
+
+    # ---- Glossário ----
+    letras = {}
+    for t, d, l in sorted(GLOSSARIO, key=lambda x: unicodedata.normalize("NFKD", x[0]).lower()):
+        letras.setdefault(t[0].upper(), []).append((t, d, l))
+    nav = "".join(f'<a href="#l-{k}">{k}</a>' for k in letras)
+    corpo_g = ""
+    for k, itens in letras.items():
+        corpo_g += f'<section class="sec" id="l-{k}"><h2>{k}</h2><dl class="gl">'
+        for t, d, l in itens:
+            corpo_g += f'<dt id="{slugify(t)}">{html.escape(t)}</dt><dd>{d}{f" <a href=\"{l}\">Saber mais →</a>" if l else ""}</dd>'
+        corpo_g += "</dl></section>"
+    corpo = (f'<p class="intro-cat">Os termos que vais ouvir quando montas Gunpla ou jogas Gundam Card Game e Gundam Assemble, explicados de forma simples. '
+             f'Falta algum? Pergunta-nos na loja, em Évora.</p>\n<nav class="gnav">{nav}</nav>\n{corpo_g}')
+    termos = lambda u: {"@type": "DefinedTermSet", "name": "Glossário Gundam", "url": u, "inLanguage": "pt-PT",
+                        "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t, "description": d, "url": f"{u}#{slugify(t)}"} for t, d, _ in GLOSSARIO]}
+    pagina("glossario/", "Glossário Gundam | Gunpla, Gundam Card Game e Gundam Assemble explicados",
+           "Glossário Gundam: Gunpla, graus (EG, HG, RG, MG, PG), Nipper, panel lining, topcoat, Snap-Fit, Mobile Suit, termos do Gundam Card Game e do Gundam Assemble. Da Weatherlight, em Évora.",
+           cab("Glossário <em>Gundam</em>", "Os termos de Gunpla e dos jogos de Gundam, explicados pela Weatherlight", migalhas("Glossário"), site, "glossario"),
+           corpo, [termos], "glossario")
+
+    # ---- English ----
+    end = ld_loja.get("address", {})
+    faq_en = [("Do you sell Gunpla in Évora?", f"Yes. Weatherlight, in Évora's historic centre, has {len(gunpla)} Gundam model kits in stock right now: Entry Grade, High Grade, Real Grade and Master Grade."),
+              ("What is the best Gunpla for beginners?", "An Entry Grade or a High Grade kit. No glue or paint needed: parts snap together. All you need is a pair of nippers."),
+              ("Can I play Gundam Card Game in Évora?", "Yes, every week at Weatherlight: Pilot Lounge on Fridays and Pilot Party on Saturdays, plus release events. Sign-up is through the Bandai TCG+ app."),
+              ("What is Gundam Assemble?", "Bandai's Gundam miniatures game. We run Demo Events to learn and Friendly Battles. The Starter Set has everything two players need.")]
+    tiles = "".join([tile("/gunpla/", "Gunpla", f"{len(gunpla)} kits in stock, by grade and series", site, "gunpla", "🤖"),
+                     tile("/gundam-card-game/", "Gundam Card Game", "Weekly events, Starter Decks and boosters", site, "cartas", "🃏"),
+                     tile("/gundam-assemble/", "Gundam Assemble", "The miniatures game: demos and battles", site, "assemble", "⚔️"),
+                     tile("/ferramentas/", "Tools", "Nippers, Gundam Markers, paints, bases", site, "ferramentas", "🛠️")])
+    cab_en = (f'<header class="home cf">\n  <div class="wrap">\n    <span class="eyebrow">Gunpla · Gundam Card Game · Gundam Assemble</span>\n'
+              f'    <h1>Gundam <em>in Évora</em></h1>\n'
+              f'    <p class="sub">The Gundam universe at Weatherlight, your hobby shop in Évora, Alentejo</p>\n'
+              f'    <p class="lede">Visiting Évora? Weatherlight is a hobby shop in the historic centre with Gundam model kits (Gunpla), tools and paints, '
+              f'and weekly Gundam Card Game and Gundam Assemble events. This page shows only what is in stock right now.</p>\n'
+              f'    <div class="info"><span>{html.escape(end.get("streetAddress", ""))}, {html.escape(end.get("postalCode", ""))} Évora</span><span>{P.TELEFONE}</span>'
+              f'<a href="{ld_loja.get("hasMap", "")}"{P.NOVA}>📍 Map</a><a href="{loja("")}"{P.NOVA}>Online shop</a><a href="{P.INSTAGRAM}"{P.NOVA}>Instagram</a>'
+              f'<a href="/" hreflang="pt" lang="pt">🇵🇹 Português</a></div>\n  </div>\n</header>')
+    def card_en(d):
+        t = d["tipo"]
+        return A.card(d).replace(f'>{html.escape(t)}</span></span>', f'>{html.escape(P.TIPO_EN.get(t, t))}</span></span>', 1)
+    corpo = (f'<div class="tiles">{tiles}</div><p class="m small">Product pages are in Portuguese, but product names are in English.</p>\n'
+             f'<section class="sec"><h2>Gunpla just arrived</h2><div class="grid">{"".join(card_en(d) for d in recentes(gunpla, 8))}</div></section>\n'
+             f'<section class="box faq"><h2>Questions</h2>{P.faq(faq_en)}</section>\n'
+             f'<p class="ver"><a class="insc" href="{EV}/en/"{P.NOVA}>🏰 Visiting Weatherlight in Évora</a><a class="insc" href="{ANIME}/en/"{P.NOVA}>🌸 Anime in Évora</a>'
+             f'<a class="insc" href="/">🇵🇹 Versão portuguesa</a></p>')
+    url = BASE + "/en/"
+    ld = {"@context": "https://schema.org", "@graph": [ld_loja, {"@type": "CollectionPage", "name": "Gundam in Évora — Weatherlight", "url": url, "inLanguage": "en",
+          "about": {"@id": ld_loja["@id"]}}, faq_ld(url, faq_en)]}
+    A.escrever(saida, "en/index.html", casca("Gundam in Évora | Gunpla, Gundam Card Game and Gundam Assemble at Weatherlight",
+               f"Gundam in Évora, Portugal: {len(gunpla)} Gunpla model kits in stock, tools and paints, weekly Gundam Card Game and Gundam Assemble events at Weatherlight, in the historic centre.",
+               url, cab_en, corpo, ld, "", P.JS_FOTOS, lingua="en", alt={"pt": BASE + "/", "en": url}))
+    return url
+
+
 # ---------------- páginas ----------------
 def gerar(saida, cal):
     disp, site, ev = carregar(saida, cal)
@@ -337,7 +490,7 @@ def gerar(saida, cal):
                 f'    <div class="info"><span>{html.escape(end.get("streetAddress", ""))}, {html.escape(end.get("postalCode", ""))} Évora</span><span>{P.TELEFONE}</span>'
                 f'<a href="{loja("")}"{P.NOVA}>Loja online</a><a href="{P.INSTAGRAM}"{P.NOVA}>Instagram</a>'
                 f'<a href="{NOV}/"{P.NOVA}>🆕 Novidades</a><a href="{EV}/"{P.NOVA}>📅 Eventos</a><a href="{ANIME}/"{P.NOVA}>🌸 Anime</a>'
-                f'<a href="{NOV}/vens-de-fora/"{P.NOVA}>📍 Vens de fora de Évora?</a></div>\n  </div>\n</header>\n'
+                f'<a href="{NOV}/vens-de-fora/"{P.NOVA}>📍 Vens de fora de Évora?</a><a href="/glossario/">📚 Glossário</a><a href="/en/" hreflang="en" lang="en">🇬🇧 English</a></div>\n  </div>\n</header>\n'
                 + (f'<div class="faixa"><img src="{im["src"]}" alt="" style="object-position:{im.get("foco", "50% 30%")}" fetchpriority="high"></div>' if im.get("src") else ""))
     portas = "".join([
         tile("/gunpla/", "Gunpla", f"{n_txt(len(gunpla), 'kit', 'kits')} · por grau e por série", site, "gunpla", "🤖"),
@@ -345,6 +498,7 @@ def gerar(saida, cal):
         tile("/gundam-assemble/", "Gundam Assemble", "O jogo de miniaturas · Demos e Friendly Battles", site, "assemble", "⚔️"),
         tile("/primeiro-gunpla/", "O meu primeiro Gunpla", "Guia passo a passo para começar", site, "guia", "📖"),
         tile("/ferramentas/", "Ferramentas e acabamentos", f"Alicates, lixas, Gundam Markers e bases · {n_txt(len(ferr))}", site, "ferramentas", "🛠️"),
+        tile("/ver-gundam/", "Por onde começar a ver Gundam?", "Que série escolher e por que ordem", site, "ver", "📺"),
     ])
     graus_t = "".join(tile(f"/gunpla/{g['id']}/", f"{g['nome']} ({g['curto']})", f"{g['escala']} · {n_txt(len(por_grau[g['id']]), 'kit', 'kits')}", site, g["id"], g["curto"]) for g in GRAUS)
     series_t = "".join(tile(f"/series/{s['id']}/", s["nome"], n_txt(len(por_serie[s["id"]])), site, s["id"], "✦") for s in series_ok)
@@ -543,6 +697,8 @@ def gerar(saida, cal):
            corpo, [colecao_ld("Gundam Assemble em Évora", BASE + "/gundam-assemble/", recentes(assemble), ld_loja), lambda u: faq_ld(u, FAQ_ASSEMBLE)]
            + eventos_ld([e for e in ev if e["jogo"] == "assemble"], ld_loja), "assemble")
 
+    urls.append(fase3(saida, site, disp, ev, ld_loja, pagina, por_serie, series_ok, gunpla, pedido))
+
     # ---- sitemap, robots, llms ----
     hoje = dt.date.today().isoformat()
     A.escrever(saida, "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -557,7 +713,9 @@ def gerar(saida, cal):
     L += [f"- [{s['nome']}]({BASE}/series/{s['id']}/): {len(por_serie[s['id']])} produtos" for s in series_ok]
     L += [f"- [O meu primeiro Gunpla]({BASE}/primeiro-gunpla/): guia passo a passo", f"- [Ferramentas e acabamentos]({BASE}/ferramentas/)",
           f"- [Gundam Card Game em Évora]({BASE}/gundam-card-game/): eventos semanais (Pilot Lounge à sexta, Pilot Party ao sábado)",
-          f"- [Gundam Assemble em Évora]({BASE}/gundam-assemble/): o jogo de miniaturas, Demo Events e Friendly Battles", "", "## Próximos eventos", ""]
+          f"- [Gundam Assemble em Évora]({BASE}/gundam-assemble/): o jogo de miniaturas, Demo Events e Friendly Battles",
+          f"- [Por onde começar a ver Gundam?]({BASE}/ver-gundam/): que série escolher e a ordem do Universal Century",
+          f"- [Glossário Gundam]({BASE}/glossario/)", f"- [Gundam in Évora (English)]({BASE}/en/)", "", "## Próximos eventos", ""]
     L += [f"- {e['data'].isoformat()} {e['hora']}: [{e['nome']} — {JOGO_NOME[e['jogo']]}]({e['url']})" for e in ev[:10]] or ["- Ver o calendário de eventos."]
     L += ["", "## Mais", "", f"- [Calendário de eventos]({EV}/)", f"- [Novidades Weatherlight]({NOV}/)", f"- [Anime em Évora]({ANIME}/)"]
     A.escrever(saida, "llms.txt", "\n".join(L) + "\n")
