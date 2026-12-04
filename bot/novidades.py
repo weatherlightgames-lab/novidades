@@ -190,6 +190,43 @@ def catalogo_anime(atuais):
     if falta: print(f"Anime: {min(len(falta), 40)} produtos juntados ({len(falta)} em falta).")
 
 
+GUNDAM_RX = (r"gundam|gunpla|^model-kit-(?:hg[a-z]*|mg[a-z]*|rg|pg|eg|entry-grade|sd|re-100|full-mechanics|1-144|1-100|1-60)-"
+             r"|^bandai-spirits-(?:entry|model|.*nipper|.*sanding|.*tool)|action-base")
+GUNDAM_FORA = r"ryuoumaru|hueckebein|digimon|one-piece|magic-the-gathering"
+
+
+def catalogo_gundam(atuais):
+    """Tudo o que é Gundam na loja (Gunpla, Gundam Card Game, Gundam Assemble, ferramentas, figuras) para
+    gundam.weatherlightgames.pt. Guarda bot/gundam_produtos.json: até 40 produtos novos por passagem e
+    volta a ler o stock de 20 dos mais antigos."""
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    f = os.path.join(aqui, "gundam_produtos.json")
+    try: cat = json.load(open(f))
+    except (FileNotFoundError, ValueError): cat = []
+    sim, fora = re.compile(GUNDAM_RX, re.I), re.compile(GUNDAM_FORA, re.I)
+    quer = lambda u: bool(sim.search(u.rsplit("/", 1)[-1])) and not fora.search(u.rsplit("/", 1)[-1])
+    por_url = {d["url"]: d for d in cat if d["url"] in atuais and quer(d["url"])}
+    falta = sorted(u for u in atuais if u not in por_url and quer(u))
+    agora = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
+    for u in falta[:40]:
+        try:
+            d = dados_produto(u)
+            if not d.get("nome"): continue
+            d["data"] = d["lido"] = agora
+            por_url[u] = d
+        except Exception as e: print("Gundam: falhou", u, e)
+    for d in sorted(por_url.values(), key=lambda d: d.get("lido", ""))[:20]:
+        try:
+            n = dados_produto(d["url"])
+            for k in ("preco", "stock", "imagem", "imagens", "nome"):
+                if n.get(k): d[k] = n[k]
+            d["lido"] = agora
+        except Exception as e: print("Gundam: falhou", d["url"], e)
+    cat = sorted(por_url.values(), key=lambda d: d.get("data", ""), reverse=True)
+    json.dump(cat, open(f, "w"), ensure_ascii=False, indent=0)
+    if falta: print(f"Gundam: {min(len(falta), 40)} produtos juntados ({len(falta)} em falta).")
+
+
 def main():
     estado_f = sys.argv[1]
     webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
@@ -216,6 +253,8 @@ def main():
     except Exception as e: print("Sets: falhou", e)
     try: catalogo_anime(atuais)
     except Exception as e: print("Anime: falhou", e)
+    try: catalogo_gundam(atuais)
+    except Exception as e: print("Gundam: erro no catálogo", e)
     if novos:
         if not webhook and not sem_discord: sys.exit("Falta o segredo DISCORD_WEBHOOK.")
         ds = []
