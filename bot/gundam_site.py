@@ -227,7 +227,7 @@ CSS = (".tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,
        ".regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin:.6rem 0 1rem}.regras div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}"
        ".regras b{display:block;font-weight:500;margin-bottom:.2rem}.regras span{font-size:.88rem;color:var(--muted)}"
        ".gnav span{color:var(--muted);font-size:.78rem;margin-left:.25rem}"
-       ".faixa{height:calc(clamp(110px,15vw,210px) + 120px)}"
+       "body .faixa{height:calc(clamp(80px,10vw,140px) + 120px)!important}"
        ".ver div{display:grid;gap:.25rem}.ver small{color:var(--sea-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.ver a{font-size:.85rem}"
        ".uc{margin:.4rem 0 0;padding-left:1.3rem;display:grid;gap:.35rem}.uc b{font-weight:500}"
        ".gl{margin:0;display:grid;gap:.7rem}.gl dt{font-weight:500}.gl dd{margin:.15rem 0 0;color:var(--muted)}.gl dd a{white-space:nowrap}")
