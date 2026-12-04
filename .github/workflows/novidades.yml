@@ -67,11 +67,15 @@ jobs:
             publicar
           }
           if [ -z "$CICLO" ]; then passagem; exit 0; fi
-          VOLTAS=20   # 20 x 15 min = 5 horas
-          for v in $(seq 1 $VOLTAS); do
+          # Para por tempo e não por número de voltas: as passagens podem demorar vários minutos,
+          # e o ciclo tem de lançar o seguinte antes de chegar ao limite de 330 minutos do job.
+          INICIO=$(date +%s); v=0
+          while :; do
+            v=$((v+1))
             echo "::group::Passagem $v ($(date -u +%H:%M) UTC)"
             passagem
             echo "::endgroup::"
-            [ "$v" -lt "$VOLTAS" ] && sleep 900
+            [ $(( $(date +%s) - INICIO )) -ge 15300 ] && break   # 4h15 depois do início, já não espera mais
+            sleep 900
           done
           gh workflow run novidades.yml --repo "$GITHUB_REPOSITORY" -f ciclo=true && echo "Próximo ciclo lançado."

@@ -134,8 +134,11 @@ def carregar(saida, cal):
     return disp, site, ev
 
 
+DESTAQUES = []  # partes de endereços de produtos a mostrar primeiro (config.json → "destaques")
+
+
 def recentes(lista, n=None):
-    l = sorted(lista, key=lambda d: d.get("data", ""), reverse=True)
+    l = sorted(lista, key=lambda d: (any(x in d["url"] for x in DESTAQUES), d.get("data", "")), reverse=True)
     return l[:n] if n else l
 
 
@@ -299,6 +302,7 @@ FAQ_ASSEMBLE = [
 # ---------------- páginas ----------------
 def gerar(saida, cal):
     disp, site, ev = carregar(saida, cal)
+    DESTAQUES[:] = site.get("destaques", [])
     ld_loja = P.loja_ld(); ld_loja["@id"] = P.LOJA + "/#loja"
     js = P.JS_FOTOS + P.JS_FILTROS
     gunpla = [d for d in disp if d["secao"] == "gunpla"]
