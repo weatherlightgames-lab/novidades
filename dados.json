@@ -692,20 +692,22 @@
   "url": "https://www.weatherlightgames.pt/product/digimon-card-game-ignition-of-x-bt-27-booster-box-en",
   "nome": "Digimon Card Game: Ignition of X (BT-27) - Booster Box - EN",
   "preco": 99.9,
-  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a18afac-105023-01_digimon-card-game-ignition-of-x-bt-27-booster-box-en_a.jpg",
+  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4acf04a-165143-01_digimon-card-game-ignition-of-x-bt-27-booster-box-en_a.jpg",
   "imagens": [
-   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a18afac-105023-01_digimon-card-game-ignition-of-x-bt-27-booster-box-en_a.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4acf04a-165143-01_digimon-card-game-ignition-of-x-bt-27-booster-box-en_a.jpg",
    "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/5764860-105019-01_digimon-card-game-ignition-of-x-bt-27-booster-box-en_b.jpg"
   ],
   "marca": "Digimon Card Game",
   "gtin": "810199501765",
   "tipo": "TCG",
-  "data": "2026-11-27T11:16+00:00"
+  "data": "2026-11-27T11:16+00:00",
+  "stock": "InStock",
+  "lido": "2026-12-04T23:20:26+00:00"
  },
  {
   "url": "https://www.weatherlightgames.pt/product/digimon-card-game-ignition-of-x-bt-27-booster-en",
   "nome": "Digimon Card Game: Ignition of X (BT-27) - Booster - EN",
-  "preco": 5,
+  "preco": 4.9,
   "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/65cbbf4-104957-02_digimon-card-game-ignition-of-x-bt-27-booster-en.jpg",
   "imagens": [
    "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/65cbbf4-104957-02_digimon-card-game-ignition-of-x-bt-27-booster-en.jpg"
@@ -713,7 +715,9 @@
   "marca": "Digimon Card Game",
   "gtin": null,
   "tipo": "TCG",
-  "data": "2026-11-27T11:16+00:00"
+  "data": "2026-11-27T11:16+00:00",
+  "stock": "InStock",
+  "lido": "2026-12-04T23:20:26+00:00"
  },
  {
   "url": "https://www.weatherlightgames.pt/product/digimon-card-game-limited-card-pack-distancia-cero-lm-09-booster-box-6-pcs-en",
@@ -727,7 +731,9 @@
   "marca": "Digimon Card Game",
   "gtin": "810199505664",
   "tipo": "TCG",
-  "data": "2026-11-27T11:16+00:00"
+  "data": "2026-11-27T11:16+00:00",
+  "stock": "InStock",
+  "lido": "2026-12-04T23:20:26+00:00"
  },
  {
   "url": "https://www.weatherlightgames.pt/product/one-piece-card-game-gift-collection-one-piece-heroines-gc-2026-en",
@@ -1015,12 +1021,14 @@
   "marca": "Gundam Card Game",
   "gtin": "810199501314",
   "tipo": "TCG",
-  "data": "2026-11-22T19:55+00:00"
+  "data": "2026-11-22T19:55+00:00",
+  "stock": "InStock",
+  "lido": "2026-12-04T23:20:26+00:00"
  },
  {
   "url": "https://www.weatherlightgames.pt/product/gundam-card-game-eternal-nexus-eb01-extra-booster-en",
   "nome": "Gundam Card Game: Eternal Nexus (EB01) - Extra Booster - EN",
-  "preco": 5.5,
+  "preco": 4.9,
   "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bc5f799-195305-02_gundam-card-game-eternal-nexus-eb01-extra-booster-en.jpg",
   "imagens": [
    "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bc5f799-195305-02_gundam-card-game-eternal-nexus-eb01-extra-booster-en.jpg"
@@ -1028,7 +1036,9 @@
   "marca": "Gundam Card Game",
   "gtin": "810199501307",
   "tipo": "TCG",
-  "data": "2026-11-22T19:55+00:00"
+  "data": "2026-11-22T19:55+00:00",
+  "stock": "InStock",
+  "lido": "2026-12-04T23:20:26+00:00"
  },
  {
   "url": "https://www.weatherlightgames.pt/product/one-piece-card-game-starter-deck-baroque-works-st-38-en",
