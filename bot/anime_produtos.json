@@ -1744,7 +1744,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-06T12:31:46+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gquuuuuux-endymion-unit-awakened",
@@ -1762,7 +1762,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-06T12:31:46+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-deathscythe-hell",
@@ -1780,7 +1780,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-06T12:31:46+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-ex-rfv",
@@ -2424,7 +2424,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/mini-figura-yume-jujutsu-kaisen-bobble-hero-bobble-head-6-cm",
@@ -2440,7 +2440,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/mini-figura-yume-palverse-oshi-no-ko-9-cm",
@@ -2458,7 +2458,7 @@
 "stock": "InStock",
 "franquia": "oshi-no-ko",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-1-144-rx-78f00-e-gundam-ex-001-g-l-r-s-s-feather-unit",
@@ -2476,7 +2476,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-bandai-digimon-figure-rise-standard-amplified-beelzemon",
@@ -2494,7 +2494,7 @@
 "stock": "OutOfStock",
 "franquia": "digimon",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-bandai-digimon-figure-rise-standard-magnamon",
@@ -3053,7 +3053,7 @@
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-one-piece-sabo",
 "nome": "Funko POP! One Piece - Sabo",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/ded8177-101324-64_funko-pop-one-piece-sabo_a.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/ded8177-101324-64_funko-pop-one-piece-sabo_a.jpg",
@@ -3064,12 +3064,12 @@
 "stock": "InStock",
 "franquia": "one-piece",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-plus-one-piece-king",
 "nome": "Funko POP! Plus One Piece - King",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a97ab4b-112015-217_funko-pop-plus-one-piece-king_a.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a97ab4b-112015-217_funko-pop-plus-one-piece-king_a.jpg",
@@ -3080,12 +3080,12 @@
 "stock": "InStock",
 "franquia": "one-piece",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-pokemon-alakazam",
 "nome": "Funko POP! Pokémon - Alakazam",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/e32397f-165935-125_funko-pop-pokemon-alakazam_a.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/e32397f-165935-125_funko-pop-pokemon-alakazam_a.jpg",
@@ -3096,12 +3096,12 @@
 "stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-pokemon-caterpie",
 "nome": "Funko POP! Pokémon - Caterpie",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d82d4de-183010-110_funko-pop-pokemon-caterpie_a.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d82d4de-183010-110_funko-pop-pokemon-caterpie_a.jpg",
@@ -3112,12 +3112,12 @@
 "stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-pokemon-glaceon",
 "nome": "Funko POP! Pokémon - Glaceon",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bfbeb4d-215654-83_funko-pop-pokemon-glaceon_a.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bfbeb4d-215654-83_funko-pop-pokemon-glaceon_a.jpg",
@@ -3128,12 +3128,12 @@
 "stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-pokemon-growlithe",
 "nome": "Funko POP! Pokémon - Growlithe",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8bf91ec-194525-93_funko-pop-pokemon-growlithe_a.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8bf91ec-194525-93_funko-pop-pokemon-growlithe_a.jpg",
@@ -3144,12 +3144,12 @@
 "stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-pokemon-meowth",
 "nome": "Funko POP! Pokémon - Meowth",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6f88b71-183453-111_funko-pop-pokemon-meowth_b.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6f88b71-183453-111_funko-pop-pokemon-meowth_b.jpg",
@@ -3160,12 +3160,12 @@
 "stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-pokemon-munchlax",
 "nome": "Funko POP! Pokémon - Munchlax",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9be2b50-185025-129_funko-pop-pokemon-munchlax_a.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9be2b50-185025-129_funko-pop-pokemon-munchlax_a.jpg",
@@ -3176,12 +3176,12 @@
 "stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-pokemon-pidgeotto",
 "nome": "Funko POP! Pokémon - Pidgeotto",
-"preco": 14.9,
+"preco": 7.45,
 "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1099ae0-183827-112_funko-pop-pokemon-pidgeotto_a.jpg",
 "imagens": [
 "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1099ae0-183827-112_funko-pop-pokemon-pidgeotto_a.jpg",
@@ -3192,7 +3192,7 @@
 "stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T17:33:29+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-pokemon-pikachu-special-edition",
@@ -5456,7 +5456,7 @@
 "stock": "InStock",
 "franquia": "one-piece",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-one-piece-maximatic-plus-monkey-d-luffy-21-cm",
@@ -5474,7 +5474,7 @@
 "stock": "InStock",
 "franquia": "one-piece",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-one-piece-maximatic-plus-monkey-d-luffy-21-cm-2",
@@ -5492,7 +5492,7 @@
 "stock": "InStock",
 "franquia": "one-piece",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-06T12:07:35+00:00"
+"lido": "2026-12-06T18:21:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-one-piece-maximatic-plus-roronoa-zoro-28-cm",
