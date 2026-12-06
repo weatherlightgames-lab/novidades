@@ -1,5 +1,48 @@
 [
  {
+  "url": "https://www.weatherlightgames.pt/product/mini-figura-yume-frieren-beyond-journey-s-end-cosbi-8-cm",
+  "nome": "Mini Figura YuMe: Frieren: Beyond Journey's End - Cosbi (8 cm)",
+  "preco": 15.9,
+  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/38951b9-093946-37_frieren-assortiment-8-fig-cosbi-8cm_a.jpg",
+  "imagens": [
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/38951b9-093946-37_frieren-assortiment-8-fig-cosbi-8cm_a.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/e0b3614-093942-37_frieren-assortiment-8-fig-cosbi-8cm_b.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1c28e4e-093938-37_frieren-assortiment-8-fig-cosbi-8cm_c.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/501d0f0-093933-37_frieren-assortiment-8-fig-cosbi-8cm_d.jpg"
+  ],
+  "marca": "YuMe",
+  "gtin": "4895217557081",
+  "tipo": "Figuras",
+  "data": "2026-12-06T18:06+00:00"
+ },
+ {
+  "url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-glorious-victors-booster-box-en",
+  "nome": "Yu-Gi-Oh! TCG: Glorious Victors - Booster Box - EN",
+  "preco": 80,
+  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d600144-174931-01_yu-gi-oh-tcg-glorious-victors-booster-box-en_a.jpg",
+  "imagens": [
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d600144-174931-01_yu-gi-oh-tcg-glorious-victors-booster-box-en_a.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f5e336d-174927-01_yu-gi-oh-tcg-glorious-victors-booster-box-en_b.jpg"
+  ],
+  "marca": "Yu-Gi-Oh!",
+  "gtin": "4012927177761",
+  "tipo": "TCG",
+  "data": "2026-12-06T18:06+00:00"
+ },
+ {
+  "url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-glorious-victors-booster-en",
+  "nome": "Yu-Gi-Oh! TCG: Glorious Victors - Booster - EN",
+  "preco": 4,
+  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6e54422-174951-02_yu-gi-oh-tcg-glorious-victors-booster-en.jpg",
+  "imagens": [
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6e54422-174951-02_yu-gi-oh-tcg-glorious-victors-booster-en.jpg"
+  ],
+  "marca": "Yu-Gi-Oh!",
+  "gtin": "4012927173916",
+  "tipo": "TCG",
+  "data": "2026-12-06T18:06+00:00"
+ },
+ {
   "url": "https://www.weatherlightgames.pt/product/gamegenic-prime-playmat-black",
   "nome": "Gamegenic - Prime Playmat - Black",
   "preco": 12,
