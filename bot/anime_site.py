@@ -239,6 +239,7 @@ def casca(titulo, desc, url, cab, corpo, ld, og="", js="", lingua="pt", alt=None
     t = t.replace('href="/primeira-compra/"', f'href="{NOV}/primeira-compra/"')
     t = re.sub(r'<link rel="alternate" type="application/rss\+xml"[^>]*>\n', "", t)
     t = t.replace('content="Novidades WL"', 'content="Anime WL"')
+    t = t.replace("</head>", '<meta name="msvalidate.01" content="CB472B4C6F1D70A1ECD9B64A98E58EB9">\n</head>', 1)  # Bing Webmaster Tools
     return t.replace("</style>", CSS + "</style>", 1)
 
 
