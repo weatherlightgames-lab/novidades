@@ -69,32 +69,32 @@ def grau(nome):
 
 # ---------------- séries ----------------
 SERIES = [
-    {"id": "gquuuuuux", "nome": "GQuuuuuuX", "rx": r"gquuuuuux|\bgq\b|endymion|red gundam|hambrabi|challia|ortega|bocata|gfred|police zaku",
+    {"id": "gquuuuuux", "sigla": "GQuuuuuuX", "nome": "GQuuuuuuX", "rx": r"gquuuuuux|\bgq\b|endymion|red gundam|hambrabi|challia|ortega|bocata|gfred|police zaku",
      "txt": "Mobile Suit Gundam GQuuuuuuX (2025) imagina outra história para o Universal Century: e se Zeon tivesse ganho a Guerra de Um Ano? "
             "Kits como o GQuuuuuuX, o Red Gundam e as versões “GQ” dos Zaku, Gelgoog e Rick Dom."},
-    {"id": "build", "nome": "Gundam Build", "rx": r"\bhgb[fdm]\b|build|amazing exia|denial gundam|papillon|try burning|star burning|lightning gundam|winning gundam",
+    {"id": "build", "sigla": "BUILD", "nome": "Gundam Build", "rx": r"\bhgb[fdm]\b|build|amazing exia|denial gundam|papillon|try burning|star burning|lightning gundam|winning gundam",
      "txt": "Gundam Build Fighters, Build Divers e Build Metaverse são séries sobre quem monta e batalha com Gunpla. "
             "Os kits destas séries têm as siglas HGBF, HGBD e HGBM e muitas versões personalizadas de Gundams clássicos."},
-    {"id": "turn-a", "nome": "Turn A Gundam", "rx": r"turn a|\bwd-m01\b",
+    {"id": "turn-a", "sigla": "∀", "nome": "Turn A Gundam", "rx": r"turn a|\bwd-m01\b",
      "txt": "Turn A Gundam (1999) foi criado para os 20 anos do Gundam e passa-se muito depois de todas as outras linhas temporais. O Turn A, com o seu bigode, é um dos Gundams mais reconhecíveis."},
-    {"id": "g-gundam", "nome": "G Gundam", "rx": r"master gundam|shining gundam|god gundam|burning gundam|fuunsaiki|\bhgfc\b",
+    {"id": "g-gundam", "sigla": "G", "nome": "G Gundam", "rx": r"master gundam|shining gundam|god gundam|burning gundam|fuunsaiki|\bhgfc\b",
      "txt": "Mobile Fighter G Gundam (1994): os países resolvem as disputas num torneio de combate entre Gundams. Shining Gundam, God Gundam e Master Gundam."},
-    {"id": "witch-from-mercury", "nome": "The Witch from Mercury", "rx": r"aerial|lfrith|pharact|schwarzette|michaelis|darilbalde|calibarn|beguir|dilanza|heindree|demi trainer|demi barding|witch from mercury|gundvolva",
+    {"id": "witch-from-mercury", "sigla": "G-Witch", "nome": "The Witch from Mercury", "rx": r"aerial|lfrith|pharact|schwarzette|michaelis|darilbalde|calibarn|beguir|dilanza|heindree|demi trainer|demi barding|witch from mercury|gundvolva",
      "txt": "Mobile Suit Gundam: The Witch from Mercury (2022) segue a Suletta Mercury na Asticassia School of Technology. "
             "Uma das séries que mais trouxe gente nova ao Gunpla, com o Aerial, o Lfrith, o Pharact e o Schwarzette."},
-    {"id": "iron-blooded-orphans", "nome": "Iron-Blooded Orphans", "rx": r"barbatos|gusion|kimaris|flauros|bael\b|astaroth|vidar|graze|schwalbe|hyakuren|lupus|iron-blooded|\bibo\b",
+    {"id": "iron-blooded-orphans", "sigla": "IBO", "nome": "Iron-Blooded Orphans", "rx": r"barbatos|gusion|kimaris|flauros|bael\b|astaroth|vidar|graze|schwalbe|hyakuren|lupus|iron-blooded|\bibo\b",
      "txt": "Mobile Suit Gundam: Iron-Blooded Orphans (2015) conta a história do Mikazuki, do Orga e da Tekkadan, em Marte. "
             "O Barbatos e as suas formas Lupus e Lupus Rex são dos kits mais procurados."},
-    {"id": "gundam-00", "nome": "Gundam 00", "rx": r"\b00\b|exia|dynames|kyrios|virtue|raiser|qan\[?t\]?|quanta|cherudim|arios|seravee",
+    {"id": "gundam-00", "sigla": "00", "nome": "Gundam 00", "rx": r"\b00\b|exia|dynames|kyrios|virtue|raiser|qan\[?t\]?|quanta|cherudim|arios|seravee",
      "txt": "Mobile Suit Gundam 00 (2007): a Celestial Being usa Gundams com GN Drive para tentar acabar com todas as guerras. Exia, 00 Raiser, Dynames, Kyrios e Virtue."},
-    {"id": "wing", "nome": "Gundam Wing", "rx": r"wing gundam|wing zero|deathscythe|heavyarms|sandrock|shenlong|altron|epyon|tallgeese|\bleo\b|endless waltz",
+    {"id": "wing", "sigla": "WING", "nome": "Gundam Wing", "rx": r"wing gundam|wing zero|deathscythe|heavyarms|sandrock|shenlong|altron|epyon|tallgeese|\bleo\b|endless waltz",
      "txt": "Mobile Suit Gundam Wing (1995) e Endless Waltz: cinco jovens pilotos enviados das colónias para a Terra. Wing Zero, Deathscythe, Heavyarms, Sandrock, Shenlong e o Epyon."},
-    {"id": "seed", "nome": "Gundam SEED", "rx": r"strike|freedom|justice|destiny|legend gundam|aegis|buster gundam|duel|blitz|stargazer|gaia gundam|impulse|akatsuki|murasame|ignited|heine|black knight|shi-ve-a|gyan strom|\bseed\b|astray|providence|\bhgce\b",
+    {"id": "seed", "sigla": "SEED", "nome": "Gundam SEED", "rx": r"strike|freedom|justice|destiny|legend gundam|aegis|buster gundam|duel|blitz|stargazer|gaia gundam|impulse|akatsuki|murasame|ignited|heine|black knight|shi-ve-a|gyan strom|\bseed\b|astray|providence|\bhgce\b",
      "txt": "Mobile Suit Gundam SEED (2002), SEED Destiny (2004) e o filme SEED Freedom (2024): a guerra entre Naturais e Coordenadores na Cosmic Era. "
             "Strike, Freedom, Justice e Destiny, e os seus kits HGCE."},
-    {"id": "g-reconguista", "nome": "Reconguista in G", "rx": r"g-self|g-reco|g-arcane",
+    {"id": "g-reconguista", "sigla": "G-Reco", "nome": "Reconguista in G", "rx": r"g-self|g-reco|g-arcane",
      "txt": "Gundam Reconguista in G (2014), de Yoshiyuki Tomino, o criador do Gundam. O G-Self e as suas mochilas (Packs) são a estrela."},
-    {"id": "universal-century", "nome": "Universal Century", "rx": r"rx-7|rx-0|rx-9|rx-178|zaku|gouf|\bdom\b|gelgoog|gyan|char|sazabi|nu gundam|ν|unicorn|banshee|phenex|sinanju|kshatriya|jegan|hyaku|zeta|\bzz\b|mk-ii|mk-a|qubeley|hi-zack|nemo|kampfer|kaempfer|ez8|ground type|\bgm\b|acguy|zeong|narrative|hathaway|xi gundam|penelope|marasai|f91|crossbone|gustav karl|delta plus|msa-|amx-|ms-0|ms-1|thunderbolt|\bhguc\b",
+    {"id": "universal-century", "sigla": "U.C.", "nome": "Universal Century", "rx": r"rx-7|rx-0|rx-9|rx-178|zaku|gouf|\bdom\b|gelgoog|gyan|char|sazabi|nu gundam|ν|unicorn|banshee|phenex|sinanju|kshatriya|jegan|hyaku|zeta|\bzz\b|mk-ii|mk-a|qubeley|hi-zack|nemo|kampfer|kaempfer|ez8|ground type|\bgm\b|acguy|zeong|narrative|hathaway|xi gundam|penelope|marasai|f91|crossbone|gustav karl|delta plus|msa-|amx-|ms-0|ms-1|thunderbolt|\bhguc\b",
      "txt": "A linha temporal original, que começou em 1979 com Mobile Suit Gundam e a Guerra de Um Ano entre a Federação da Terra e o Principado de Zeon. "
             "Inclui Zeta, ZZ, Char's Counterattack, Unicorn, Hathaway e muitas mais: o RX-78-2, o Zaku de Char, o Sazabi, o ν Gundam e o Unicorn são daqui."},
 ]
@@ -227,6 +227,7 @@ CSS = (".tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,
        ".regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin:.6rem 0 1rem}.regras div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}"
        ".regras b{display:block;font-weight:500;margin-bottom:.2rem}.regras span{font-size:.88rem;color:var(--muted)}"
        ".gnav span{color:var(--muted);font-size:.78rem;margin-left:.25rem}"
+       ".tipo{font-family:var(--display,inherit);font-weight:600;font-size:2rem;letter-spacing:.06em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}"
        "body .faixa{height:calc(clamp(80px,10vw,140px) + 120px)!important}"
        ".ver div{display:grid;gap:.25rem}.ver small{color:var(--sea-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.ver a{font-size:.85rem}"
        ".uc{margin:.4rem 0 0;padding-left:1.3rem;display:grid;gap:.35rem}.uc b{font-weight:500}"
@@ -239,7 +240,9 @@ def casca(titulo, desc, url, cab, corpo, ld, og="", js="", lingua="pt", alt=None
 
 
 def cab(titulo, sub, crumbs, site, chave="banner"):
-    im = site.get("imagens", {}).get(chave) or site.get("imagens", {}).get("banner", {})
+    imgs = site.get("imagens", {})
+    reserva = "gunpla" if chave in {g["id"] for g in GRAUS} | {x["id"] for x in SERIES} else "banner"
+    im = imgs.get(chave) or imgs.get(reserva) or imgs.get("banner", {})
     return A.cab(titulo, sub, crumbs, im.get("src"), im.get("foco", "50% 30%"))
 
 
@@ -251,7 +254,8 @@ def tile(href, titulo, sub, site, chave, emoji="🤖"):
     im = site.get("imagens", {}).get(chave, {})
     fundo = (f'background-image:url({im["src"]});background-position:{im.get("foco", "50% 30%")}' if im.get("src")
              else f'background:linear-gradient(135deg,{A.cor(chave)},#13232a)')
-    return (f'<a class="tile" href="{href}"><span class="tile-im" style="{fundo}">{"" if im.get("src") else emoji}</span>'
+    marca = "" if im.get("src") else (f'<b class="tipo">{emoji}</b>' if len(emoji) > 1 and emoji.isascii() else emoji)
+    return (f'<a class="tile" href="{href}"><span class="tile-im" style="{fundo}">{marca}</span>'
             f'<span class="tile-t"><strong>{titulo}</strong><small>{sub}</small></span></a>')
 
 
@@ -285,7 +289,7 @@ FAQ_GUNPLA = [
     ("O que é Gunpla?", "São os Model Kits de Gundam (Gundam + Plastic Model), da Bandai. Na Weatherlight, em Évora, tens Entry Grade, High Grade, Real Grade e Master Grade, entre outros."),
     ("Qual é o melhor Gunpla para começar?", "Um Entry Grade (EG) ou um High Grade (HG). Têm instruções claras e montagem simples; alguns fazem-se em cerca de uma hora. Vê o guia <a href=\"/primeiro-gunpla/\">O meu primeiro Gunpla</a>."),
     ("Preciso de cola ou tinta para montar um Gunpla?", "Não. As peças encaixam por pressão (Snap-Fit) e já vêm em plástico colorido. Para começar basta um alicate de corte (Nipper) e uma lima ou esponja abrasiva."),
-    ("A Weatherlight organiza encontros de Model Kits?", "Sim! Organizamos regularmente encontros para montar, conversar e conhecer outros fãs, abertos a todos. Anunciamos as datas no Instagram."),
+    ("A Weatherlight organiza encontros de Model Kits?", "Sim! Os encontros de montagem voltam em 2027, com muitas novidades 👀. Anunciamos as datas no Instagram."),
     ("Não encontro o kit que procuro. Conseguem encomendá-lo?", "Sempre que possível, sim. Fala connosco e verificamos a disponibilidade junto dos nossos distribuidores."),
 ]
 FAQ_CARTAS = [
@@ -501,7 +505,7 @@ def gerar(saida, cal):
         tile("/ver-gundam/", "Por onde começar a ver Gundam?", "Que série escolher e por que ordem", site, "ver", "📺"),
     ])
     graus_t = "".join(tile(f"/gunpla/{g['id']}/", f"{g['nome']} ({g['curto']})", f"{g['escala']} · {n_txt(len(por_grau[g['id']]), 'kit', 'kits')}", site, g["id"], g["curto"]) for g in GRAUS)
-    series_t = "".join(tile(f"/series/{s['id']}/", s["nome"], n_txt(len(por_serie[s["id"]])), site, s["id"], "✦") for s in series_ok)
+    series_t = "".join(tile(f"/series/{s['id']}/", s["nome"], n_txt(len(por_serie[s["id"]])), site, s["id"], s.get("sigla", s["nome"])) for s in series_ok)
     corpo = (f'<div class="tiles">{portas}</div>\n'
              f'{eventos_html(ev)}\n'
              f'<section class="sec"><h2>Gunpla acabados de chegar</h2>{grelha(recentes(gunpla, 8))}'
@@ -599,7 +603,7 @@ def gerar(saida, cal):
     corpo = (f'<p class="intro-cat">Nunca montaste um Gunpla? É mais fácil do que parece: não precisas de cola, nem de tinta, nem de experiência. Em seis passos tens o teu primeiro Mobile Suit na prateleira, '
              f'e na Weatherlight, em Évora, ajudamos-te a escolher.</p>\n<ol class="etapas">{li}</ol>\n'
              f'<section class="box"><h2>Erros comuns no primeiro Gunpla</h2><div class="regras">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in erros)}</div></section>\n'
-             f'{caixa_loja("Queres montar com outras pessoas? Organizamos regularmente encontros de Model Kits na loja, abertos a todos. Anunciamos as datas no Instagram.", [bt(P.INSTAGRAM, "📸 Instagram"), bt("/gunpla/", "🤖 Ver todos os Gunpla", False)])}\n'
+             f'{caixa_loja("Queres montar com outras pessoas? Os nossos encontros de Model Kits voltam em 2027, com muitas novidades 👀. Segue-nos no Instagram para saberes as datas.", [bt(P.INSTAGRAM, "📸 Instagram"), bt("/gunpla/", "🤖 Ver todos os Gunpla", False)])}\n'
              f'<section class="box faq"><h2>Perguntas sobre o primeiro Gunpla</h2>{P.faq(faq_p)}</section>')
     howto = lambda u: {"@type": "HowTo", "name": "Como montar o primeiro Gunpla", "url": u, "inLanguage": "pt-PT",
                        "tool": [{"@type": "HowToTool", "name": "Alicate de corte (Nipper)"}],
