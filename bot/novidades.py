@@ -273,7 +273,9 @@ def catalogo_prendas(atuais):
     sim, fora = re.compile(PRENDAS_RX, re.I), re.compile(PRENDAS_FORA, re.I)
     quer = lambda u: bool(sim.search(u.rsplit("/", 1)[-1])) and not fora.search(u.rsplit("/", 1)[-1])
     por_url = {d["url"]: d for d in cat if d["url"] in atuais and quer(d["url"])}
-    falta = sorted(u for u in atuais if u not in por_url and quer(u))
+    prio = ["pokemon", "magic-the-gathering", "one-piece", "riftbound", "dungeons", "dice", "yu-gi-oh", "gundam-card-game"]
+    ordem = lambda u: (next((i for i, x in enumerate(prio) if x in u), len(prio)), u)
+    falta = sorted((u for u in atuais if u not in por_url and quer(u)), key=ordem)  # os jogos mais procurados primeiro
     agora = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
     t0 = time.time()
     for u in falta[:40]:
