@@ -674,6 +674,30 @@ TERRAS = ["Montemor-o-Novo", "Vendas Novas", "Arraiolos", "Mora", "Estremoz", "B
           "Reguengos de Monsaraz", "Mourão", "Portel", "Viana do Alentejo", "Alvito", "Beja"]
 
 
+FOTOS_LOJA = [
+    ("1.webp", "Mesas de jogo e prateleiras de Trading Card Games, figuras e peluches na Weatherlight, em Évora", 1400, 788),
+    ("2.webp", "Corredor de acessórios: sleeves, deck boxes e playmats ao lado de boosters e displays", 1400, 788),
+    ("3.webp", "Expositor de acessórios Ultimate Guard e prateleiras de TCG junto à entrada da loja", 1400, 788),
+    ("4.webp", "Parede de playmats, binders e acessórios para cartas na Weatherlight", 1400, 788),
+    ("5.webp", "Prateleiras de boosters, displays e peluches de Pokémon", 787, 1400),
+    ("6.webp", "Estante de produtos selados de vários jogos de cartas", 787, 1400),
+]
+CSS_GALERIA = (".galeria-loja{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:.6rem;margin-top:.8rem}"
+               ".galeria-loja img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;aspect-ratio:16/9}"
+               ".galeria-loja .alta{grid-row:span 2}.galeria-loja .alta img{aspect-ratio:auto}"
+               ".galeria-loja .larga{grid-column:span 2}"
+               "@media(max-width:700px){.galeria-loja{grid-template-columns:1fr 1fr}.galeria-loja .larga{grid-column:span 2}.galeria-loja .alta{grid-row:auto}.galeria-loja .alta img{aspect-ratio:9/16}}")
+
+
+def galeria_loja():
+    fig = "".join(f'<a class="{"alta" if h > w else "larga"}" href="/img/loja/{f}"{NOVA}><img src="/img/loja/{f}" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
+                  for f, a, w, h in [FOTOS_LOJA[i] for i in (4, 0, 5, 1, 2, 3)])
+    return (f'<section class="box"><style>{CSS_GALERIA}</style><h2>Conhece a loja</h2>'
+            f'<p>Mais de uma dezena de jogos de cartas, figuras, Model Kits e acessórios, com mesas para jogar todas as semanas. É isto que te espera em Évora.</p>'
+            f'<div class="galeria-loja">{fig}</div></section>')
+
+
+
 def de_fora(ld_loja):
     url = f"{BASE}/vens-de-fora/"
     end = ld_loja.get("address", {}); mapa = ld_loja.get("hasMap", "")
@@ -703,6 +727,7 @@ def de_fora(ld_loja):
              f'<li><span>Telefone</span><span>{TELEFONE}</span></li>'
              f'<li><span>Mapa</span><span><a href="{mapa}"{NOVA}>Abrir no Google Maps</a></span></li></ul>'
              f'{ler("horario.html", HORARIO_PADRAO).strip().replace("close hor", "m small")}</section>\n'
+             f'{galeria_loja()}\n'
              f'<section class="box faq"><h2>Perguntas frequentes</h2>{faq(perguntas)}</section>\n'
              f'<p class="ver"><a class="insc" href="/">← Todas as novidades</a></p>')
     desc = (f"Vens de {lista}? A Weatherlight, em Évora, é a tua loja de hobby no Alentejo: Trading Card Games, figuras, Model Kits e eventos semanais. "

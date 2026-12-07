@@ -184,7 +184,7 @@ def gerar(ld_loja):
     tcg = [d for d in prod if d["grupo"] == "tcg"]
     acess = [d for d in prod if d["grupo"] == "acessorios"]
     rpg = [d for d in prod if d["grupo"] == "ttrpg"]
-    jogos_ok = [j for j in JOGOS if len([d for d in tcg if d["jogo"] == j[0]]) >= 3]
+    jogos_ok = [j for j in JOGOS if len([d for d in tcg if d["jogo"] == j[0]]) >= 6]
     urls = []
     contactos = (f'<p class="lks2"><a class="insc" href="{P.loja_url(P.LOJA + "/", UTM)}"{P.NOVA}>🛒 Loja online</a>'
                  f'<a class="insc" href="{P.INSTAGRAM}"{P.NOVA}>📸 Pergunta-nos no Instagram</a><a class="insc" href="/vens-de-fora/">📍 Como chegar</a></p>')
