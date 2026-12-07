@@ -385,11 +385,19 @@ def gerar(saida):
 
     # ---- prendas de Natal ----
     url = BASE + "/prendas/"
-    seccoes, nav = prendas_html([d for d in sem_gunpla if d["tipo"] != "Acessórios"] + [d for d in disp if d.get("franquia") == "gundam" and d["tipo"] == "Model Kits" and (d.get("preco") or 0) <= 30][:4])
+    import prendas as PR
+    lista_p = [d for d in sem_gunpla if d["tipo"] != "Acessórios"] + [d for d in disp if d.get("franquia") == "gundam" and d["tipo"] == "Model Kits" and (d.get("preco") or 0) <= 30][:4]
+    lista_p = [d for d in misturar(lista_p) if isinstance(d.get("preco"), (int, float))]
+    CATS_A = [("Figuras", "🎎 Figuras", "#6b4fa0"), ("Blind Boxes", "🎁 Blind Boxes", "#b8892b"), ("Peluches", "🧸 Peluches", "#b23a2e"),
+              ("Model Kits", "🤖 Model Kits", "#2f6fa8"), ("Outros", "✨ Outros", "#4d5a66")]
+    slug_t = lambda t: re.sub(r"[^a-z]", "", t.lower())
+    presentes = {d["tipo"] for d in lista_p}
+    filtro_p = PR.filtro_duplo([(d, [slug_t(d["tipo"])]) for d in lista_p], [(slug_t(k), h, c) for k, h, c in CATS_A if k in presentes],
+                               "Filtra por categoria", card)
     tops = "".join(f'<a href="/{k}/">{html.escape(fr[k]["nome"])}</a>' for k in ativos[:12])
-    corpo = (f'<p class="intro-cat">Não sabes o que oferecer a um fã de anime? Juntámos tudo o que está disponível agora na Weatherlight e arrumámos por preço. '
+    corpo = (f'<p class="intro-cat">Não sabes o que oferecer a um fã de anime? Juntámos tudo o que está disponível agora na Weatherlight: escolhe a categoria e depois o preço. '
              f'A lista atualiza-se sozinha. Compra na <a href="{P.loja_url(P.LOJA + "/", UTM)}"{P.NOVA}>loja online</a>, com envio para todo o país, ou passa pela loja em Évora.</p>\n'
-             f'<nav class="gnav">{"".join(nav)}</nav>\n{filtros(disp)}\n{seccoes}\n'
+             f'{filtro_p}\n'
              f'<section class="sec"><h2>Prendas por anime</h2><nav class="gnav">{tops}</nav></section>\n{pedido_html()}\n'
              f'<section class="box sabias"><p class="m">🎁 Procuras prendas para outros fãs? Vê o <a href="{NOV}/prendas/"{P.NOVA}>Guia de Prendas Weatherlight</a>: cartas colecionáveis, Gundam e TTRPGs.</p></section>\n'
              f'<section class="box faq"><h2>Perguntas sobre prendas</h2>{P.faq(PRENDAS_FAQ)}</section>\n{duvidas_html()}\n'

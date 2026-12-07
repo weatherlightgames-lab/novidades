@@ -38,6 +38,37 @@ LOGO = {"pokemon": ("poke", "#a8781a"), "magic": ("magic", "#8a5a2b"), "one-piec
         "lorcana": ("lorcana", "#5a4fa0"), "star-wars-unlimited": (None, "#3a3f44"), "weiss-schwarz": (None, "#b4386f"), "union-arena": (None, "#c45a1a")}
 
 
+def filtro_duplo(itens, cats, titulo_cat="Filtra por jogo", card=None, vazio="Experimenta outra escolha ou fala connosco: vemos o que conseguimos encomendar."):
+    """Filtro em dois passos, igual em todas as páginas de prendas: primeiro a categoria (vários), depois o preço (um).
+    itens: lista de (produto, [chaves de categoria]); cats: [(chave, html do botão, cor)]. Mostra 12 de cada vez.
+    Devolve o HTML com o CSS e o JavaScript incluídos."""
+    card = card or P.card
+    faixa = lambda d: next(i for i, (_, mn, mx) in enumerate(FAIXAS) if mn < d["preco"] <= mx)
+    cartoes = "".join(card(d).replace('<article class="np"', f'<article class="np" data-j="{" ".join(ks)}" data-p="{faixa(d)}"', 1) for d, ks in itens)
+    chips = "".join(f'<button type="button" class="fj" data-g="{k}" aria-pressed="false" style="--gc:{c}">{h}</button>' for k, h, c in cats)
+    precos = ("".join(f'<button type="button" class="p" data-p="{i}" aria-pressed="false">{n}</button>' for i, (n, _, _) in enumerate(FAIXAS)))
+    js = ("(function(){var N=12,lim=N,b=[].slice.call(document.querySelectorAll('.filtros-j .fj')),all=b[0],sel=new Set(),pr='all',"
+          "pb=[].slice.call(document.querySelectorAll('.filtros-p .p')),cs=[].slice.call(document.querySelectorAll('#sug .np'));"
+          "function ap(){b.forEach(function(x){x.setAttribute('aria-pressed',x===all?String(!sel.size):String(sel.has(x.dataset.g)))});"
+          "document.querySelector('.filtros-j').classList.toggle('sel',sel.size>0);pb.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.p===pr))});"
+          "var ok=cs.filter(function(c){var t=(c.dataset.j||'').split(' ');return(!sel.size||t.some(function(x){return sel.has(x)}))&&(pr==='all'||c.dataset.p===pr)});"
+          "cs.forEach(function(c){c.hidden=true});ok.slice(0,lim).forEach(function(c){c.hidden=false});"
+          "document.getElementById('mais').parentNode.hidden=ok.length<=lim;"
+          "document.getElementById('conta').textContent=ok.length?(ok.length+(ok.length===1?' sugestão':' sugestões')):'';"
+          "document.getElementById('sem-p').hidden=ok.length>0}"
+          "b.forEach(function(x){x.addEventListener('click',function(){if(x===all)sel.clear();else if(sel.has(x.dataset.g))sel.delete(x.dataset.g);else sel.add(x.dataset.g);lim=N;ap()})});"
+          "pb.forEach(function(x){x.addEventListener('click',function(){pr=x.dataset.p;lim=N;ap()})});"
+          "document.getElementById('mais').addEventListener('click',function(){lim+=N;ap()});ap()})();")
+    return (f'<style>{CSS_FILTRO}</style>'
+            f'<div class="flt"><p class="flt-t">{titulo_cat} <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="{titulo_cat}">'
+            f'<button type="button" class="fj f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="https://novidades.weatherlightgames.pt/img/logos-jogos/wl.webp" alt="">Todos</button>{chips}</div></div>\n'
+            f'<div class="flt"><p class="flt-t">E agora escolhe o preço</p><div class="filtros-p" role="group" aria-label="Filtrar por preço">'
+            f'<button type="button" class="p" data-p="all" aria-pressed="true">Todos os preços</button>{precos}</div></div>'
+            f'<p class="m conta" id="conta"></p><div class="grid" id="sug">{cartoes}</div>'
+            f'<p class="lks2 mais"><button type="button" class="insc" id="mais">Ver mais sugestões</button></p>'
+            f'<section class="box" id="sem-p" hidden><p class="m">Não há sugestões para esta escolha. {vazio}</p></section><script>{js}</script>')
+
+
 def carregar():
     try: cat = json.load(open(os.path.join(AQUI, "prendas_produtos.json")))
     except (FileNotFoundError, ValueError): cat = []
@@ -117,7 +148,9 @@ CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".gnav a:hover{border-color:var(--sea-2)}.gnav span{color:var(--muted);font-size:.78rem;margin-left:.3rem}"
        ".gr{font-weight:500;font-size:1.05rem;margin:0 0 .5rem}.gr a{color:inherit}.gr small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.3rem}"
        ".sabias{border-left:3px solid var(--brass)}.lks2{display:flex;flex-wrap:wrap;gap:.5rem}"
-       ".flt{display:grid;gap:.55rem;margin:0 0 1.4rem}.flt-t{margin:0;text-align:center;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.flt-t span{text-transform:none;letter-spacing:.02em;font-size:.85rem}"
+       ".gnav.precos{justify-content:center}.np[hidden],.faixa-p[hidden]{display:none}")
+
+CSS_FILTRO = (".lks2.mais{display:flex}.np[hidden]{display:none}.flt{display:grid;gap:.55rem;margin:0 0 1.4rem}.flt-t{margin:0;text-align:center;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.flt-t span{text-transform:none;letter-spacing:.02em;font-size:.85rem}"
        ".filtros-j{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}"
        ".filtros-j .fj{text-decoration:none;position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;width:7.4rem;height:3.6rem;padding:.45rem .7rem;background:#eef3f3;border:1.5px solid var(--gc);border-radius:10px;color:#1f3d47;font:500 .9rem inherit;cursor:pointer;transition:opacity .15s,transform .15s,box-shadow .15s,filter .15s}"
        ".filtros-j .fj img{display:block;max-width:100%;max-height:2.15rem;object-fit:contain}.filtros-j .f-all img{max-height:1.7rem}"
@@ -128,8 +161,8 @@ CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".filtros-p{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}.filtros-p .p{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:.4rem .95rem;font:inherit;font-size:.9rem;cursor:pointer;color:inherit}"
        ".filtros-p .p:hover{border-color:#b23a2e}.filtros-p .p[aria-pressed=true]{background:#b23a2e;border-color:#b23a2e;color:#fff}"
        ".conta{text-align:center;margin:.2rem 0 1rem;font-size:.85rem}.mais{justify-content:center;margin-top:1rem}.mais[hidden]{display:none}#mais{cursor:pointer;font:inherit}"
-       ".gnav.precos{justify-content:center}.np[hidden],.faixa-p[hidden]{display:none}"
-       "@media(max-width:560px){.filtros-j{gap:.4rem}.filtros-j .fj{width:calc((100% - 1.2rem)/4);height:2.9rem;padding:.3rem .35rem;border-radius:8px;font-size:.75rem}.filtros-j .fj img{max-height:1.55rem}}")
+              "@media(max-width:560px){.filtros-j{gap:.4rem}.filtros-j .fj{width:calc((100% - 1.2rem)/4);height:2.9rem;padding:.3rem .35rem;border-radius:8px;font-size:.75rem}.filtros-j .fj img{max-height:1.55rem}}")
+CSS += CSS_FILTRO
 
 FAQ_GERAL = [
     ("Não sei o que oferecer. Podem ajudar?", "Claro! Passa pela loja, em Évora, e diz-nos do que a pessoa gosta: ajudamos-te a escolher. Também nos podes perguntar pelo Instagram ou por e-mail."),
