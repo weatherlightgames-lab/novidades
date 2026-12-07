@@ -632,7 +632,7 @@ def gerar(saida, cal):
     corpo = (f'<p class="intro-cat">Nunca montaste um Gunpla? É mais fácil do que parece: não precisas de cola, nem de tinta, nem de experiência. Em seis passos tens o teu primeiro Mobile Suit na prateleira, '
              f'e na Weatherlight, em Évora, ajudamos-te a escolher.</p>\n<ol class="etapas">{li}</ol>\n'
              f'<section class="box"><h2>Erros comuns no primeiro Gunpla</h2><div class="regras">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in erros)}</div></section>\n'
-             f'{caixa_loja("Queres montar com outras pessoas? Os nossos encontros de Model Kits voltam em 2027, com muitas novidades 👀. Segue-nos no Instagram para saberes as datas.", [bt(P.INSTAGRAM, "📸 Instagram"), bt("/gunpla/", "🤖 Ver todos os Gunpla", False)])}\n'
+             f'{caixa_loja(f"Queres encontrar outros fãs de Gunpla? Os nossos encontros de Model Kits voltam em 2027, com muitas novidades 👀. As datas vão estar no nosso <a href=\"{EV}/\"{P.NOVA}>calendário de eventos</a> e no Instagram.", [bt(EV + "/", "📅 Calendário de eventos"), bt(P.INSTAGRAM, "📸 Instagram"), bt("/gunpla/", "🤖 Ver todos os Gunpla", False)])}\n'
              + workshop_html(site)
              + f'<section class="box faq"><h2>Perguntas sobre o primeiro Gunpla</h2>{P.faq(faq_p)}</section>')
     howto = lambda u: {"@type": "HowTo", "name": "Como montar o primeiro Gunpla", "url": u, "inLanguage": "pt-PT",
