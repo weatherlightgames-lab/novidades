@@ -246,13 +246,24 @@ def h1_evora(titulo):
     return t[:-9] + " <em>em Évora</em>" if titulo.endswith(" em Évora") else t
 
 
+# Prazos de envio para o Natal (DHL no Continente, CTT Expresso nas ilhas). Calculado no browser, para estar sempre certo.
+PRAZO_NATAL = {"continente": 18, "ilhas": 15, "loja": 24, "desde": 10}
+JS_PRAZO = ("<script>(function(){var d=new Date(),n=d.getDate();if(d.getMonth()!=11||n<%(desde)d||n>%(loja)d)return;var L,C;"
+            "if(n<=%(ilhas)d){L='🚚 Encomenda até %(continente)d de dezembro para receberes antes do Natal (Açores e Madeira: até %(ilhas)d de dezembro). Levantamento na loja, em Évora, até dia %(loja)d.';C='Encomenda até %(continente)d/12 para chegar antes do Natal (ilhas: até %(ilhas)d/12)'}"
+            "else if(n<=%(continente)d){L='🚚 Encomenda até %(continente)d de dezembro para receberes antes do Natal em Portugal Continental. Levantamento na loja, em Évora, até dia %(loja)d.';C='Encomenda até %(continente)d/12 para chegar antes do Natal'}"
+            "else{L='🎄 Já não garantimos a entrega antes do Natal, mas podes encomendar online e levantar na loja, em Évora, até dia %(loja)d.';C='Encomenda online e levanta na loja até dia %(loja)d'}"
+            "document.querySelectorAll('[data-prazo]').forEach(function(e){e.textContent=e.dataset.prazo==='curto'?C:L;e.hidden=false})})()</script>") % PRAZO_NATAL
+PRAZO_HTML = ('<p class="prazo-natal" data-prazo hidden style="background:#fbf3f1;border:1px solid #ecd3ce;border-left:4px solid #b23a2e;'
+              'border-radius:8px;padding:.6rem .9rem;margin:0 0 1.4rem;font-size:.92rem"></p>' + JS_PRAZO)
+
+
 def faixa_prendas(url, lingua="pt"):
     """Faixa do Guia de Prendas no fundo do ecrã (15 nov – 24 dez), que se pode fechar.
     Não aparece nas páginas de prendas nem nas páginas em inglês."""
     h = dt.date.today()
     if lingua != "pt" or "/prendas/" in url or not ((h.month == 12 and h.day <= 24) or (h.month == 11 and h.day >= 15)): return ""
     return ('<div class="fx-prendas" id="fxp" hidden><a href="https://novidades.weatherlightgames.pt/prendas/">'
-            '<span class="fxp-i">🎁</span><span class="fxp-t"><strong>Guia de Prendas de Natal</strong><small>Ideias por jogo e por preço: cartas, anime, Gundam e TTRPGs</small></span>'
+            '<span class="fxp-i">🎁</span><span class="fxp-t"><strong>Guia de Prendas de Natal</strong><small data-prazo="curto">Ideias por jogo e por preço: cartas, anime, Gundam e TTRPGs</small></span>'
             '<span class="fxp-b">Ver o guia →</span></a><button type="button" aria-label="Fechar" onclick="try{localStorage.setItem(\'wl-fxp\',\'1\')}catch(e){}document.getElementById(\'fxp\').hidden=true">×</button></div>'
             '<style>.fx-prendas{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:50;width:min(44rem,calc(100% - 1.5rem));display:flex;align-items:center;'
             'background:#fff;border:1px solid var(--line);border-left:4px solid #b23a2e;border-radius:12px;box-shadow:0 8px 28px rgba(19,35,42,.18);animation:fxp .4s ease-out}'
@@ -261,7 +272,8 @@ def faixa_prendas(url, lingua="pt"):
             '.fxp-b{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.85rem}.fx-prendas a:hover .fxp-b{border-color:#b23a2e}'
             '.fx-prendas button{border:0;background:none;font-size:1.4rem;line-height:1;padding:.4rem .8rem;color:var(--muted);cursor:pointer}'
             '@media(max-width:560px){.fxp-b,.fxp-t small{display:none}}@keyframes fxp{from{opacity:0;transform:translate(-50%,1rem)}}</style>'
-            '<script>try{if(!localStorage.getItem("wl-fxp"))setTimeout(function(){document.getElementById("fxp").hidden=false},1500)}catch(e){document.getElementById("fxp").hidden=false}</script>')
+            '<script>try{if(!localStorage.getItem("wl-fxp"))setTimeout(function(){document.getElementById("fxp").hidden=false},1500)}catch(e){document.getElementById("fxp").hidden=false}</script>'
+            + JS_PRAZO.replace("e.hidden=false", "0"))
 
 
 def cab_faixa(titulo, sub, crumbs, banner, foco="50% 50%", alt=""):
@@ -674,13 +686,17 @@ TERRAS = ["Montemor-o-Novo", "Vendas Novas", "Arraiolos", "Mora", "Estremoz", "B
           "Reguengos de Monsaraz", "Mourão", "Portel", "Viana do Alentejo", "Alvito", "Beja"]
 
 
-FOTOS_LOJA = [
-    ("1.webp", "Mesas de jogo e prateleiras de Trading Card Games, figuras e peluches na Weatherlight, em Évora", 1400, 788),
-    ("2.webp", "Corredor de acessórios: sleeves, deck boxes e playmats ao lado de boosters e displays", 1400, 788),
-    ("3.webp", "Expositor de acessórios Ultimate Guard e prateleiras de TCG junto à entrada da loja", 1400, 788),
-    ("4.webp", "Parede de playmats, binders e acessórios para cartas na Weatherlight", 1400, 788),
+FOTOS_LOJA = [  # pela ordem da grelha: alta, larga, alta, depois larguras em pares
     ("5.webp", "Prateleiras de boosters, displays e peluches de Pokémon", 787, 1400),
+    ("7.webp", "Fachada da Weatherlight Games em Évora, com as montras de Card Games, Board Games, Game Supplies e Collectibles", 1600, 900),
     ("6.webp", "Estante de produtos selados de vários jogos de cartas", 787, 1400),
+    ("8.webp", "Zona de jogo com mesas e cadeiras para torneios, ao lado das estantes de figuras de anime", 1600, 900),
+    ("10.webp", "Sala de jogo vista do fundo, com o balcão, figuras, Funko Pop e a vitrine de miniaturas", 1600, 900),
+    ("9.webp", "Estantes de figuras de anime, Funko Pop e peluches de One Piece e Pokémon", 1600, 900),
+    ("13.webp", "Vista do balcão para as mesas de jogo e as estantes de acessórios e Magic: The Gathering", 1600, 900),
+    ("11.webp", "Parede de dados, deck boxes, playmats e mystery bags junto à montra", 1600, 900),
+    ("12.webp", "Sleeves Ultimate Guard, deck boxes, produtos selados e o balcão da loja", 1600, 900),
+    ("1.webp", "Mesas de jogo e prateleiras de Trading Card Games, figuras e peluches", 1400, 788),
 ]
 CSS_GALERIA = (".galeria-loja{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:.6rem;margin-top:.8rem}"
                ".galeria-loja img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;aspect-ratio:16/9}"
@@ -691,10 +707,12 @@ CSS_GALERIA = (".galeria-loja{display:grid;grid-template-columns:repeat(4,1fr);g
 
 def galeria_loja():
     fig = "".join(f'<a class="{"alta" if h > w else "larga"}" href="/img/loja/{f}"{NOVA}><img src="/img/loja/{f}" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
-                  for f, a, w, h in [FOTOS_LOJA[i] for i in (4, 0, 5, 1, 2, 3)])
+                  for f, a, w, h in FOTOS_LOJA)
     return (f'<section class="box"><style>{CSS_GALERIA}</style><h2>Conhece a loja</h2>'
             f'<p>Mais de uma dezena de jogos de cartas, figuras, Model Kits e acessórios, com mesas para jogar todas as semanas. É isto que te espera em Évora.</p>'
-            f'<div class="galeria-loja">{fig}</div></section>')
+            f'<div class="galeria-loja">{fig}</div>'
+            f'<p class="m small" style="margin-top:.8rem">Queres ver a loja cheia, num dia de torneio? Segue os recaps semanais no '
+            f'<a href="https://www.instagram.com/weatherlightgames/"{NOVA}>Instagram</a> e espreita as fotos dos eventos no <a href="{EVENTOS}/arquivo/"{NOVA}>arquivo do calendário</a>.</p></section>')
 
 
 
@@ -739,8 +757,8 @@ def de_fora(ld_loja):
                                                        for p, r in perguntas]}]}
     escrever("vens-de-fora/index.html", casca("Vens de fora de Évora? | Weatherlight, loja de hobby no Alentejo", desc, url,
              cab_faixa("Vens de fora de <em>Évora</em>?", "Eventos, novidades e levantamento na loja, na Weatherlight, em Évora",
-                       '<a href="/">Novidades Weatherlight</a> › Vens de fora de Évora?', "/img/fachada.webp", "50% 75%",
-                       "A frente da loja Weatherlight Games, na Rua Frei José Maria Évora, em Évora"), corpo, ld, BASE + "/img/fachada.webp",
+                       '<a href="/">Novidades Weatherlight</a> › Vens de fora de Évora?', "/img/fachada-loja.webp", "50% 52%",
+                       "A frente da loja Weatherlight Games, na Rua Frei José Maria Évora, em Évora"), corpo, ld, BASE + "/img/fachada-loja.webp",
              alt={"pt": url, "en": f"{EVENTOS}/en/"}))
     return url
 

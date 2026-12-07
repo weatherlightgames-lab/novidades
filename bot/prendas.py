@@ -59,7 +59,7 @@ def filtro_duplo(itens, cats, titulo_cat="Filtra por jogo", card=None, vazio="Ex
           "b.forEach(function(x){x.addEventListener('click',function(){if(x===all)sel.clear();else if(sel.has(x.dataset.g))sel.delete(x.dataset.g);else sel.add(x.dataset.g);lim=N;ap()})});"
           "pb.forEach(function(x){x.addEventListener('click',function(){pr=x.dataset.p;lim=N;ap()})});"
           "document.getElementById('mais').addEventListener('click',function(){lim+=N;ap()});ap()})();")
-    return (f'<style>{CSS_FILTRO}</style>'
+    return (P.PRAZO_HTML + f'<style>{CSS_FILTRO}</style>'
             f'<div class="flt"><p class="flt-t">{titulo_cat} <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="{titulo_cat}">'
             f'<button type="button" class="fj f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="https://novidades.weatherlightgames.pt/img/logos-jogos/wl.webp" alt="">Todos</button>{chips}</div></div>\n'
             f'<div class="flt"><p class="flt-t">E agora escolhe o preço</p><div class="filtros-p" role="group" aria-label="Filtrar por preço">'
@@ -134,7 +134,7 @@ def colecao(nome, url, lista, ld_loja):
 def escrever(rel, titulo, desc, cabecalho, corpo, ld_extra, ld_loja, og=""):
     url = f"{P.BASE}/{rel}"
     ld = {"@context": "https://schema.org", "@graph": [ld_loja] + [x(url) if callable(x) else x for x in ld_extra]}
-    P.escrever(rel + "index.html", P.casca(titulo, desc, url, cabecalho, corpo, ld, og, P.JS_FOTOS + P.JS_FILTROS).replace("</style>", CSS + "</style>", 1))
+    P.escrever(rel + "index.html", P.casca(titulo, desc, url, cabecalho, P.PRAZO_HTML + corpo, ld, og, P.JS_FOTOS + P.JS_FILTROS).replace("</style>", CSS + "</style>", 1))
     return url
 
 
@@ -166,6 +166,9 @@ CSS += CSS_FILTRO
 
 FAQ_GERAL = [
     ("Não sei o que oferecer. Podem ajudar?", "Claro! Passa pela loja, em Évora, e diz-nos do que a pessoa gosta: ajudamos-te a escolher. Também nos podes perguntar pelo Instagram ou por e-mail."),
+    ("Até quando posso encomendar para a prenda chegar antes do Natal?",
+     f"Em Portugal Continental, enviamos por DHL: encomenda até {P.PRAZO_NATAL['continente']} de dezembro. Nos Açores e na Madeira, enviamos por CTT Expresso: encomenda até {P.PRAZO_NATAL['ilhas']} de dezembro. "
+     f"Depois dessas datas, podes encomendar online e levantar na loja, em Évora, até dia {P.PRAZO_NATAL['loja']}."),
     ("Posso comprar online e levantar na loja?", "Sim. Na loja online escolhes envio para todo o país ou levantamento na loja, em Évora, sem custos de envio."),
     ("E se a prenda não for a certa?", "Tens 14 dias, a contar da receção, para devolver. Vê as condições na página <a href=\"/primeira-compra/\">Primeira compra</a>."),
 ]
@@ -185,6 +188,11 @@ def gerar(ld_loja):
     acess = [d for d in prod if d["grupo"] == "acessorios"]
     rpg = [d for d in prod if d["grupo"] == "ttrpg"]
     jogos_ok = [j for j in JOGOS if len([d for d in tcg if d["jogo"] == j[0]]) >= 6]
+    for j in JOGOS:  # jogos ainda com poucas sugestões: a página reencaminha para a lista dos TCGs
+        if j not in jogos_ok:
+            P.escrever(f"prendas/{j[0]}/index.html", '<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>Prendas de cartas</title>'
+                       f'<link rel="canonical" href="{P.BASE}/prendas/cartas/"><meta name="robots" content="noindex">'
+                       '<meta http-equiv="refresh" content="0; url=/prendas/cartas/"></head><body><a href="/prendas/cartas/">Prendas de cartas colecionáveis</a></body></html>')
     urls = []
     contactos = (f'<p class="lks2"><a class="insc" href="{P.loja_url(P.LOJA + "/", UTM)}"{P.NOVA}>🛒 Loja online</a>'
                  f'<a class="insc" href="{P.INSTAGRAM}"{P.NOVA}>📸 Pergunta-nos no Instagram</a><a class="insc" href="/vens-de-fora/">📍 Como chegar</a></p>')
