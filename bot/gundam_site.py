@@ -243,7 +243,7 @@ CSS = (".tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,
        ".galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.5rem;margin:.6rem 0 .3rem}.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}"
        ".credito{font-size:.72rem;color:var(--muted);text-align:right;margin:.25rem auto 0;max-width:var(--wrap,72rem);padding:0 1rem}"
        ".tipo{font-family:var(--display,inherit);font-weight:600;font-size:2rem;letter-spacing:.06em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}"
-       "body .faixa{height:calc(clamp(80px,10vw,140px) + 120px)!important}"
+       "body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".ver div{display:grid;gap:.25rem}.ver small{color:var(--sea-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.ver a{font-size:.85rem}"
        ".uc{margin:.4rem 0 0;padding-left:1.3rem;display:grid;gap:.35rem}.uc b{font-weight:500}"
        ".gl{margin:0;display:grid;gap:.7rem}.gl dt{font-weight:500}.gl dd{margin:.15rem 0 0;color:var(--muted)}.gl dd a{white-space:nowrap}")
