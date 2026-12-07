@@ -34,7 +34,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: ${{ (github.event_name == 'schedule' || github.event.inputs.ciclo == 'true') && 'novidades-ciclo' || format('novidades-manual-{0}', github.run_id) }}
+  group: ${{ (github.event_name == 'schedule' || github.event.inputs.ciclo == 'true') && 'novidades-ciclo-2' || format('novidades-manual-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
