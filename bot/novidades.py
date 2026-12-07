@@ -264,7 +264,8 @@ PRENDAS_FORA = r"model-kit|figura|figure|plush|peluche|funko|blind|gundam-assemb
 
 def catalogo_prendas(atuais):
     """Cartas colecionáveis, TTRPGs e acessórios da loja, para o Guia de Prendas (bot/prendas_produtos.json).
-    Junta até 150 produtos novos por passagem e volta a ler o stock e o preço de 30 dos mais antigos."""
+    Junta até 40 produtos novos por passagem (no máximo 4 minutos, porque a loja responde 429 a pedidos seguidos)
+    e volta a ler o stock e o preço de 15 dos mais antigos."""
     aqui = os.path.dirname(os.path.abspath(__file__))
     f = os.path.join(aqui, "prendas_produtos.json")
     try: cat = json.load(open(f))
@@ -274,14 +275,17 @@ def catalogo_prendas(atuais):
     por_url = {d["url"]: d for d in cat if d["url"] in atuais and quer(d["url"])}
     falta = sorted(u for u in atuais if u not in por_url and quer(u))
     agora = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
-    for u in falta[:150]:
+    t0 = time.time()
+    for u in falta[:40]:
+        if time.time() - t0 > 240: break
         try:
             d = dados_produto(u)
             if not d.get("nome"): continue
             d["data"] = d["lido"] = agora
             por_url[u] = d
         except Exception as e: print("Prendas: falhou", u, e)
-    for d in sorted(por_url.values(), key=lambda d: d.get("lido", ""))[:30]:
+    for d in sorted(por_url.values(), key=lambda d: d.get("lido", ""))[:15]:
+        if time.time() - t0 > 300: break
         try:
             n = dados_produto(d["url"])
             for k in ("preco", "stock", "imagem", "imagens", "nome"):
@@ -289,7 +293,7 @@ def catalogo_prendas(atuais):
             d["lido"] = agora
         except Exception as e: print("Prendas: falhou", d["url"], e)
     json.dump(sorted(por_url.values(), key=lambda d: d.get("data", ""), reverse=True), open(f, "w"), ensure_ascii=False, indent=0)
-    if falta: print(f"Prendas: {min(len(falta), 150)} produtos juntados ({len(falta)} em falta).")
+    if falta: print(f"Prendas: {len(falta)} em falta antes desta passagem.")
 
 
 def main():
