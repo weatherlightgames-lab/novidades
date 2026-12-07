@@ -546,7 +546,11 @@ def gerar(saida, cal):
     ])
     graus_t = "".join(cartao_grau(g, len(por_grau[g["id"]])) for g in GRAUS)
     series_t = "".join(tile(f"/series/{s['id']}/", s["nome"], n_txt(len(por_serie[s["id"]])), site, s["id"], s.get("sigla", s["nome"])) for s in series_ok)
-    corpo = (f'<div class="tiles">{portas}</div>\n'
+    hoje = dt.date.today()
+    natal = ('<a class="natal" href="/prendas/"><span class="natal-im"></span><span class="natal-t"><strong>🎄 Prendas de Gundam para o Natal</strong>'
+             '<small>Gunpla, cartas e Gundam Assemble por preço: até 15 €, até 30 €, até 50 € e para colecionadores →</small></span></a>\n'
+             ) if (hoje.month == 12 and hoje.day <= 25) or (hoje.month == 11 and hoje.day >= 15) else ""
+    corpo = (f'{natal}<div class="tiles">{portas}</div>\n'
              f'{eventos_html(ev)}\n'
              f'<section class="sec"><h2>Gunpla acabados de chegar</h2>{grelha(recentes(gunpla, 8))}'
              f'<p class="lks2">{bt("/gunpla/", "🤖 Ver todos os Gunpla", False)}</p></section>\n'
@@ -742,6 +746,39 @@ def gerar(saida, cal):
            corpo, [colecao_ld("Gundam Assemble em Évora", BASE + "/gundam-assemble/", recentes(assemble), ld_loja), lambda u: faq_ld(u, FAQ_ASSEMBLE)]
            + eventos_ld([e for e in ev if e["jogo"] == "assemble"], ld_loja), "assemble")
 
+
+    # ---- Prendas de Natal ----
+    FAIXAS = [("ate-15", "Até 15 €", 0, 15), ("ate-30", "Até 30 €", 15, 30), ("ate-50", "Até 50 €", 30, 50), ("colecionadores", "Para colecionadores", 50, 10**6)]
+    prendas = [d for d in gunpla + cartas + assemble + figuras if d["tipo"] != "Acessórios" and isinstance(d.get("preco"), (int, float))]
+    def mistura(l):
+        grupos = {}
+        for d in sorted(l, key=lambda d: d.get("data", ""), reverse=True): grupos.setdefault(d["secao"], []).append(d)
+        out, filas = [], sorted(grupos.values(), key=len, reverse=True)
+        while any(filas):
+            for f in filas:
+                if f: out.append(f.pop(0))
+        return out
+    sec_p, nav_p = "", ""
+    for slug, nome, mn, mx in FAIXAS:
+        gl = mistura([d for d in prendas if mn < d["preco"] <= mx])[:16]
+        if gl:
+            nav_p += f'<a href="#{slug}">{nome}</a>'
+            sec_p += f'<section class="dia sec" id="{slug}"><h2>{nome}</h2>{grelha(gl)}</section>'
+    kit_ini = baratos([d for d in ferr if re.search(r"nipper|tool set", d["nome"], re.I)], 4)
+    faq_n = [("Qual é a melhor prenda para um fã de Gundam?", "Um Gunpla do Mobile Suit preferido nunca falha. Se não sabes qual, um Entry Grade ou um High Grade de uma série recente, como The Witch from Mercury ou GQuuuuuuX, é uma aposta segura."),
+             ("E para quem nunca montou um Gunpla?", "Um Entry Grade: monta-se sem ferramentas nem cola. Junta um alicate de corte e tens a prenda completa. Vê o guia <a href=\"/primeiro-gunpla/\">O meu primeiro Gunpla</a>."),
+             ("E para quem joga Gundam Card Game?", "Um Starter Deck para quem está a começar, ou Boosters e Booster Boxes do set mais recente para quem já joga."),
+             ("Posso comprar online e levantar na loja?", "Sim. Na loja online podes escolher envio para todo o país ou levantamento na loja, em Évora.")]
+    corpo = (f'<p class="intro-cat">Procuras uma prenda para um fã de Gundam? Juntámos os Gunpla, as cartas de Gundam Card Game, o Gundam Assemble e as figuras disponíveis agora na Weatherlight, '
+             f'arrumados por preço. A lista atualiza-se sozinha. Compra na <a href="{loja("")}"{P.NOVA}>loja online</a>, com envio para todo o país, ou passa pela loja em Évora.</p>\n'
+             f'<nav class="gnav">{nav_p}</nav>\n{sec_p}\n'
+             + (f'<section class="sec"><h2>Para completar: um alicate</h2><p class="m">Quem recebe o primeiro Gunpla agradece um alicate de corte, a única ferramenta indispensável.</p>{grelha(kit_ini)}</section>\n' if kit_ini else "")
+             + caixa_loja("Também há prendas de anime: figuras, Blind Boxes e peluches de One Piece, Frieren, Jujutsu Kaisen e muitos mais.", [bt(f"{ANIME}/prendas/", "🌸 Prendas de anime")])
+             + f'\n{pedido}\n<section class="box faq"><h2>Perguntas sobre prendas</h2>{P.faq(faq_n)}</section>')
+    pagina("prendas/", "Prendas de Gundam em Évora | Gunpla e cartas para o Natal na Weatherlight",
+           "Ideias de prendas de Gundam para o Natal, por preço (até 15 €, 30 €, 50 € e para colecionadores): Gunpla, Gundam Card Game, Gundam Assemble e figuras disponíveis na Weatherlight, em Évora.",
+           cab("Prendas de Gundam <em>em Évora</em>", "Ideias para o Natal, por preço, na Weatherlight, em Évora", migalhas("Prendas de Natal"), site, "prendas"),
+           corpo, [colecao_ld("Prendas de Gundam em Évora", BASE + "/prendas/", mistura(prendas), ld_loja), lambda u: faq_ld(u, faq_n)], "prendas")
     urls.append(fase3(saida, site, disp, ev, ld_loja, pagina, por_serie, series_ok, gunpla, pedido))
 
     # ---- sitemap, robots, llms ----
@@ -760,7 +797,7 @@ def gerar(saida, cal):
           f"- [Gundam Card Game em Évora]({BASE}/gundam-card-game/): eventos semanais (Pilot Lounge à sexta, Pilot Party ao sábado)",
           f"- [Gundam Assemble em Évora]({BASE}/gundam-assemble/): o jogo de miniaturas, Demo Events e Friendly Battles",
           f"- [Por onde começar a ver Gundam?]({BASE}/ver-gundam/): que série escolher e a ordem do Universal Century",
-          f"- [Glossário Gundam]({BASE}/glossario/)", f"- [Gundam in Évora (English)]({BASE}/en/)", "", "## Próximos eventos", ""]
+          f"- [Glossário Gundam]({BASE}/glossario/)", f"- [Prendas de Gundam por preço]({BASE}/prendas/)", f"- [Gundam in Évora (English)]({BASE}/en/)", "", "## Próximos eventos", ""]
     L += [f"- {e['data'].isoformat()} {e['hora']}: [{e['nome']} — {JOGO_NOME[e['jogo']]}]({e['url']})" for e in ev[:10]] or ["- Ver o calendário de eventos."]
     L += ["", "## Mais", "", f"- [Calendário de eventos]({EV}/)", f"- [Novidades Weatherlight]({NOV}/)", f"- [Anime em Évora]({ANIME}/)"]
     A.escrever(saida, "llms.txt", "\n".join(L) + "\n")
