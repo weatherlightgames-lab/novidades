@@ -227,6 +227,13 @@ CSS = (".tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,
        ".regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin:.6rem 0 1rem}.regras div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}"
        ".regras b{display:block;font-weight:500;margin-bottom:.2rem}.regras span{font-size:.88rem;color:var(--muted)}"
        ".gnav span{color:var(--muted);font-size:.78rem;margin-left:.25rem}"
+       ".graus{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.7rem;margin:0 0 2rem}"
+       ".grau{display:grid;grid-template-columns:4.4rem 1fr;align-items:center;gap:.9rem;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:.6rem .8rem .6rem .6rem;text-decoration:none;color:inherit}"
+       ".grau:hover{border-color:var(--c)}.grau-s{display:grid;place-items:center;height:4.4rem;border-radius:6px;background:var(--c);color:#fff;font-weight:600;font-size:1.35rem;letter-spacing:.05em}"
+       ".grau-t{display:grid;gap:.1rem}.grau-t small{display:inline-block;width:max-content;background:var(--c);color:#fff;border-radius:999px;padding:.08rem .55rem;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase}"
+       ".grau-t strong{font-weight:500;font-size:1.02rem}.grau-t span{color:var(--muted);font-size:.8rem}"
+       ".galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.5rem;margin:.6rem 0 .3rem}.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}"
+       ".credito{font-size:.72rem;color:var(--muted);text-align:right;margin:.25rem auto 0;max-width:var(--wrap,72rem);padding:0 1rem}"
        ".tipo{font-family:var(--display,inherit);font-weight:600;font-size:2rem;letter-spacing:.06em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}"
        "body .faixa{height:calc(clamp(80px,10vw,140px) + 120px)!important}"
        ".ver div{display:grid;gap:.25rem}.ver small{color:var(--sea-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.ver a{font-size:.85rem}"
@@ -243,11 +250,33 @@ def cab(titulo, sub, crumbs, site, chave="banner"):
     imgs = site.get("imagens", {})
     reserva = "gunpla" if chave in {g["id"] for g in GRAUS} | {x["id"] for x in SERIES} else "banner"
     im = imgs.get(chave) or imgs.get(reserva) or imgs.get("banner", {})
-    return A.cab(titulo, sub, crumbs, im.get("src"), im.get("foco", "50% 30%"))
+    h = A.cab(titulo, sub, crumbs, im.get("src"), im.get("foco", "50% 30%"))
+    return h + (f'\n<p class="credito">{html.escape(im["credito"])}</p>' if im.get("credito") else "")
 
 
 def migalhas(*partes):
     return " › ".join(['<a href="/">Gundam em Évora</a>'] + list(partes))
+
+
+COR_GRAU = {"entry-grade": "#3f8f5a", "hg": "#2f6fa8", "rg": "#b23a2e", "mg": "#6b4fa0", "pg": "#b8892b", "sd": "#d0732c"}
+
+
+def workshop_html(site):
+    fotos = site.get("workshop", [])
+    if not fotos: return ""
+    gal = "".join(f'<img src="{f["src"]}" alt="{html.escape(f["alt"])}" loading="lazy">' for f in fotos)
+    return (f'<section class="sec" id="workshop"><h2>Workshop de Iniciação aos Model Kits no Évora Anime</h2>'
+            f'<p class="m">No Évora Anime, a Weatherlight organizou um Workshop de Iniciação aos Model Kits: cada participante montou o seu primeiro Gunpla, '
+            f'um Entry Grade Wing Gundam, do zero, sem cola nem tinta, seguindo exatamente os passos deste guia. Os encontros de montagem voltam em 2027, com muitas novidades 👀.</p>'
+            f'<div class="galeria">{gal}</div><p class="credito">Fotografia: Carolina Galvão</p></section>\n')
+
+
+def cartao_grau(g, n):
+    """Cartão horizontal de um grau: a sigla num bloco de cor ao lado, como os destaques das Novidades."""
+    cor = COR_GRAU.get(g["id"], "#2f6fa8")
+    return (f'<a class="grau" href="/gunpla/{g["id"]}/" style="--c:{cor}"><span class="grau-s">{g["curto"]}</span>'
+            f'<span class="grau-t"><small>{g["escala"]}</small><strong>{g["nome"]}</strong>'
+            f'<span>{g["nivel"]} · {n_txt(n, "kit", "kits")}</span></span></a>')
 
 
 def tile(href, titulo, sub, site, chave, emoji="🤖"):
@@ -504,7 +533,7 @@ def gerar(saida, cal):
         tile("/ferramentas/", "Ferramentas e acabamentos", f"Alicates, lixas, Gundam Markers e bases · {n_txt(len(ferr))}", site, "ferramentas", "🛠️"),
         tile("/ver-gundam/", "Por onde começar a ver Gundam?", "Que série escolher e por que ordem", site, "ver", "📺"),
     ])
-    graus_t = "".join(tile(f"/gunpla/{g['id']}/", f"{g['nome']} ({g['curto']})", f"{g['escala']} · {n_txt(len(por_grau[g['id']]), 'kit', 'kits')}", site, g["id"], g["curto"]) for g in GRAUS)
+    graus_t = "".join(cartao_grau(g, len(por_grau[g["id"]])) for g in GRAUS)
     series_t = "".join(tile(f"/series/{s['id']}/", s["nome"], n_txt(len(por_serie[s["id"]])), site, s["id"], s.get("sigla", s["nome"])) for s in series_ok)
     corpo = (f'<div class="tiles">{portas}</div>\n'
              f'{eventos_html(ev)}\n'
@@ -514,7 +543,7 @@ def gerar(saida, cal):
                 f'<p class="lks2">{bt("/gundam-card-game/", "🃏 Ver tudo de Gundam Card Game", False)}</p></section>\n' if cartas else "")
              + (f'<section class="sec"><h2>Gundam Assemble acabado de chegar</h2>{grelha(recentes([d for d in assemble if not re.search(r"acrysion|aqueous|\bcolor\b", d["nome"], re.I)] or assemble, 4))}'
                 f'<p class="lks2">{bt("/gundam-assemble/", "⚔️ Ver tudo de Gundam Assemble", False)}</p></section>\n' if assemble else "")
-             + f'<section class="sec"><h2>Escolhe por grau</h2><div class="tiles">{graus_t}</div></section>\n'
+             + f'<section class="sec"><h2>Escolhe por grau</h2><div class="graus">{graus_t}</div></section>\n'
              + (f'<section class="sec"><h2>Escolhe por série</h2><div class="tiles">{series_t}</div></section>\n' if series_t else "")
              + (f'<section class="sec"><h2>Figuras e outros produtos de Gundam</h2>{grelha(recentes(figuras, 8))}</section>\n' if figuras else "")
              + f'{pedido}\n<section class="box faq"><h2>Perguntas frequentes sobre Gundam em Évora</h2>{P.faq(FAQ_GUNPLA + FAQ_CARTAS[:1] + FAQ_ASSEMBLE[:1])}</section>\n{novos}')
@@ -604,7 +633,8 @@ def gerar(saida, cal):
              f'e na Weatherlight, em Évora, ajudamos-te a escolher.</p>\n<ol class="etapas">{li}</ol>\n'
              f'<section class="box"><h2>Erros comuns no primeiro Gunpla</h2><div class="regras">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in erros)}</div></section>\n'
              f'{caixa_loja("Queres montar com outras pessoas? Os nossos encontros de Model Kits voltam em 2027, com muitas novidades 👀. Segue-nos no Instagram para saberes as datas.", [bt(P.INSTAGRAM, "📸 Instagram"), bt("/gunpla/", "🤖 Ver todos os Gunpla", False)])}\n'
-             f'<section class="box faq"><h2>Perguntas sobre o primeiro Gunpla</h2>{P.faq(faq_p)}</section>')
+             + workshop_html(site)
+             + f'<section class="box faq"><h2>Perguntas sobre o primeiro Gunpla</h2>{P.faq(faq_p)}</section>')
     howto = lambda u: {"@type": "HowTo", "name": "Como montar o primeiro Gunpla", "url": u, "inLanguage": "pt-PT",
                        "tool": [{"@type": "HowToTool", "name": "Alicate de corte (Nipper)"}],
                        "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": re.sub("<[^>]+>", "", x)} for i, (t, x, _) in enumerate(passos)]}
