@@ -181,9 +181,9 @@ def gerar(ld_loja):
              + f'{voltar}\n<section class="box faq"><h2>Perguntas</h2>{P.faq(faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)}</section>')
     urls.append(escrever("prendas/cartas/", "Prendas de Cartas Colecionáveis em Évora | Pokémon, Magic, One Piece na Weatherlight",
                          "Prendas de Natal para fãs de cartas colecionáveis, em Évora: Pokémon TCG, Magic, One Piece, Riftbound, Yu-Gi-Oh!, Lorcana e mais. Starter Decks, Boosters e acessórios na Weatherlight.",
-                         cab("Prendas de Cartas Colecionáveis <em>em Évora</em>", "Para quem joga ou coleciona, na Weatherlight, em Évora", migalhas("Cartas Colecionáveis"), "/img/prendas/cartas.webp", "50% 45%"),
+                         cab("Prendas de Cartas Colecionáveis <em>em Évora</em>", "Para quem joga ou coleciona, na Weatherlight, em Évora", migalhas("Cartas Colecionáveis"), "/img/prendas/cartas-natal.webp", "40% 22%"),
                          corpo, [colecao("Prendas de cartas colecionáveis em Évora", P.BASE + "/prendas/cartas/", mistura(tcg, "jogo"), ld_loja),
-                                 lambda u: faq_ld(u, faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)], ld_loja, f"{P.BASE}/img/prendas/cartas.webp"))
+                                 lambda u: faq_ld(u, faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)], ld_loja, f"{P.BASE}/img/prendas/cartas-natal.webp"))
 
     # ---- cada jogo ----
     for j in jogos_ok:
@@ -202,7 +202,7 @@ def gerar(ld_loja):
                  f'<section class="box faq"><h2>Perguntas sobre prendas de {j[1]}</h2>{P.faq(faq_jogo(j[1]))}</section>')
         urls.append(escrever(f"prendas/{j[0]}/", f"Prendas de {j[1]} em Évora | Ideias de Natal na Weatherlight",
                              f"Prendas de Natal de {j[1]} em Évora: Starter Decks, Boosters, Booster Boxes e acessórios disponíveis na Weatherlight, por preço. {len(gl)} ideias.",
-                             cab(f"Prendas de {j[1]} <em>em Évora</em>", "Ideias de Natal por preço, na Weatherlight, em Évora", migalhas('<a href="/prendas/cartas/">Cartas</a>', j[1]), "/img/prendas/cartas.webp", "50% 45%"),
+                             cab(f"Prendas de {j[1]} <em>em Évora</em>", "Ideias de Natal por preço, na Weatherlight, em Évora", migalhas('<a href="/prendas/cartas/">Cartas</a>', j[1]), "/img/prendas/cartas-natal.webp", "40% 22%"),
                              corpo, [colecao(f"Prendas de {j[1]} em Évora", f"{P.BASE}/prendas/{j[0]}/", gl, ld_loja), lambda u, n=j[1]: faq_ld(u, faq_jogo(n))], ld_loja))
 
     # ---- TTRPGs ----
