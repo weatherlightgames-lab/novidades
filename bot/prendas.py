@@ -205,7 +205,6 @@ def gerar(ld_loja):
     corpo = (f'<p class="intro-cat">O Natal está à porta e não sabes o que oferecer? Juntámos as melhores ideias da Weatherlight, a tua loja de hobby em Évora, '
              f'para quem gosta de cartas colecionáveis, anime, Gundam ou RPGs de mesa. Tudo o que vês está disponível agora, e as listas atualizam-se sozinhas.</p>\n'
              f'<div class="caminhos">{cam}</div>\n'
-             + (f'<section class="sec"><h2>Prendas por jogo de cartas</h2><nav class="filtros-j">{jogos_nav}</nav></section>\n' if jogos_nav else "")
              + f'<section class="box sabias"><h2>Compra online ou passa pela loja</h2><p class="m">Na loja online tens envio para todo o país ou levantamento grátis na loja, em Évora. '
              f'Se preferires ver ao vivo, estamos no centro de Évora e ajudamos-te a escolher.</p>{contactos}</section>\n'
              f'<section class="box faq"><h2>Perguntas sobre prendas</h2>{P.faq(FAQ_GERAL)}</section>')
