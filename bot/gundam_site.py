@@ -476,7 +476,8 @@ def fase3(saida, site, disp, ev, ld_loja, pagina, por_serie, series_ok, gunpla, 
               f'and weekly Gundam Card Game and Gundam Assemble events. This page shows only what is in stock right now.</p>\n'
               f'    <div class="info"><span>{html.escape(end.get("streetAddress", ""))}, {html.escape(end.get("postalCode", ""))} Évora</span><span>{P.TELEFONE}</span>'
               f'<a href="{ld_loja.get("hasMap", "")}"{P.NOVA}>📍 Map</a><a href="{loja("")}"{P.NOVA}>Online shop</a><a href="{P.INSTAGRAM}"{P.NOVA}>Instagram</a>'
-              f'<a href="/" hreflang="pt" lang="pt">🇵🇹 Português</a></div>\n  </div>\n</header>')
+              f'<a href="/" hreflang="pt" lang="pt">🇵🇹 Português</a></div>\n  </div>\n</header>'
+              + (lambda im: f'\n<div class="faixa"><img src="{im["src"]}" alt="" style="object-position:{im.get("foco", "50% 30%")}" fetchpriority="high"></div>' if im.get("src") else "")(site.get("imagens", {}).get("banner", {})))
     def card_en(d):
         t = d["tipo"]
         return A.card(d).replace(f'>{html.escape(t)}</span></span>', f'>{html.escape(P.TIPO_EN.get(t, t))}</span></span>', 1)
