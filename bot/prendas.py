@@ -172,8 +172,11 @@ def gerar(ld_loja):
     outros = [d for d in tcg if d["jogo"] not in {j[0] for j in jogos_ok}]
     if outros: sec += f'<section class="dia sec" id="outros"><h3 class="gr">Outros jogos</h3>{grelha(outros[:8])}</section>'
     ac = mistura(acess, "jogo")[:16]
+    s_p, n_p = por_preco(tcg + acess, "jogo", 12)
     corpo = (f'<p class="intro-cat">Para quem joga ou coleciona cartas: baralhos para começar, Boosters para abrir na noite de Natal e acessórios que qualquer jogador agradece. '
-             f'Escolhe o jogo — e se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n<nav class="gnav">{nav}<a href="#acessorios">Acessórios</a></nav>\n{sec}\n'
+             f'Escolhe por preço ou por jogo. Se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n'
+             f'<p class="m">Por preço:</p><nav class="gnav">{n_p}</nav>\n<p class="m">Por jogo:</p><nav class="gnav">{nav}<a href="#acessorios">Acessórios</a></nav>\n'
+             f'<section class="sec"><h2>Por preço</h2>{s_p}</section>\n<section class="sec"><h2>Por jogo</h2>{sec}</section>\n'
              + (f'<section class="dia sec" id="acessorios"><h3 class="gr">Acessórios para quem joga</h3><p class="m gr-t">Sleeves, Deck Boxes, Playmats e Binders servem a qualquer jogo de cartas.</p>{grelha(ac)}</section>\n' if ac else "")
              + f'{voltar}\n<section class="box faq"><h2>Perguntas</h2>{P.faq(faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)}</section>')
     urls.append(escrever("prendas/cartas/", "Prendas de Cartas Colecionáveis em Évora | Pokémon, Magic, One Piece na Weatherlight",
@@ -213,8 +216,12 @@ def gerar(ld_loja):
     faq_t = [("Qual é a melhor prenda para quem quer começar a jogar D&D?", "Um Starter Set ou Essentials Kit: traz regras simplificadas, uma aventura e dados. Para quem já joga, o Player's Handbook ou um conjunto de dados especial."),
              ("Os dados são uma boa prenda?", "São das prendas mais certeiras: todos os jogadores de RPG colecionam dados, e há conjuntos para todos os gostos e preços."),
              ("Há sessões de RPG na Weatherlight?", "Sim, organizamos sessões de TTRPGs na loja. As datas estão no calendário de eventos.")] + FAQ_GERAL[:1]
+    for d in rpg: d["sub"] = next((i for i, (_, rx) in enumerate(TTRPG) if re.search(rx, d["nome"], re.I)), 2)
+    s_p, n_p = por_preco(rpg, "sub", 12)
     corpo = (f'<p class="intro-cat">Para quem passa as noites a lançar dados: livros de Dungeons & Dragons e de outros RPGs de mesa, conjuntos de dados e acessórios '
-             f'para jogadores e mestres de jogo, disponíveis agora na Weatherlight, em Évora.</p>\n<nav class="gnav">{nav}</nav>\n{sec}\n'
+             f'para jogadores e mestres de jogo, disponíveis agora na Weatherlight, em Évora.</p>\n'
+             f'<p class="m">Por preço:</p><nav class="gnav">{n_p}</nav>\n<p class="m">Por tipo:</p><nav class="gnav">{nav}</nav>\n'
+             f'<section class="sec"><h2>Por preço</h2>{s_p}</section>\n<section class="sec"><h2>Por tipo</h2>{sec}</section>\n'
              f'<section class="box sabias"><p class="m">Queres estrear a prenda? Vê as próximas sessões de RPG no nosso calendário.</p>'
              f'<p class="lks2"><a class="insc" href="{P.EVENTOS}/ttrpg/"{P.NOVA}>📅 Sessões de TTRPG</a><a class="insc" href="/prendas/">🎁 Guia de Prendas</a></p></section>\n'
              f'<section class="box faq"><h2>Perguntas sobre prendas de RPG</h2>{P.faq(faq_t)}</section>')
