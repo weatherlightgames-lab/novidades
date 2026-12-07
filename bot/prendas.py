@@ -125,6 +125,9 @@ CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".filtros-j .f[aria-pressed=true]{box-shadow:0 0 0 1px var(--gc),0 8px 18px -10px var(--gc)}"
        ".filtros-j .f[aria-pressed=true]::after{content:'✓';position:absolute;top:-.5rem;right:-.5rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--gc);color:#fff;font:600 .7rem/1.15rem sans-serif;text-align:center}"
        ".filtros-j.sel .f[aria-pressed=false]{opacity:.5;filter:grayscale(.7)}.filtros-j.sel .f[aria-pressed=false]:hover{opacity:.85;filter:none}"
+       ".filtros-p{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}.filtros-p .p{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:.4rem .95rem;font:inherit;font-size:.9rem;cursor:pointer;color:inherit}"
+       ".filtros-p .p:hover{border-color:#b23a2e}.filtros-p .p[aria-pressed=true]{background:#b23a2e;border-color:#b23a2e;color:#fff}"
+       ".conta{text-align:center;margin:.2rem 0 1rem;font-size:.85rem}.mais{justify-content:center;margin-top:1rem}.mais[hidden]{display:none}#mais{cursor:pointer;font:inherit}"
        ".gnav.precos{justify-content:center}.np[hidden],.faixa-p[hidden]{display:none}"
        "@media(max-width:560px){.filtros-j{gap:.4rem}.filtros-j .f{width:calc((100% - 1.2rem)/4);height:2.9rem;padding:.3rem .35rem;border-radius:8px;font-size:.75rem}.filtros-j .f img{max-height:1.55rem}}")
 
@@ -188,26 +191,31 @@ def gerar(ld_loja):
     chips += '<button type="button" class="f" data-g="acessorios" aria-pressed="false" style="--gc:#2f7a6b">🛡️ Acessórios</button>'
     filtro = (f'<div class="flt"><p class="flt-t">Filtra por jogo <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="Filtrar por jogo">'
               f'<button type="button" class="f f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="/img/logos-jogos/wl.webp" alt="">Todos</button>{chips}</div></div>')
+    def faixa_de(d): return next(i for i, (_, mn, mx) in enumerate(FAIXAS) if mn < d["preco"] <= mx)
     def marca(d):
         tags = " ".join(x for x in [d["jogo"] or "outros", "acessorios" if d["grupo"] == "acessorios" else ""] if x)
-        return P.card(d).replace('<article class="np"', f'<article class="np" data-j="{tags}"', 1)
-    sec = ""
-    for i, (nome, mn, mx) in enumerate(FAIXAS):
-        faixa = [d for d in todos if mn < d["preco"] <= mx]
-        por_j = {}
-        for d in sorted(faixa, key=lambda d: (bool(not re.search(ORDEM_TCG[0][1], d["nome"], re.I)), d.get("data", "")), reverse=False):
-            por_j.setdefault((d["jogo"], d["grupo"]), []).append(d)
-        gl = mistura([d for v in por_j.values() for d in v[:40]], "jogo")
-        if gl: sec += f'<section class="dia sec faixa-p" id="p{i}"><h2>{nome}</h2><div class="grid">{"".join(marca(d) for d in gl)}</div></section>'
+        return P.card(d).replace('<article class="np"', f'<article class="np" data-j="{tags}" data-p="{faixa_de(d)}"', 1)
+    ordem = mistura(sorted(todos, key=lambda d: (not re.search(ORDEM_TCG[0][1], d["nome"], re.I), d.get("data", ""))), "jogo")
+    precos = ('<div class="flt"><p class="flt-t">E agora escolhe o preço</p><div class="filtros-p" role="group" aria-label="Filtrar por preço">'
+              '<button type="button" class="p" data-p="all" aria-pressed="true">Todos os preços</button>'
+              + "".join(f'<button type="button" class="p" data-p="{i}" aria-pressed="false">{n}</button>' for i, (n, _, _) in enumerate(FAIXAS)) + '</div></div>')
+    sec = (f'{precos}<p class="m conta" id="conta"></p><div class="grid" id="sug">{"".join(marca(d) for d in ordem)}</div>'
+           f'<p class="lks2 mais"><button type="button" class="insc" id="mais">Ver mais sugestões</button></p>')
     links_j = "".join(f'<a href="/prendas/{j[0]}/">{j[1]}</a>' for j in jogos_ok)
-    js_f = ("(function(){var b=[].slice.call(document.querySelectorAll('.filtros-j .f')),all=b[0],sel=new Set();"
+    js_f = ("(function(){var N=12,lim=N,b=[].slice.call(document.querySelectorAll('.filtros-j .f')),all=b[0],sel=new Set(),pr='all',"
+            "pb=[].slice.call(document.querySelectorAll('.filtros-p .p')),cs=[].slice.call(document.querySelectorAll('#sug .np'));"
             "function ap(){b.forEach(function(x){x.setAttribute('aria-pressed',x===all?String(!sel.size):String(sel.has(x.dataset.g)))});"
-            "document.querySelector('.filtros-j').classList.toggle('sel',sel.size>0);"
-            "document.querySelectorAll('.faixa-p').forEach(function(s){var n=0;s.querySelectorAll('.np').forEach(function(c){var t=(c.dataset.j||'').split(' '),v=!sel.size||t.some(function(x){return sel.has(x)});c.hidden=!v;if(v)n++});s.hidden=!n});"
-            "document.getElementById('sem-p').hidden=!!document.querySelector('.faixa-p:not([hidden])')}"
-            "b.forEach(function(x){x.addEventListener('click',function(){if(x===all)sel.clear();else if(sel.has(x.dataset.g))sel.delete(x.dataset.g);else sel.add(x.dataset.g);ap()})});})();")
+            "document.querySelector('.filtros-j').classList.toggle('sel',sel.size>0);pb.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.p===pr))});"
+            "var ok=cs.filter(function(c){var t=(c.dataset.j||'').split(' ');return(!sel.size||t.some(function(x){return sel.has(x)}))&&(pr==='all'||c.dataset.p===pr)});"
+            "cs.forEach(function(c){c.hidden=true});ok.slice(0,lim).forEach(function(c){c.hidden=false});"
+            "document.getElementById('mais').parentNode.hidden=ok.length<=lim;"
+            "document.getElementById('conta').textContent=ok.length?(ok.length+(ok.length===1?' sugestão':' sugestões')):'';"
+            "document.getElementById('sem-p').hidden=ok.length>0}"
+            "b.forEach(function(x){x.addEventListener('click',function(){if(x===all)sel.clear();else if(sel.has(x.dataset.g))sel.delete(x.dataset.g);else sel.add(x.dataset.g);lim=N;ap()})});"
+            "pb.forEach(function(x){x.addEventListener('click',function(){pr=x.dataset.p;lim=N;ap()})});"
+            "document.getElementById('mais').addEventListener('click',function(){lim+=N;ap()});ap()})();")
     corpo = (f'<p class="intro-cat">Para quem joga ou coleciona cartas: baralhos para começar, Boosters para abrir na noite de Natal e acessórios que qualquer jogador agradece. '
-             f'Escolhe o jogo e vê as sugestões por preço. Se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n{filtro}\n'
+             f'Escolhe o jogo e depois o preço. Se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n{filtro}\n'
              f'<nav class="gnav precos">{"".join(f'<a href="#p{i}">{n}</a>' for i, (n, _, _) in enumerate(FAIXAS))}</nav>\n{sec}\n'
              f'<section class="box" id="sem-p" hidden><p class="m">Não há sugestões para esta escolha. Experimenta outro jogo ou fala connosco: vemos o que conseguimos encomendar.</p></section>\n'
              + (f'<section class="sec"><h2>Página de prendas de cada jogo</h2><nav class="gnav">{links_j}</nav></section>\n' if links_j else "")
