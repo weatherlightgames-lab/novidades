@@ -33,6 +33,11 @@ TTRPG = [("Livros e jogos de RPG", r"handbook|manual|guide|guia|core|rulebook|re
 DADOS_RX = r"dice|dados|game-master|gm-screen|dice-bag|dice-tray"
 
 
+LOGO = {"pokemon": ("poke", "#a8781a"), "magic": ("magic", "#8a5a2b"), "one-piece": ("op", "#b23a2e"), "yu-gi-oh": ("ygo", "#6b3fa0"),
+        "riftbound": ("rift", "#1f6f8b"), "digimon": ("digi", "#2c6fd1"), "gundam": ("gundam", "#4d5a66"), "cyberpunk": ("cyber", "#b0287a"),
+        "lorcana": ("lorcana", "#5a4fa0"), "star-wars-unlimited": (None, "#3a3f44"), "weiss-schwarz": (None, "#b4386f"), "union-arena": (None, "#c45a1a")}
+
+
 def carregar():
     try: cat = json.load(open(os.path.join(AQUI, "prendas_produtos.json")))
     except (FileNotFoundError, ValueError): cat = []
@@ -105,7 +110,7 @@ def escrever(rel, titulo, desc, cabecalho, corpo, ld_extra, ld_loja, og=""):
 CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".caminhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.8rem;margin:0 0 2.2rem}"
        ".caminho{display:grid;grid-template-rows:9rem auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}"
-       ".caminho:hover{border-color:var(--sea-2)}.caminho img{width:100%;height:9rem;object-fit:cover;display:block}"
+       ".caminho:hover{border-color:var(--sea-2)}.caminho img{width:100%;height:9rem;object-fit:cover;object-position:50% 30%;display:block}"
        ".caminho span{padding:.8rem 1rem;display:grid;gap:.25rem}.caminho small{color:var(--sea-2);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}"
        ".caminho strong{font-weight:500;font-size:1.08rem}.caminho em{font-style:normal;color:var(--muted);font-size:.85rem;line-height:1.4}"
        ".gnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.6rem}.gnav a{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.35rem .8rem;text-decoration:none;color:inherit;font-size:.85rem}"
@@ -114,7 +119,7 @@ CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".sabias{border-left:3px solid var(--brass)}.lks2{display:flex;flex-wrap:wrap;gap:.5rem}"
        ".flt{display:grid;gap:.55rem;margin:0 0 1.4rem}.flt-t{margin:0;text-align:center;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.flt-t span{text-transform:none;letter-spacing:.02em;font-size:.85rem}"
        ".filtros-j{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}"
-       ".filtros-j .f{position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;width:7.4rem;height:3.6rem;padding:.45rem .7rem;background:#eef3f3;border:1.5px solid var(--gc);border-radius:10px;color:#1f3d47;font:500 .9rem inherit;cursor:pointer;transition:opacity .15s,transform .15s,box-shadow .15s,filter .15s}"
+       ".filtros-j .f{text-decoration:none;position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;width:7.4rem;height:3.6rem;padding:.45rem .7rem;background:#eef3f3;border:1.5px solid var(--gc);border-radius:10px;color:#1f3d47;font:500 .9rem inherit;cursor:pointer;transition:opacity .15s,transform .15s,box-shadow .15s,filter .15s}"
        ".filtros-j .f img{display:block;max-width:100%;max-height:2.15rem;object-fit:contain}.filtros-j .f-all img{max-height:1.7rem}"
        ".filtros-j .f:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px var(--gc)}"
        ".filtros-j .f[aria-pressed=true]{box-shadow:0 0 0 1px var(--gc),0 8px 18px -10px var(--gc)}"
@@ -151,31 +156,30 @@ def gerar(ld_loja):
 
     # ---- página principal ----
     caminhos = [
-        ("/prendas/cartas/", "cartas", "Para os fãs de", "Cartas Colecionáveis", f"Pokémon, Magic, One Piece, Riftbound e mais: Starter Decks, Boosters e acessórios · {len(tcg) + len(acess)} ideias"),
-        (f"{ANIME}/prendas/", "anime", "Para os fãs de", "Anime", "Figuras, Blind Boxes e peluches de One Piece, Frieren, Jujutsu Kaisen e muitos mais"),
-        (f"{GUNDAM}/prendas/", "gundam", "Para os fãs do", "Universo Gundam", "Gunpla, Gundam Card Game e Gundam Assemble, do primeiro kit ao colecionador"),
-        ("/prendas/ttrpg/", "ttrpg", "Para os fãs de", "TTRPGs", f"Livros de D&D e outros RPGs, dados e acessórios para a mesa · {len(rpg)} ideias"),
+        ("/prendas/cartas/", "/img/prendas/cartas-natal.webp", "Para os fãs de", "Cartas Colecionáveis", f"Pokémon, Magic, One Piece, Riftbound e mais: Starter Decks, Boosters e acessórios · {len(tcg) + len(acess)} ideias"),
+        (f"{ANIME}/prendas/", "/img/prendas/anime-natal.webp", "Para os fãs de", "Anime", "Figuras, Blind Boxes e peluches de One Piece, Frieren, Jujutsu Kaisen e muitos mais"),
+        (f"{GUNDAM}/prendas/", "/img/prendas/gundam-natal.webp", "Para os fãs do", "Universo Gundam", "Gunpla, Gundam Card Game e Gundam Assemble, do primeiro kit ao colecionador"),
+        ("/prendas/ttrpg/", "/img/prendas/ttrpg.webp", "Para os fãs de", "TTRPGs", f"Livros de D&D e outros RPGs, dados e acessórios para a mesa · {len(rpg)} ideias"),
     ]
-    cam = "".join(f'<a class="caminho" href="{h}"{P.NOVA if h.startswith("http") else ""}><img src="/img/prendas/{i}.webp" alt="" loading="lazy">'
+    cam = "".join(f'<a class="caminho" href="{h}"{P.NOVA if h.startswith("http") else ""}><img src="{i}" alt="" loading="lazy">'
                   f'<span><small>{a}</small><strong>{b}</strong><em>{c}</em></span></a>' for h, i, a, b, c in caminhos)
-    jogos_nav = "".join(f'<a href="/prendas/{j[0]}/">{j[1]}</a>' for j in jogos_ok)
+    jogos_nav = "".join(f'<a class="f" href="/prendas/{j[0]}/" title="{html.escape(j[1])}" style="--gc:{LOGO.get(j[0], (None, "#4d5a66"))[1]}">'
+                        + (f'<img src="/img/logos-jogos/{LOGO[j[0]][0]}.webp" alt="{html.escape(j[1])}">' if LOGO.get(j[0], (None,))[0] else html.escape(j[1])) + '</a>'
+                        for j in jogos_ok)
     corpo = (f'<p class="intro-cat">O Natal está à porta e não sabes o que oferecer? Juntámos as melhores ideias da Weatherlight, a tua loja de hobby em Évora, '
              f'para quem gosta de cartas colecionáveis, anime, Gundam ou RPGs de mesa. Tudo o que vês está disponível agora, e as listas atualizam-se sozinhas.</p>\n'
              f'<div class="caminhos">{cam}</div>\n'
-             + (f'<section class="sec"><h2>Prendas por jogo de cartas</h2><nav class="gnav">{jogos_nav}</nav></section>\n' if jogos_nav else "")
+             + (f'<section class="sec"><h2>Prendas por jogo de cartas</h2><nav class="filtros-j">{jogos_nav}</nav></section>\n' if jogos_nav else "")
              + f'<section class="box sabias"><h2>Compra online ou passa pela loja</h2><p class="m">Na loja online tens envio para todo o país ou levantamento grátis na loja, em Évora. '
              f'Se preferires ver ao vivo, estamos no centro de Évora e ajudamos-te a escolher.</p>{contactos}</section>\n'
              f'<section class="box faq"><h2>Perguntas sobre prendas</h2>{P.faq(FAQ_GERAL)}</section>')
     urls.append(escrever("prendas/", "Guia de Prendas de Natal | Weatherlight, loja de hobby em Évora",
                          "Guia de Prendas de Natal da Weatherlight, em Évora: ideias para fãs de cartas colecionáveis (Pokémon, Magic, One Piece), anime, Gundam e TTRPGs, por jogo e por preço.",
-                         cab("Guia de Prendas <em>Weatherlight</em>", "Ideias de Natal para todos os fãs, na tua loja de hobby em Évora", '<a href="/">Novidades Weatherlight</a> › Guia de Prendas',
+                         cab("Guia de Prendas <em>Weatherlight</em> 🎄", "❄️ Ideias de Natal para todos os fãs, na tua loja de hobby em Évora", '<a href="/">Novidades Weatherlight</a> › Guia de Prendas',
                              "/img/prendas/banner.webp", "50% 45%"),
                          corpo, [lambda u: faq_ld(u, FAQ_GERAL)], ld_loja, f"{P.BASE}/img/prendas/banner.webp"))
 
     # ---- cartas colecionáveis: filtro por jogo (como no calendário) e sugestões por preço ----
-    LOGO = {"pokemon": ("poke", "#a8781a"), "magic": ("magic", "#8a5a2b"), "one-piece": ("op", "#b23a2e"), "yu-gi-oh": ("ygo", "#6b3fa0"),
-            "riftbound": ("rift", "#1f6f8b"), "digimon": ("digi", "#2c6fd1"), "gundam": ("gundam", "#4d5a66"), "cyberpunk": ("cyber", "#b0287a"),
-            "lorcana": (None, "#5a4fa0"), "star-wars-unlimited": (None, "#3a3f44"), "weiss-schwarz": (None, "#b4386f"), "union-arena": (None, "#c45a1a")}
     todos = tcg + acess
     presentes = [j for j in JOGOS if any(d["jogo"] == j[0] for d in todos)]
     chips = "".join(f'<button type="button" class="f" data-g="{j[0]}" aria-pressed="false" title="{html.escape(j[1])}" style="--gc:{LOGO.get(j[0], (None, "#4d5a66"))[1]}">'
