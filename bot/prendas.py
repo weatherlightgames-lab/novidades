@@ -162,7 +162,7 @@ def gerar(ld_loja):
         ("/prendas/cartas/", "/img/prendas/cartas-natal.webp", "Para os fãs de", "Cartas Colecionáveis", f"Pokémon, Magic, One Piece, Riftbound e mais: Starter Decks, Boosters e acessórios · {len(tcg) + len(acess)} ideias"),
         (f"{ANIME}/prendas/", "/img/prendas/anime-natal.webp", "Para os fãs de", "Anime", "Figuras, Blind Boxes e peluches de One Piece, Frieren, Jujutsu Kaisen e muitos mais"),
         (f"{GUNDAM}/prendas/", "/img/prendas/gundam-natal.webp", "Para os fãs do", "Universo Gundam", "Gunpla, Gundam Card Game e Gundam Assemble, do primeiro kit ao colecionador"),
-        ("/prendas/ttrpg/", "/img/prendas/ttrpg.webp", "Para os fãs de", "TTRPGs", f"Livros de D&D e outros RPGs, dados e acessórios para a mesa · {len(rpg)} ideias"),
+        ("/prendas/ttrpg/", "/img/prendas/ttrpg-natal.webp", "Para os fãs de", "TTRPGs", f"Livros de D&D e outros RPGs, dados e acessórios para a mesa · {len(rpg)} ideias"),
     ]
     cam = "".join(f'<a class="caminho" href="{h}"{P.NOVA if h.startswith("http") else ""}><img src="{i}" alt="" loading="lazy">'
                   f'<span><small>{a}</small><strong>{b}</strong><em>{c}</em></span></a>' for h, i, a, b, c in caminhos)
@@ -216,7 +216,7 @@ def gerar(ld_loja):
             "document.getElementById('mais').addEventListener('click',function(){lim+=N;ap()});ap()})();")
     corpo = (f'<p class="intro-cat">Para quem joga ou coleciona cartas: baralhos para começar, Boosters para abrir na noite de Natal e acessórios que qualquer jogador agradece. '
              f'Escolhe o jogo e depois o preço. Se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n{filtro}\n'
-             f'<nav class="gnav precos">{"".join(f'<a href="#p{i}">{n}</a>' for i, (n, _, _) in enumerate(FAIXAS))}</nav>\n{sec}\n'
+             f'{sec}\n'
              f'<section class="box" id="sem-p" hidden><p class="m">Não há sugestões para esta escolha. Experimenta outro jogo ou fala connosco: vemos o que conseguimos encomendar.</p></section>\n'
              + (f'<section class="sec"><h2>Página de prendas de cada jogo</h2><nav class="gnav">{links_j}</nav></section>\n' if links_j else "")
              + f'{voltar}\n<section class="box faq"><h2>Perguntas</h2>{P.faq(faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)}</section>'
@@ -273,8 +273,8 @@ def gerar(ld_loja):
              f'<section class="box faq"><h2>Perguntas sobre prendas de RPG</h2>{P.faq(faq_t)}</section><script>{js_f}</script>')
     urls.append(escrever("prendas/ttrpg/", "Prendas de RPG em Évora | D&D, dados e TTRPGs na Weatherlight",
                          "Prendas de Natal para fãs de RPG de mesa em Évora: livros de Dungeons & Dragons, Daggerheart e outros TTRPGs, conjuntos de dados e acessórios na Weatherlight.",
-                         cab("Prendas de TTRPGs <em>em Évora</em>", "D&D, dados e tudo para a mesa, na Weatherlight, em Évora", migalhas("TTRPGs"), "/img/prendas/ttrpg.webp", "50% 40%"),
-                         corpo, [colecao("Prendas de TTRPGs em Évora", P.BASE + "/prendas/ttrpg/", rpg, ld_loja), lambda u: faq_ld(u, faq_t)], ld_loja, f"{P.BASE}/img/prendas/ttrpg.webp"))
+                         cab("Prendas de TTRPGs <em>em Évora</em>", "D&D, dados e tudo para a mesa, na Weatherlight, em Évora", migalhas("TTRPGs"), "/img/prendas/ttrpg-natal.webp", "70% 45%"),
+                         corpo, [colecao("Prendas de TTRPGs em Évora", P.BASE + "/prendas/ttrpg/", rpg, ld_loja), lambda u: faq_ld(u, faq_t)], ld_loja, f"{P.BASE}/img/prendas/ttrpg-natal.webp"))
     return urls
 
 
