@@ -119,17 +119,17 @@ CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".sabias{border-left:3px solid var(--brass)}.lks2{display:flex;flex-wrap:wrap;gap:.5rem}"
        ".flt{display:grid;gap:.55rem;margin:0 0 1.4rem}.flt-t{margin:0;text-align:center;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.flt-t span{text-transform:none;letter-spacing:.02em;font-size:.85rem}"
        ".filtros-j{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}"
-       ".filtros-j .f{text-decoration:none;position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;width:7.4rem;height:3.6rem;padding:.45rem .7rem;background:#eef3f3;border:1.5px solid var(--gc);border-radius:10px;color:#1f3d47;font:500 .9rem inherit;cursor:pointer;transition:opacity .15s,transform .15s,box-shadow .15s,filter .15s}"
-       ".filtros-j .f img{display:block;max-width:100%;max-height:2.15rem;object-fit:contain}.filtros-j .f-all img{max-height:1.7rem}"
-       ".filtros-j .f:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px var(--gc)}"
-       ".filtros-j .f[aria-pressed=true]{box-shadow:0 0 0 1px var(--gc),0 8px 18px -10px var(--gc)}"
-       ".filtros-j .f[aria-pressed=true]::after{content:'✓';position:absolute;top:-.5rem;right:-.5rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--gc);color:#fff;font:600 .7rem/1.15rem sans-serif;text-align:center}"
-       ".filtros-j.sel .f[aria-pressed=false]{opacity:.5;filter:grayscale(.7)}.filtros-j.sel .f[aria-pressed=false]:hover{opacity:.85;filter:none}"
+       ".filtros-j .fj{text-decoration:none;position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;width:7.4rem;height:3.6rem;padding:.45rem .7rem;background:#eef3f3;border:1.5px solid var(--gc);border-radius:10px;color:#1f3d47;font:500 .9rem inherit;cursor:pointer;transition:opacity .15s,transform .15s,box-shadow .15s,filter .15s}"
+       ".filtros-j .fj img{display:block;max-width:100%;max-height:2.15rem;object-fit:contain}.filtros-j .f-all img{max-height:1.7rem}"
+       ".filtros-j .fj:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px var(--gc)}"
+       ".filtros-j .fj[aria-pressed=true]{box-shadow:0 0 0 1px var(--gc),0 8px 18px -10px var(--gc)}"
+       ".filtros-j .fj[aria-pressed=true]::after{content:'✓';position:absolute;top:-.5rem;right:-.5rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--gc);color:#fff;font:600 .7rem/1.15rem sans-serif;text-align:center}"
+       ".filtros-j.sel .fj[aria-pressed=false]{opacity:.5;filter:grayscale(.7)}.filtros-j.sel .fj[aria-pressed=false]:hover{opacity:.85;filter:none}"
        ".filtros-p{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}.filtros-p .p{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:.4rem .95rem;font:inherit;font-size:.9rem;cursor:pointer;color:inherit}"
        ".filtros-p .p:hover{border-color:#b23a2e}.filtros-p .p[aria-pressed=true]{background:#b23a2e;border-color:#b23a2e;color:#fff}"
        ".conta{text-align:center;margin:.2rem 0 1rem;font-size:.85rem}.mais{justify-content:center;margin-top:1rem}.mais[hidden]{display:none}#mais{cursor:pointer;font:inherit}"
        ".gnav.precos{justify-content:center}.np[hidden],.faixa-p[hidden]{display:none}"
-       "@media(max-width:560px){.filtros-j{gap:.4rem}.filtros-j .f{width:calc((100% - 1.2rem)/4);height:2.9rem;padding:.3rem .35rem;border-radius:8px;font-size:.75rem}.filtros-j .f img{max-height:1.55rem}}")
+       "@media(max-width:560px){.filtros-j{gap:.4rem}.filtros-j .fj{width:calc((100% - 1.2rem)/4);height:2.9rem;padding:.3rem .35rem;border-radius:8px;font-size:.75rem}.filtros-j .fj img{max-height:1.55rem}}")
 
 FAQ_GERAL = [
     ("Não sei o que oferecer. Podem ajudar?", "Claro! Passa pela loja, em Évora, e diz-nos do que a pessoa gosta: ajudamos-te a escolher. Também nos podes perguntar pelo Instagram ou por e-mail."),
@@ -166,7 +166,7 @@ def gerar(ld_loja):
     ]
     cam = "".join(f'<a class="caminho" href="{h}"{P.NOVA if h.startswith("http") else ""}><img src="{i}" alt="" loading="lazy">'
                   f'<span><small>{a}</small><strong>{b}</strong><em>{c}</em></span></a>' for h, i, a, b, c in caminhos)
-    jogos_nav = "".join(f'<a class="f" href="/prendas/{j[0]}/" title="{html.escape(j[1])}" style="--gc:{LOGO.get(j[0], (None, "#4d5a66"))[1]}">'
+    jogos_nav = "".join(f'<a class="fj" href="/prendas/{j[0]}/" title="{html.escape(j[1])}" style="--gc:{LOGO.get(j[0], (None, "#4d5a66"))[1]}">'
                         + (f'<img src="/img/logos-jogos/{LOGO[j[0]][0]}.webp" alt="{html.escape(j[1])}">' if LOGO.get(j[0], (None,))[0] else html.escape(j[1])) + '</a>'
                         for j in jogos_ok)
     corpo = (f'<p class="intro-cat">O Natal está à porta e não sabes o que oferecer? Juntámos as melhores ideias da Weatherlight, a tua loja de hobby em Évora, '
@@ -185,12 +185,12 @@ def gerar(ld_loja):
     # ---- cartas colecionáveis: filtro por jogo (como no calendário) e sugestões por preço ----
     todos = tcg + acess
     presentes = [j for j in JOGOS if any(d["jogo"] == j[0] for d in todos)]
-    chips = "".join(f'<button type="button" class="f" data-g="{j[0]}" aria-pressed="false" title="{html.escape(j[1])}" style="--gc:{LOGO.get(j[0], (None, "#4d5a66"))[1]}">'
+    chips = "".join(f'<button type="button" class="fj" data-g="{j[0]}" aria-pressed="false" title="{html.escape(j[1])}" style="--gc:{LOGO.get(j[0], (None, "#4d5a66"))[1]}">'
                     + (f'<img src="/img/logos-jogos/{LOGO[j[0]][0]}.webp" alt="{html.escape(j[1])}">' if LOGO.get(j[0], (None,))[0] else html.escape(j[1].split(":")[0]))
                     + '</button>' for j in presentes)
-    chips += '<button type="button" class="f" data-g="acessorios" aria-pressed="false" style="--gc:#2f7a6b">🛡️ Acessórios</button>'
+    chips += '<button type="button" class="fj" data-g="acessorios" aria-pressed="false" style="--gc:#2f7a6b">🛡️ Acessórios</button>'
     filtro = (f'<div class="flt"><p class="flt-t">Filtra por jogo <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="Filtrar por jogo">'
-              f'<button type="button" class="f f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="/img/logos-jogos/wl.webp" alt="">Todos</button>{chips}</div></div>')
+              f'<button type="button" class="fj f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="/img/logos-jogos/wl.webp" alt="">Todos</button>{chips}</div></div>')
     def faixa_de(d): return next(i for i, (_, mn, mx) in enumerate(FAIXAS) if mn < d["preco"] <= mx)
     def marca(d):
         tags = " ".join(x for x in [d["jogo"] or "outros", "acessorios" if d["grupo"] == "acessorios" else ""] if x)
@@ -202,7 +202,7 @@ def gerar(ld_loja):
     sec = (f'{precos}<p class="m conta" id="conta"></p><div class="grid" id="sug">{"".join(marca(d) for d in ordem)}</div>'
            f'<p class="lks2 mais"><button type="button" class="insc" id="mais">Ver mais sugestões</button></p>')
     links_j = "".join(f'<a href="/prendas/{j[0]}/">{j[1]}</a>' for j in jogos_ok)
-    js_f = ("(function(){var N=12,lim=N,b=[].slice.call(document.querySelectorAll('.filtros-j .f')),all=b[0],sel=new Set(),pr='all',"
+    js_f = ("(function(){var N=12,lim=N,b=[].slice.call(document.querySelectorAll('.filtros-j .fj')),all=b[0],sel=new Set(),pr='all',"
             "pb=[].slice.call(document.querySelectorAll('.filtros-p .p')),cs=[].slice.call(document.querySelectorAll('#sug .np'));"
             "function ap(){b.forEach(function(x){x.setAttribute('aria-pressed',x===all?String(!sel.size):String(sel.has(x.dataset.g)))});"
             "document.querySelector('.filtros-j').classList.toggle('sel',sel.size>0);pb.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.p===pr))});"
@@ -253,13 +253,13 @@ def gerar(ld_loja):
     def faixa_de(d): return next(i for i, (_, mn, mx) in enumerate(FAIXAS) if mn < d["preco"] <= mx)
     cartoes_t = "".join(P.card(d).replace('<article class="np"', f'<article class="np" data-j="{TIPOS_T[d["sub"]][0]}" data-p="{faixa_de(d)}"', 1)
                         for d in mistura(rpg, "sub"))
-    chips_t = "".join(f'<button type="button" class="f" data-g="{k}" aria-pressed="false" style="--gc:{c}">{n}</button>'
+    chips_t = "".join(f'<button type="button" class="fj" data-g="{k}" aria-pressed="false" style="--gc:{c}">{n}</button>'
                       for i, (k, n, c) in enumerate(TIPOS_T) if any(d["sub"] == i for d in rpg))
     precos = ('<div class="flt"><p class="flt-t">E agora escolhe o preço</p><div class="filtros-p" role="group" aria-label="Filtrar por preço">'
               '<button type="button" class="p" data-p="all" aria-pressed="true">Todos os preços</button>'
               + "".join(f'<button type="button" class="p" data-p="{i}" aria-pressed="false">{n}</button>' for i, (n, _, _) in enumerate(FAIXAS)) + '</div></div>')
     sec = (f'<div class="flt"><p class="flt-t">Escolhe o tipo de prenda <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="Filtrar por tipo">'
-           f'<button type="button" class="f f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="/img/logos-jogos/wl.webp" alt="">Todos</button>{chips_t}</div></div>\n'
+           f'<button type="button" class="fj f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="/img/logos-jogos/wl.webp" alt="">Todos</button>{chips_t}</div></div>\n'
            f'{precos}<p class="m conta" id="conta"></p><div class="grid" id="sug">{cartoes_t}</div>'
            f'<p class="lks2 mais"><button type="button" class="insc" id="mais">Ver mais sugestões</button></p>'
            f'<section class="box" id="sem-p" hidden><p class="m">Não há sugestões para esta escolha. Experimenta outro preço ou fala connosco: vemos o que conseguimos encomendar.</p></section>')
