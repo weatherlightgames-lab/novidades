@@ -247,26 +247,30 @@ def gerar(ld_loja):
                              cab(f"Prendas de {j[1]} <em>em Évora</em>", "Ideias de Natal por preço, na Weatherlight, em Évora", migalhas('<a href="/prendas/cartas/">Cartas</a>', j[1]), "/img/prendas/cartas-natal.webp", "40% 22%"),
                              corpo, [colecao(f"Prendas de {j[1]} em Évora", f"{P.BASE}/prendas/{j[0]}/", gl, ld_loja), lambda u, n=j[1]: faq_ld(u, faq_jogo(n))], ld_loja))
 
-    # ---- TTRPGs ----
-    usados, sec, nav = set(), "", ""
-    for i, (nome, rx) in enumerate(TTRPG):
-        gl = [d for d in rpg if d["url"] not in usados and re.search(rx, d["nome"], re.I)]
-        usados |= {d["url"] for d in gl}
-        if gl:
-            nav += f'<a href="#t{i}">{nome}<span>{len(gl)}</span></a>'
-            sec += f'<section class="dia sec" id="t{i}"><h3 class="gr">{nome} <small>{len(gl)}</small></h3>{grelha(sorted(gl, key=lambda d: d["preco"])[:16])}</section>'
+    # ---- TTRPGs: filtro por tipo e depois por preço ----
+    TIPOS_T = [("livros", "📚 Livros e jogos", "#8a2b2b"), ("dados", "🎲 Dados", "#2f7a6b"), ("mesa", "🗺️ Para a mesa", "#6b4fa0")]
+    for d in rpg: d["sub"] = next((i for i, (_, rx) in enumerate(TTRPG) if re.search(rx, d["nome"], re.I)), 2)
+    def faixa_de(d): return next(i for i, (_, mn, mx) in enumerate(FAIXAS) if mn < d["preco"] <= mx)
+    cartoes_t = "".join(P.card(d).replace('<article class="np"', f'<article class="np" data-j="{TIPOS_T[d["sub"]][0]}" data-p="{faixa_de(d)}"', 1)
+                        for d in mistura(rpg, "sub"))
+    chips_t = "".join(f'<button type="button" class="f" data-g="{k}" aria-pressed="false" style="--gc:{c}">{n}</button>'
+                      for i, (k, n, c) in enumerate(TIPOS_T) if any(d["sub"] == i for d in rpg))
+    precos = ('<div class="flt"><p class="flt-t">E agora escolhe o preço</p><div class="filtros-p" role="group" aria-label="Filtrar por preço">'
+              '<button type="button" class="p" data-p="all" aria-pressed="true">Todos os preços</button>'
+              + "".join(f'<button type="button" class="p" data-p="{i}" aria-pressed="false">{n}</button>' for i, (n, _, _) in enumerate(FAIXAS)) + '</div></div>')
+    sec = (f'<div class="flt"><p class="flt-t">Escolhe o tipo de prenda <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="Filtrar por tipo">'
+           f'<button type="button" class="f f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="/img/logos-jogos/wl.webp" alt="">Todos</button>{chips_t}</div></div>\n'
+           f'{precos}<p class="m conta" id="conta"></p><div class="grid" id="sug">{cartoes_t}</div>'
+           f'<p class="lks2 mais"><button type="button" class="insc" id="mais">Ver mais sugestões</button></p>'
+           f'<section class="box" id="sem-p" hidden><p class="m">Não há sugestões para esta escolha. Experimenta outro preço ou fala connosco: vemos o que conseguimos encomendar.</p></section>')
     faq_t = [("Qual é a melhor prenda para quem quer começar a jogar D&D?", "Um Starter Set ou Essentials Kit: traz regras simplificadas, uma aventura e dados. Para quem já joga, o Player's Handbook ou um conjunto de dados especial."),
              ("Os dados são uma boa prenda?", "São das prendas mais certeiras: todos os jogadores de RPG colecionam dados, e há conjuntos para todos os gostos e preços."),
              ("Há sessões de RPG na Weatherlight?", "Sim, organizamos sessões de TTRPGs na loja. As datas estão no calendário de eventos.")] + FAQ_GERAL[:1]
-    for d in rpg: d["sub"] = next((i for i, (_, rx) in enumerate(TTRPG) if re.search(rx, d["nome"], re.I)), 2)
-    s_p, n_p = por_preco(rpg, "sub", 12)
     corpo = (f'<p class="intro-cat">Para quem passa as noites a lançar dados: livros de Dungeons & Dragons e de outros RPGs de mesa, conjuntos de dados e acessórios '
-             f'para jogadores e mestres de jogo, disponíveis agora na Weatherlight, em Évora.</p>\n'
-             f'<p class="m">Por preço:</p><nav class="gnav">{n_p}</nav>\n<p class="m">Por tipo:</p><nav class="gnav">{nav}</nav>\n'
-             f'<section class="sec"><h2>Por preço</h2>{s_p}</section>\n<section class="sec"><h2>Por tipo</h2>{sec}</section>\n'
+             f'para jogadores e mestres de jogo, disponíveis agora na Weatherlight, em Évora. Escolhe o tipo e depois o preço.</p>\n{sec}\n'
              f'<section class="box sabias"><p class="m">Queres estrear a prenda? Vê as próximas sessões de RPG no nosso calendário.</p>'
              f'<p class="lks2"><a class="insc" href="{P.EVENTOS}/ttrpg/"{P.NOVA}>📅 Sessões de TTRPG</a><a class="insc" href="/prendas/">🎁 Guia de Prendas</a></p></section>\n'
-             f'<section class="box faq"><h2>Perguntas sobre prendas de RPG</h2>{P.faq(faq_t)}</section>')
+             f'<section class="box faq"><h2>Perguntas sobre prendas de RPG</h2>{P.faq(faq_t)}</section><script>{js_f}</script>')
     urls.append(escrever("prendas/ttrpg/", "Prendas de RPG em Évora | D&D, dados e TTRPGs na Weatherlight",
                          "Prendas de Natal para fãs de RPG de mesa em Évora: livros de Dungeons & Dragons, Daggerheart e outros TTRPGs, conjuntos de dados e acessórios na Weatherlight.",
                          cab("Prendas de TTRPGs <em>em Évora</em>", "D&D, dados e tudo para a mesa, na Weatherlight, em Évora", migalhas("TTRPGs"), "/img/prendas/ttrpg.webp", "50% 40%"),
