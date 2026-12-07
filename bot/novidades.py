@@ -256,6 +256,42 @@ def atualizar(padrao):
     print(f"Atualizar: {len(novos)} de {len(urls)} produtos lidos.")
 
 
+PRENDAS_RX = (r"card-game|tcg|pokemon|magic-the-gathering|yu-gi-oh|riftbound|lorcana|digimon|star-wars-unlimited|cyberpunk|weiss|union-arena"
+              r"|dungeons|d-d-|dnd|ttrpg|dice|dados|daggerheart|pathfinder|cthulhu|rpg|game-master|gm-screen"
+              r"|sleeve|deck-box|deck-case|playmat|binder|portfolio|album|toploader|card-case|game-shell|zipfolio|flexifolio|sidekick|bastion|squire|game-castle|dungeon")
+PRENDAS_FORA = r"model-kit|figura|figure|plush|peluche|funko|blind|gundam-assemble"
+
+
+def catalogo_prendas(atuais):
+    """Cartas colecionáveis, TTRPGs e acessórios da loja, para o Guia de Prendas (bot/prendas_produtos.json).
+    Junta até 150 produtos novos por passagem e volta a ler o stock e o preço de 30 dos mais antigos."""
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    f = os.path.join(aqui, "prendas_produtos.json")
+    try: cat = json.load(open(f))
+    except (FileNotFoundError, ValueError): cat = []
+    sim, fora = re.compile(PRENDAS_RX, re.I), re.compile(PRENDAS_FORA, re.I)
+    quer = lambda u: bool(sim.search(u.rsplit("/", 1)[-1])) and not fora.search(u.rsplit("/", 1)[-1])
+    por_url = {d["url"]: d for d in cat if d["url"] in atuais and quer(d["url"])}
+    falta = sorted(u for u in atuais if u not in por_url and quer(u))
+    agora = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
+    for u in falta[:150]:
+        try:
+            d = dados_produto(u)
+            if not d.get("nome"): continue
+            d["data"] = d["lido"] = agora
+            por_url[u] = d
+        except Exception as e: print("Prendas: falhou", u, e)
+    for d in sorted(por_url.values(), key=lambda d: d.get("lido", ""))[:30]:
+        try:
+            n = dados_produto(d["url"])
+            for k in ("preco", "stock", "imagem", "imagens", "nome"):
+                if n.get(k): d[k] = n[k]
+            d["lido"] = agora
+        except Exception as e: print("Prendas: falhou", d["url"], e)
+    json.dump(sorted(por_url.values(), key=lambda d: d.get("data", ""), reverse=True), open(f, "w"), ensure_ascii=False, indent=0)
+    if falta: print(f"Prendas: {min(len(falta), 150)} produtos juntados ({len(falta)} em falta).")
+
+
 def main():
     estado_f = sys.argv[1]
     webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
@@ -286,6 +322,8 @@ def main():
     except Exception as e: print("Anime: falhou", e)
     try: catalogo_gundam(atuais)
     except Exception as e: print("Gundam: erro no catálogo", e)
+    try: catalogo_prendas(atuais)
+    except Exception as e: print("Prendas: erro no catálogo", e)
     if novos:
         if not webhook and not sem_discord: sys.exit("Falta o segredo DISCORD_WEBHOOK.")
         ds = []
