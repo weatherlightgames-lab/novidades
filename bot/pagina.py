@@ -208,6 +208,7 @@ def casca(titulo, desc, url, cabecalho, corpo, ld=None, og="", js="", lingua="pt
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="msvalidate.01" content="CB472B4C6F1D70A1ECD9B64A98E58EB9">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
