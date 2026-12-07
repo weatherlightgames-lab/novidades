@@ -244,7 +244,7 @@ CSS = (".tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,
        ".credito{font-size:.72rem;color:var(--muted);text-align:right;margin:.25rem auto 0;max-width:var(--wrap,72rem);padding:0 1rem}"
        ".tipo{font-family:var(--display,inherit);font-weight:600;font-size:2rem;letter-spacing:.06em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}"
        "body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
-       ".ver div{display:grid;gap:.25rem}.ver small{color:var(--sea-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.ver a{font-size:.85rem}"
+       ".ver div{display:grid;gap:.25rem;align-content:start}.ver img{width:100%;margin:0 0 .45rem;height:8.5rem;object-fit:cover;border-radius:6px;display:block}.ver small{color:var(--sea-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.ver a{font-size:.85rem}"
        ".uc{margin:.4rem 0 0;padding-left:1.3rem;display:grid;gap:.35rem}.uc b{font-weight:500}"
        ".gl{margin:0;display:grid;gap:.7rem}.gl dt{font-weight:500}.gl dd{margin:.15rem 0 0;color:var(--muted)}.gl dd a{white-space:nowrap}")
 
@@ -422,7 +422,9 @@ def fase3(saida, site, disp, ev, ld_loja, pagina, por_serie, series_ok, gunpla, 
     for v in VER:
         n = len(por_serie.get(v["serie"], []))
         link = (f'<a href="/series/{v["serie"]}/">{n_txt(n)} desta série →</a>' if v["serie"] in ok else "")
-        cards += f'<div><small>{html.escape(v["perfil"])}</small><b>{v["titulo"]}</b><span>{v["txt"]}</span>{link}</div>'
+        im = site.get("imagens", {}).get(v["serie"], {})
+        foto = (f'<img src="{im["src"]}" alt="{html.escape(v["titulo"])}" loading="lazy" style="object-position:{im.get("foco", "50% 30%")}">' if im.get("src") else "")
+        cards += f'<div>{foto}<small>{html.escape(v["perfil"])}</small><b>{v["titulo"]}</b><span>{v["txt"]}</span>{link}</div>'
     uc = "".join(f'<li><b>{t}</b> <span class="m">({a})</span> · {d}</li>' for t, a, d in UC)
     linhas = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in LINHAS)
     corpo = (f'<p class="intro-cat">Gundam tem mais de 45 anos e dezenas de séries, mas não tens de ver tudo nem começar pelo princípio. '
