@@ -95,5 +95,14 @@
   "Fr 15:00-23:00",
   "Sa 15:00-20:30",
   "Su 15:00-20:30"
+ ],
+ "specialOpeningHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "validFrom": "2026-12-24",
+   "validThrough": "2026-12-24",
+   "opens": "00:00",
+   "closes": "00:00"
+  }
  ]
 }

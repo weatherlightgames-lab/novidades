@@ -247,7 +247,7 @@ def h1_evora(titulo):
 
 
 # Prazos de envio para o Natal (DHL no Continente, CTT Expresso nas ilhas). Calculado no browser, para estar sempre certo.
-PRAZO_NATAL = {"continente": 18, "ilhas": 15, "loja": 24, "desde": 10}
+PRAZO_NATAL = {"continente": 18, "ilhas": 15, "loja": 23, "desde": 10}  # a loja fecha a 24
 JS_PRAZO = ("<script>(function(){var d=new Date(),n=d.getDate();if(d.getMonth()!=11||n<%(desde)d||n>%(loja)d)return;var L,C;"
             "if(n<=%(ilhas)d){L='🚚 Encomenda até %(continente)d de dezembro para receberes antes do Natal (Açores e Madeira: até %(ilhas)d de dezembro). Levantamento na loja, em Évora, até dia %(loja)d.';C='Encomenda até %(continente)d/12 para chegar antes do Natal (ilhas: até %(ilhas)d/12)'}"
             "else if(n<=%(continente)d){L='🚚 Encomenda até %(continente)d de dezembro para receberes antes do Natal em Portugal Continental. Levantamento na loja, em Évora, até dia %(loja)d.';C='Encomenda até %(continente)d/12 para chegar antes do Natal'}"
@@ -258,10 +258,10 @@ PRAZO_HTML = ('<p class="prazo-natal" data-prazo hidden style="background:#fbf3f
 
 
 def faixa_prendas(url, lingua="pt"):
-    """Faixa do Guia de Prendas no fundo do ecrã (15 nov – 24 dez), que se pode fechar.
+    """Faixa do Guia de Prendas no fundo do ecrã (15 nov – 23 dez), que se pode fechar.
     Não aparece nas páginas de prendas nem nas páginas em inglês."""
     h = dt.date.today()
-    if lingua != "pt" or "/prendas/" in url or not ((h.month == 12 and h.day <= 24) or (h.month == 11 and h.day >= 15)): return ""
+    if lingua != "pt" or "/prendas/" in url or not ((h.month == 12 and h.day <= 23) or (h.month == 11 and h.day >= 15)): return ""
     return ('<div class="fx-prendas" id="fxp" hidden><a href="https://novidades.weatherlightgames.pt/prendas/">'
             '<span class="fxp-i">🎁</span><span class="fxp-t"><strong>Guia de Prendas de Natal</strong><small data-prazo="curto">Ideias por jogo e por preço: cartas, anime, Gundam e TTRPGs</small></span>'
             '<span class="fxp-b">Ver o guia →</span></a><button type="button" aria-label="Fechar" onclick="try{localStorage.setItem(\'wl-fxp\',\'1\')}catch(e){}document.getElementById(\'fxp\').hidden=true">×</button></div>'
