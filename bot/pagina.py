@@ -886,12 +886,13 @@ def gerar():
                + '</nav></section>'
                '<section class="sec explora"><h2>Novidades anteriores</h2><nav class="help" aria-label="Arquivo">'
                '<a href="/arquivo/"><strong>📦 Arquivo de novidades</strong><span>Tudo o que chegou à Weatherlight, mês a mês</span></a></nav></section>')
-    corpo = f"    {ajuda}\n    {lanc_topo}\n    {filtros}\n    {blocos}\n    {explora}\n    {subs}"
+    import prendas
+    corpo = f"    {prendas.cartao_home()}\n    {ajuda}\n    {lanc_topo}\n    {filtros}\n    {blocos}\n    {explora}\n    {subs}"
     open(os.path.join(RAIZ, "index.html"), "w").write(
         casca("Novidades Weatherlight | Évora, Alentejo, Portugal", desc, url, cab, corpo, ld, og, JS_FOTOS + JS_FILTROS,
-              alt={"pt": url, "en": f"{BASE}/en/"}))
+              alt={"pt": url, "en": f"{BASE}/en/"}).replace("</style>", prendas.CSS_HOME + "</style>", 1))
     urls = ([url, ingles(vis, ld_loja), primeira_compra(ld_loja), guia(ld_loja), de_fora(ld_loja), visita_en(ld_loja)] + [categoria(k, dados, ld_loja) for k in CATEGORIAS]
-            + arquivo(dados, ld_loja) + [pagina_set(s, dados, ld_loja) for s in SETS])
+            + arquivo(dados, ld_loja) + [pagina_set(s, dados, ld_loja) for s in SETS] + prendas.gerar(ld_loja))
     json.dump({"name": "Novidades Weatherlight", "short_name": "Novidades WL", "start_url": "/", "display": "standalone",
                "background_color": "#ffffff", "theme_color": "#ffffff", "lang": "pt-PT",
                "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]},
@@ -914,7 +915,7 @@ def gerar():
         f"# Novidades Weatherlight\n\n> Produtos que acabaram de chegar à Weatherlight Games & Collectibles, loja de hobby em Évora "
         f"(Alentejo, Portugal): Trading Card Games, acessórios, figuras de anime, Model Kits, miniaturas, TTRPGs, blind boxes e peluches. Atualizado de hora a hora.\n\n"
         f"- [Novidades Weatherlight]({url})\n- [Primeira compra: pagamentos, envios, levantamento e devoluções]({BASE}/primeira-compra/)\n"
-        f"- [Guia de produtos por categoria]({BASE}/guia/)\n- [Arquivo de novidades por mês]({BASE}/arquivo/)\n" + "".join(f"- [{v['h1']}]({BASE}/{v['slug']}/)\n" for v in CATEGORIAS.values()) + "".join(f"- [{set_nome(s)} ({s['jogo']}) em Évora]({BASE}/sets/{s['slug']}/)\n" for s in SETS) + f"- [Vens de fora de Évora? (Montemor-o-Novo, Vendas Novas, Estremoz, Beja…)]({BASE}/vens-de-fora/)\n- [English version]({BASE}/en/)\n- [Feed RSS]({url}feed.xml)\n- [Loja online]({LOJA}/)\n- [Calendário de eventos]({EVENTOS}/)\n- [Anime em Évora: produtos por anime](https://anime.weatherlightgames.pt/)\n- [Gundam em Évora: Gunpla, Gundam Card Game e Gundam Assemble](https://gundam.weatherlightgames.pt/)\n\n"
+        f"- [Guia de Prendas de Natal: cartas colecionáveis, anime, Gundam e TTRPGs]({BASE}/prendas/)\n- [Guia de produtos por categoria]({BASE}/guia/)\n- [Arquivo de novidades por mês]({BASE}/arquivo/)\n" + "".join(f"- [{v['h1']}]({BASE}/{v['slug']}/)\n" for v in CATEGORIAS.values()) + "".join(f"- [{set_nome(s)} ({s['jogo']}) em Évora]({BASE}/sets/{s['slug']}/)\n" for s in SETS) + f"- [Vens de fora de Évora? (Montemor-o-Novo, Vendas Novas, Estremoz, Beja…)]({BASE}/vens-de-fora/)\n- [English version]({BASE}/en/)\n- [Feed RSS]({url}feed.xml)\n- [Loja online]({LOJA}/)\n- [Calendário de eventos]({EVENTOS}/)\n- [Anime em Évora: produtos por anime](https://anime.weatherlightgames.pt/)\n- [Gundam em Évora: Gunpla, Gundam Card Game e Gundam Assemble](https://gundam.weatherlightgames.pt/)\n\n"
         "## Últimas novidades\n\n" + "".join(f"- [{d['nome']}]({d['url']}) · {preco(d.get('preco'))}\n" for d in vis[:40]))
     return url
 

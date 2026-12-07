@@ -1,0 +1,238 @@
+"""Guia de Prendas Weatherlight (novidades.weatherlightgames.pt/prendas/).
+
+Página principal com quatro caminhos (cartas colecionáveis, anime, Gundam, TTRPGs), uma página para as
+cartas com uma secção por jogo, uma página por jogo (para pesquisas como "prenda pokémon évora") e uma
+página para os TTRPGs. Os produtos vêm de bot/prendas_produtos.json, que o bot junta e atualiza sozinho.
+Chamado por pagina.gerar(); devolve a lista de endereços para o sitemap.
+"""
+import datetime as dt, html, json, os, re
+
+import pagina as P
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+DISP = ("InStock", "LimitedAvailability", "PreOrder", "BackOrder", "")
+ANIME = "https://anime.weatherlightgames.pt"
+GUNDAM = "https://gundam.weatherlightgames.pt"
+UTM = "utm_source=novidades&utm_medium=site&utm_campaign=prendas"
+
+JOGOS = [  # id, nome, regex no nome, página de eventos
+    ("pokemon", "Pokémon TCG", r"pok[eé]mon", "pokemon"), ("magic", "Magic: The Gathering", r"magic", "magic"),
+    ("one-piece", "One Piece Card Game", r"one piece", "one-piece"), ("riftbound", "Riftbound", r"riftbound", "riftbound"),
+    ("yu-gi-oh", "Yu-Gi-Oh!", r"yu-?gi-?oh", "yu-gi-oh"), ("lorcana", "Disney Lorcana", r"lorcana", None),
+    ("digimon", "Digimon Card Game", r"digimon", "digimon"), ("gundam", "Gundam Card Game", r"gundam card game", "gundam"),
+    ("star-wars-unlimited", "Star Wars: Unlimited", r"star wars", None), ("cyberpunk", "Cyberpunk TCG", r"cyberpunk", "cyberpunk"),
+    ("weiss-schwarz", "Weiss Schwarz", r"weiss", None), ("union-arena", "Union Arena", r"union arena", None),
+]
+ORDEM_TCG = [("Para começar", r"starter|start deck|beginner|welcome deck|jumpstart|trainer kit|battle academy|league battle deck|ultimate deck|advance deck|structure deck|challenger deck|commander deck|precon"),
+             ("Para abrir", r"booster|bundle|collection|elite trainer|tin|box|play booster|collector|set"),
+             ("Outros", r".")]
+FAIXAS = [("Até 15 €", 0, 15), ("Até 30 €", 15, 30), ("Até 50 €", 30, 50), ("Para colecionadores", 50, 10 ** 6)]
+TTRPG = [("Livros e jogos de RPG", r"handbook|manual|guide|guia|core|rulebook|regras|starter set|essentials|campaign|campanha|adventure|aventura|book|livro|daggerheart|pathfinder|cyberpunk red|cthulhu|kit"),
+         ("Dados", r"dice|dados|d20|d6"),
+         ("Para o mestre de jogo e para a mesa", r"screen|ecr[ãa]|bag|saco|tray|torre|tower|map|mapa|token|card|cartas|condition|.")]
+DADOS_RX = r"dice|dados|game-master|gm-screen|dice-bag|dice-tray"
+
+
+def carregar():
+    try: cat = json.load(open(os.path.join(AQUI, "prendas_produtos.json")))
+    except (FileNotFoundError, ValueError): cat = []
+    out = []
+    for d in cat:
+        if d.get("stock", "InStock") not in DISP or not d.get("nome"): continue
+        try: d["preco"] = float(d.get("preco"))
+        except (TypeError, ValueError): continue
+        slug = d["url"].rsplit("/", 1)[-1]
+        t = P.tipo(d["nome"])
+        if re.search(DADOS_RX, slug) or t == "TTRPGs": d["grupo"] = "ttrpg"
+        elif t == "TCG": d["grupo"] = "tcg"
+        elif t == "Acessórios": d["grupo"] = "acessorios"
+        else: continue
+        d["tipo"] = "TTRPGs" if d["grupo"] == "ttrpg" and t != "Acessórios" else t
+        n = d["nome"].lower()
+        d["jogo"] = next((j[0] for j in JOGOS if re.search(j[2], n)), None)
+        out.append(d)
+    return out
+
+
+def grelha(lista):
+    return f'<div class="grid">{"".join(P.card(d) for d in lista)}</div>' if lista else ""
+
+
+def mistura(lista, chave):
+    grupos = {}
+    for d in sorted(lista, key=lambda d: d.get("data", ""), reverse=True): grupos.setdefault(d.get(chave), []).append(d)
+    out, filas = [], sorted(grupos.values(), key=len, reverse=True)
+    while any(filas):
+        for f in filas:
+            if f: out.append(f.pop(0))
+    return out
+
+
+def por_preco(lista, chave, n=12):
+    sec, nav = "", ""
+    for i, (nome, mn, mx) in enumerate(FAIXAS):
+        gl = mistura([d for d in lista if mn < d["preco"] <= mx], chave)[:n]
+        if gl:
+            nav += f'<a href="#p{i}">{nome}<span>{len([d for d in lista if mn < d["preco"] <= mx])}</span></a>'
+            sec += f'<section class="dia sec" id="p{i}"><h3 class="gr">{nome}</h3>{grelha(gl)}</section>'
+    return sec, nav
+
+
+def cab(titulo, sub, crumbs, img, foco="50% 50%"):
+    return P.cab_faixa(titulo, sub, crumbs, img, foco)
+
+
+def migalhas(*p):
+    return " › ".join(['<a href="/">Novidades Weatherlight</a>', '<a href="/prendas/">Guia de Prendas</a>'] + list(p))
+
+
+def faq_ld(url, itens):
+    return {"@type": "FAQPage", "url": url, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", r)}} for q, r in itens]}
+
+
+def colecao(nome, url, lista, ld_loja):
+    return {"@type": "CollectionPage", "name": nome, "url": url, "inLanguage": "pt-PT", "about": {"@id": ld_loja["@id"]},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": P.produto_ld(d, ld_loja)} for i, d in enumerate(lista[:40])]}}
+
+
+def escrever(rel, titulo, desc, cabecalho, corpo, ld_extra, ld_loja, og=""):
+    url = f"{P.BASE}/{rel}"
+    ld = {"@context": "https://schema.org", "@graph": [ld_loja] + [x(url) if callable(x) else x for x in ld_extra]}
+    P.escrever(rel + "index.html", P.casca(titulo, desc, url, cabecalho, corpo, ld, og, P.JS_FOTOS + P.JS_FILTROS).replace("</style>", CSS + "</style>", 1))
+    return url
+
+
+CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
+       ".caminhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.8rem;margin:0 0 2.2rem}"
+       ".caminho{display:grid;grid-template-rows:9rem auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}"
+       ".caminho:hover{border-color:var(--sea-2)}.caminho img{width:100%;height:9rem;object-fit:cover;display:block}"
+       ".caminho span{padding:.8rem 1rem;display:grid;gap:.25rem}.caminho small{color:var(--sea-2);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}"
+       ".caminho strong{font-weight:500;font-size:1.08rem}.caminho em{font-style:normal;color:var(--muted);font-size:.85rem;line-height:1.4}"
+       ".gnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.6rem}.gnav a{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.35rem .8rem;text-decoration:none;color:inherit;font-size:.85rem}"
+       ".gnav a:hover{border-color:var(--sea-2)}.gnav span{color:var(--muted);font-size:.78rem;margin-left:.3rem}"
+       ".gr{font-weight:500;font-size:1.05rem;margin:0 0 .5rem}.gr a{color:inherit}.gr small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.3rem}"
+       ".sabias{border-left:3px solid var(--brass)}.lks2{display:flex;flex-wrap:wrap;gap:.5rem}")
+
+FAQ_GERAL = [
+    ("Não sei o que oferecer. Podem ajudar?", "Claro! Passa pela loja, em Évora, e diz-nos do que a pessoa gosta: ajudamos-te a escolher. Também nos podes perguntar pelo Instagram ou por e-mail."),
+    ("Posso comprar online e levantar na loja?", "Sim. Na loja online escolhes envio para todo o país ou levantamento na loja, em Évora, sem custos de envio."),
+    ("E se a prenda não for a certa?", "Tens 14 dias, a contar da receção, para devolver. Vê as condições na página <a href=\"/primeira-compra/\">Primeira compra</a>."),
+]
+
+
+def faq_jogo(nome):
+    return [(f"Qual é a melhor prenda para um fã de {nome}?",
+             f"Para quem está a começar, um baralho pré-construído (Starter Deck ou equivalente) é a escolha mais segura: dá para jogar logo. "
+             f"Para quem já joga, Boosters ou uma Booster Box do set mais recente. Sleeves, Deck Boxes e Playmats são prendas certeiras para qualquer jogador."),
+            (f"Onde posso jogar {nome} em Évora?", "Na Weatherlight, com eventos todas as semanas. As datas estão no nosso calendário de eventos.")] + FAQ_GERAL[:1]
+
+
+def gerar(ld_loja):
+    hoje = dt.date.today()
+    prod = carregar()
+    tcg = [d for d in prod if d["grupo"] == "tcg"]
+    acess = [d for d in prod if d["grupo"] == "acessorios"]
+    rpg = [d for d in prod if d["grupo"] == "ttrpg"]
+    jogos_ok = [j for j in JOGOS if len([d for d in tcg if d["jogo"] == j[0]]) >= 3]
+    urls = []
+    contactos = (f'<p class="lks2"><a class="insc" href="{P.loja_url(P.LOJA + "/", UTM)}"{P.NOVA}>🛒 Loja online</a>'
+                 f'<a class="insc" href="{P.INSTAGRAM}"{P.NOVA}>📸 Pergunta-nos no Instagram</a><a class="insc" href="/vens-de-fora/">📍 Como chegar</a></p>')
+    voltar = '<p class="lks2"><a class="insc" href="/prendas/">🎁 Voltar ao Guia de Prendas</a></p>'
+
+    # ---- página principal ----
+    caminhos = [
+        ("/prendas/cartas/", "cartas", "Para os fãs de", "Cartas Colecionáveis", f"Pokémon, Magic, One Piece, Riftbound e mais: Starter Decks, Boosters e acessórios · {len(tcg) + len(acess)} ideias"),
+        (f"{ANIME}/prendas/", "anime", "Para os fãs de", "Anime", "Figuras, Blind Boxes e peluches de One Piece, Frieren, Jujutsu Kaisen e muitos mais"),
+        (f"{GUNDAM}/prendas/", "gundam", "Para os fãs do", "Universo Gundam", "Gunpla, Gundam Card Game e Gundam Assemble, do primeiro kit ao colecionador"),
+        ("/prendas/ttrpg/", "ttrpg", "Para os fãs de", "TTRPGs", f"Livros de D&D e outros RPGs, dados e acessórios para a mesa · {len(rpg)} ideias"),
+    ]
+    cam = "".join(f'<a class="caminho" href="{h}"{P.NOVA if h.startswith("http") else ""}><img src="/img/prendas/{i}.webp" alt="" loading="lazy">'
+                  f'<span><small>{a}</small><strong>{b}</strong><em>{c}</em></span></a>' for h, i, a, b, c in caminhos)
+    jogos_nav = "".join(f'<a href="/prendas/{j[0]}/">{j[1]}</a>' for j in jogos_ok)
+    corpo = (f'<p class="intro-cat">O Natal está à porta e não sabes o que oferecer? Juntámos as melhores ideias da Weatherlight, a tua loja de hobby em Évora, '
+             f'para quem gosta de cartas colecionáveis, anime, Gundam ou RPGs de mesa. Tudo o que vês está disponível agora, e as listas atualizam-se sozinhas.</p>\n'
+             f'<div class="caminhos">{cam}</div>\n'
+             + (f'<section class="sec"><h2>Prendas por jogo de cartas</h2><nav class="gnav">{jogos_nav}</nav></section>\n' if jogos_nav else "")
+             + f'<section class="box sabias"><h2>Compra online ou passa pela loja</h2><p class="m">Na loja online tens envio para todo o país ou levantamento grátis na loja, em Évora. '
+             f'Se preferires ver ao vivo, estamos no centro de Évora e ajudamos-te a escolher.</p>{contactos}</section>\n'
+             f'<section class="box faq"><h2>Perguntas sobre prendas</h2>{P.faq(FAQ_GERAL)}</section>')
+    urls.append(escrever("prendas/", "Guia de Prendas de Natal | Weatherlight, loja de hobby em Évora",
+                         "Guia de Prendas de Natal da Weatherlight, em Évora: ideias para fãs de cartas colecionáveis (Pokémon, Magic, One Piece), anime, Gundam e TTRPGs, por jogo e por preço.",
+                         cab("Guia de Prendas <em>Weatherlight</em>", "Ideias de Natal para todos os fãs, na tua loja de hobby em Évora", '<a href="/">Novidades Weatherlight</a> › Guia de Prendas',
+                             "/img/prendas/banner.webp", "50% 45%"),
+                         corpo, [lambda u: faq_ld(u, FAQ_GERAL)], ld_loja, f"{P.BASE}/img/prendas/banner.webp"))
+
+    # ---- cartas colecionáveis ----
+    sec, nav = "", ""
+    for j in jogos_ok:
+        gl = sorted([d for d in tcg if d["jogo"] == j[0]], key=lambda d: (next(i for i, (_, rx) in enumerate(ORDEM_TCG) if re.search(rx, d["nome"], re.I)), d["preco"]))
+        nav += f'<a href="#{j[0]}">{j[1]}<span>{len(gl)}</span></a>'
+        sec += (f'<section class="dia sec" id="{j[0]}"><h3 class="gr"><a href="/prendas/{j[0]}/">{j[1]}</a> <small>{len(gl)}</small></h3>{grelha(gl[:8])}'
+                f'<p class="lks2"><a class="insc" href="/prendas/{j[0]}/">🎁 Todas as prendas de {j[1]}</a></p></section>')
+    outros = [d for d in tcg if d["jogo"] not in {j[0] for j in jogos_ok}]
+    if outros: sec += f'<section class="dia sec" id="outros"><h3 class="gr">Outros jogos</h3>{grelha(outros[:8])}</section>'
+    ac = mistura(acess, "jogo")[:16]
+    corpo = (f'<p class="intro-cat">Para quem joga ou coleciona cartas: baralhos para começar, Boosters para abrir na noite de Natal e acessórios que qualquer jogador agradece. '
+             f'Escolhe o jogo — e se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n<nav class="gnav">{nav}<a href="#acessorios">Acessórios</a></nav>\n{sec}\n'
+             + (f'<section class="dia sec" id="acessorios"><h3 class="gr">Acessórios para quem joga</h3><p class="m gr-t">Sleeves, Deck Boxes, Playmats e Binders servem a qualquer jogo de cartas.</p>{grelha(ac)}</section>\n' if ac else "")
+             + f'{voltar}\n<section class="box faq"><h2>Perguntas</h2>{P.faq(faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)}</section>')
+    urls.append(escrever("prendas/cartas/", "Prendas de Cartas Colecionáveis em Évora | Pokémon, Magic, One Piece na Weatherlight",
+                         "Prendas de Natal para fãs de cartas colecionáveis, em Évora: Pokémon TCG, Magic, One Piece, Riftbound, Yu-Gi-Oh!, Lorcana e mais. Starter Decks, Boosters e acessórios na Weatherlight.",
+                         cab("Prendas de Cartas Colecionáveis <em>em Évora</em>", "Para quem joga ou coleciona, na Weatherlight, em Évora", migalhas("Cartas Colecionáveis"), "/img/prendas/cartas.webp", "50% 45%"),
+                         corpo, [colecao("Prendas de cartas colecionáveis em Évora", P.BASE + "/prendas/cartas/", mistura(tcg, "jogo"), ld_loja),
+                                 lambda u: faq_ld(u, faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)], ld_loja, f"{P.BASE}/img/prendas/cartas.webp"))
+
+    # ---- cada jogo ----
+    for j in jogos_ok:
+        gl = [d for d in tcg if d["jogo"] == j[0]]
+        aj = [d for d in acess if d["jogo"] == j[0]][:8]
+        comecar = sorted([d for d in gl if re.search(ORDEM_TCG[0][1], d["nome"], re.I)], key=lambda d: d["preco"])[:8]
+        s_p, n_p = por_preco(gl, "tipo")
+        ev = (f'<a class="insc" href="{P.EVENTOS}/{j[3]}/"{P.NOVA}>📅 Eventos de {j[1]} em Évora</a>' if j[3] else "")
+        corpo = (f'<p class="intro-cat">Ideias de prendas de {j[1]} disponíveis agora na Weatherlight, em Évora, arrumadas por preço. '
+                 f'Para quem está a começar, um baralho pronto a jogar; para quem já joga, Boosters do set mais recente.</p>\n'
+                 + (f'<section class="sec"><h2>Para quem está a começar</h2>{grelha(comecar)}</section>\n' if comecar else "")
+                 + f'<nav class="gnav">{n_p}</nav>\n{s_p}\n'
+                 + (f'<section class="sec"><h2>Acessórios de {j[1]}</h2>{grelha(aj)}</section>\n' if aj else "")
+                 + f'<section class="box sabias"><p class="m">Na Weatherlight há eventos de {j[1]} para todos os níveis: uma ótima forma de estrear a prenda.</p>'
+                 f'<p class="lks2">{ev}<a class="insc" href="/prendas/cartas/">🃏 Outros jogos de cartas</a><a class="insc" href="/prendas/">🎁 Guia de Prendas</a></p></section>\n'
+                 f'<section class="box faq"><h2>Perguntas sobre prendas de {j[1]}</h2>{P.faq(faq_jogo(j[1]))}</section>')
+        urls.append(escrever(f"prendas/{j[0]}/", f"Prendas de {j[1]} em Évora | Ideias de Natal na Weatherlight",
+                             f"Prendas de Natal de {j[1]} em Évora: Starter Decks, Boosters, Booster Boxes e acessórios disponíveis na Weatherlight, por preço. {len(gl)} ideias.",
+                             cab(f"Prendas de {j[1]} <em>em Évora</em>", "Ideias de Natal por preço, na Weatherlight, em Évora", migalhas('<a href="/prendas/cartas/">Cartas</a>', j[1]), "/img/prendas/cartas.webp", "50% 45%"),
+                             corpo, [colecao(f"Prendas de {j[1]} em Évora", f"{P.BASE}/prendas/{j[0]}/", gl, ld_loja), lambda u, n=j[1]: faq_ld(u, faq_jogo(n))], ld_loja))
+
+    # ---- TTRPGs ----
+    usados, sec, nav = set(), "", ""
+    for i, (nome, rx) in enumerate(TTRPG):
+        gl = [d for d in rpg if d["url"] not in usados and re.search(rx, d["nome"], re.I)]
+        usados |= {d["url"] for d in gl}
+        if gl:
+            nav += f'<a href="#t{i}">{nome}<span>{len(gl)}</span></a>'
+            sec += f'<section class="dia sec" id="t{i}"><h3 class="gr">{nome} <small>{len(gl)}</small></h3>{grelha(sorted(gl, key=lambda d: d["preco"])[:16])}</section>'
+    faq_t = [("Qual é a melhor prenda para quem quer começar a jogar D&D?", "Um Starter Set ou Essentials Kit: traz regras simplificadas, uma aventura e dados. Para quem já joga, o Player's Handbook ou um conjunto de dados especial."),
+             ("Os dados são uma boa prenda?", "São das prendas mais certeiras: todos os jogadores de RPG colecionam dados, e há conjuntos para todos os gostos e preços."),
+             ("Há sessões de RPG na Weatherlight?", "Sim, organizamos sessões de TTRPGs na loja. As datas estão no calendário de eventos.")] + FAQ_GERAL[:1]
+    corpo = (f'<p class="intro-cat">Para quem passa as noites a lançar dados: livros de Dungeons & Dragons e de outros RPGs de mesa, conjuntos de dados e acessórios '
+             f'para jogadores e mestres de jogo, disponíveis agora na Weatherlight, em Évora.</p>\n<nav class="gnav">{nav}</nav>\n{sec}\n'
+             f'<section class="box sabias"><p class="m">Queres estrear a prenda? Vê as próximas sessões de RPG no nosso calendário.</p>'
+             f'<p class="lks2"><a class="insc" href="{P.EVENTOS}/ttrpg/"{P.NOVA}>📅 Sessões de TTRPG</a><a class="insc" href="/prendas/">🎁 Guia de Prendas</a></p></section>\n'
+             f'<section class="box faq"><h2>Perguntas sobre prendas de RPG</h2>{P.faq(faq_t)}</section>')
+    urls.append(escrever("prendas/ttrpg/", "Prendas de RPG em Évora | D&D, dados e TTRPGs na Weatherlight",
+                         "Prendas de Natal para fãs de RPG de mesa em Évora: livros de Dungeons & Dragons, Daggerheart e outros TTRPGs, conjuntos de dados e acessórios na Weatherlight.",
+                         cab("Prendas de TTRPGs <em>em Évora</em>", "D&D, dados e tudo para a mesa, na Weatherlight, em Évora", migalhas("TTRPGs"), "/img/prendas/ttrpg.webp", "50% 40%"),
+                         corpo, [colecao("Prendas de TTRPGs em Évora", P.BASE + "/prendas/ttrpg/", rpg, ld_loja), lambda u: faq_ld(u, faq_t)], ld_loja, f"{P.BASE}/img/prendas/ttrpg.webp"))
+    return urls
+
+
+def cartao_home():
+    """Cartão para a página principal das novidades, de 15 de novembro a 25 de dezembro."""
+    h = dt.date.today()
+    if not ((h.month == 12 and h.day <= 25) or (h.month == 11 and h.day >= 15)): return ""
+    return ('<a class="natal" href="/prendas/"><span class="natal-im"></span><span class="natal-t"><strong>🎁 Guia de Prendas de Natal Weatherlight</strong>'
+            '<small>Ideias para fãs de cartas colecionáveis, anime, Gundam e TTRPGs →</small></span></a>')
+
+
+CSS_HOME = (".natal{display:grid;grid-template-columns:9rem 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:3px solid #b23a2e;border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;margin:0 0 1.6rem}"
+            ".natal:hover{border-color:#b23a2e}.natal-im{height:4.6rem;background:url(/img/prendas/banner.webp) 50% 45%/cover no-repeat}"
+            ".natal-t{padding:.6rem 1rem;display:grid;gap:.15rem}.natal-t strong{font-weight:500}.natal-t small{color:var(--muted);font-size:.8rem}")
