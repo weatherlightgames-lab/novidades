@@ -157,35 +157,38 @@ def slugify(t):
 
 
 def eventos(cal):
-    """Próximos eventos de Gundam Card Game e Gundam Assemble: regulares (series.json) e especiais (futuros.json)."""
+    """Eventos de Gundam Card Game e Gundam Assemble marcados no calendário: os da semana publicada (semana.json)
+    e os especiais já anunciados (futuros.json). Os regulares das semanas seguintes não entram."""
     if not cal or not os.path.isdir(cal): return []
     ler = lambda f, x: json.load(open(os.path.join(cal, "gerador", f))) if os.path.exists(os.path.join(cal, "gerador", f)) else x
-    series, futuros = ler("series.json", []), ler("futuros.json", [])
+    semana, series, futuros = ler("semana.json", {}), ler("series.json", []), ler("futuros.json", [])
     try: sm = open(os.path.join(cal, "sitemap.xml")).read()
     except FileNotFoundError: sm = ""
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
-    hoje = dt.date.today()
-    out = []
+    hoje = dt.date.today().isoformat()
+    def url_de(jogo, nome):
+        pasta = JOGO_PASTA[jogo]
+        reg = next((x for x in series if x.get("jogo") == jogo and nome in x.get("eventos", []) + [x.get("titulo")]), None)
+        if reg: return f"{EV}/{reg['slug']}/", False
+        sl = slugify(nome)
+        return next((u for u in locs if f"/{pasta}/" in u and sl in u), f"{EV}/{pasta}/"), True
+    out, vistos = [], set()
+    for d in semana.get("dias", []):
+        for e in d.get("eventos", []):
+            if e.get("jogo") not in JOGO_NOME or d.get("iso", "") < hoje: continue
+            url, especial = url_de(e["jogo"], e["evento"])
+            out.append({"data": dt.date.fromisoformat(d["iso"]), "hora": e.get("hora", ""), "jogo": e["jogo"], "nome": e["evento"], "preco": e.get("preco"),
+                        "url": url, "especial": especial, "arte": e.get("arte"), "inscricao": e.get("inscricao"), "esgotado": e.get("esgotado")})
+            vistos.add((d["iso"], e["evento"]))
     for f in futuros:
-        if f.get("jogo") not in JOGO_NOME or f.get("iso", "") < hoje.isoformat(): continue
-        pasta = JOGO_PASTA[f["jogo"]]; sl = slugify(f["evento"])
-        url = next((u for u in locs if f"/{pasta}/" in u and sl in u), f"{EV}/{pasta}/")
-        out.append({"data": dt.date.fromisoformat(f["iso"]), "hora": f.get("hora", ""), "jogo": f["jogo"], "nome": f["evento"],
-                    "preco": f.get("preco"), "url": url, "especial": True})
-    for s in series:
-        if s.get("jogo") not in JOGO_NOME or s.get("pausa") or s.get("dia") not in DIAS: continue
-        desde = dt.date.fromisoformat(s["desde"]) if s.get("desde") else hoje
-        d0 = max(hoje, desde)
-        d0 += dt.timedelta(days=(DIAS[s["dia"]] - d0.weekday()) % 7)
-        for k in range(3):
-            d = d0 + dt.timedelta(weeks=k)
-            if any(e["data"] == d and e["jogo"] == s["jogo"] and e["hora"] == s.get("hora") for e in out if e["especial"]): continue
-            out.append({"data": d, "hora": s.get("hora", ""), "jogo": s["jogo"], "nome": s["titulo"], "preco": s.get("preco"),
-                        "url": f"{EV}/{s['slug']}/", "especial": False})
+        if f.get("jogo") not in JOGO_NOME or f.get("iso", "") < hoje or (f["iso"], f["evento"]) in vistos: continue
+        url, _ = url_de(f["jogo"], f["evento"])
+        out.append({"data": dt.date.fromisoformat(f["iso"]), "hora": f.get("hora", ""), "jogo": f["jogo"], "nome": f["evento"], "preco": f.get("preco"),
+                    "url": url, "especial": True, "arte": f.get("arte"), "inscricao": f.get("inscricao"), "esgotado": f.get("esgotado")})
     return sorted(out, key=lambda e: (e["data"], e["hora"]))
 
 
-def eventos_html(ev, jogo=None, n=4, titulo="Próximos eventos em Évora"):
+def eventos_html(ev, jogo=None, n=4, titulo="Eventos marcados em Évora"):
     lista = [e for e in ev if jogo in (None, e["jogo"])][:n]
     pastas = [JOGO_PASTA[jogo]] if jogo else ["gundam", "gundam-assemble"]
     links = "".join(f'<a class="insc" href="{EV}/{p}/"{P.NOVA}>📅 Todos os eventos de {JOGO_NOME["gundam" if p == "gundam" else "assemble"]}</a>' for p in pastas)
@@ -196,8 +199,11 @@ def eventos_html(ev, jogo=None, n=4, titulo="Próximos eventos em Évora"):
     for e in lista:
         d = e["data"]; quando = f"{DIA_PT[d.weekday()].capitalize()}, {d.day} de {MES_PT[d.month - 1]} · {e['hora']}"
         pr = "Gratuito" if not e.get("preco") else P.preco(e["preco"])
-        li += (f'<li><a href="{e["url"]}"{P.NOVA}><span class="ev-d">{quando}</span><strong>{html.escape(e["nome"])}</strong>'
-               f'<span class="ev-j">{JOGO_NOME[e["jogo"]]} · {pr}{" · ⭐ Evento especial" if e["especial"] else ""}</span></a></li>')
+        th = f'<img src="{EV}/img/{e["arte"]}-v.jpg" alt="" width="60" height="80" loading="lazy">' if e.get("arte") else '<span></span>'
+        extra = " · Esgotado" if e.get("esgotado") else (" · ⭐ Evento especial" if e["especial"] else "")
+        insc = (f'<a class="ev-i" href="{e["inscricao"]}"{P.NOVA}>Inscreve-te</a>' if e.get("inscricao") and not e.get("esgotado") else "")
+        li += (f'<li class="evl"><a class="ev-a" href="{e["url"]}"{P.NOVA}>{th}<span class="ev-t"><span class="ev-d">{quando}</span><strong>{html.escape(e["nome"])}</strong>'
+               f'<span class="ev-j">{JOGO_NOME[e["jogo"]]} · {pr}{extra}</span></span></a>{insc}</li>')
     return f'<section class="sec"><h2>{titulo}</h2><ul class="evs">{li}</ul><p class="lks2">{links}</p></section>'
 
 
@@ -218,6 +224,8 @@ CSS = (".tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,
        ".tile:hover{border-color:var(--sea-2)}.tile-im{background-size:cover;background-repeat:no-repeat;display:grid;place-items:center;font-size:1.6rem;color:rgba(255,255,255,.7);letter-spacing:.06em}"
        ".tile-t{padding:.6rem .8rem;display:grid;gap:.15rem}.tile-t strong{font-weight:500}.tile-t small{color:var(--muted);font-size:.8rem;line-height:1.35}"
        ".evs{list-style:none;padding:0;margin:0 0 .8rem;display:grid;gap:.5rem}.evs a{display:grid;gap:.1rem;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.6rem .9rem;text-decoration:none;color:inherit}"
+       ".evl{position:relative;list-style:none}.evs .ev-a{display:grid;grid-template-columns:60px 1fr;gap:.9rem;align-items:center;padding:.55rem .9rem .55rem .55rem}.ev-a img{width:60px;height:80px;object-fit:cover;border-radius:6px}"
+       ".ev-t{display:grid;gap:.1rem}.ev-i{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.8rem;text-decoration:none;color:inherit;background:var(--paper)}.ev-i:hover{border-color:var(--sea-2)}"
        ".evs a:hover{border-color:var(--sea-2)}.ev-d{font-size:.78rem;color:var(--sea-2);text-transform:uppercase;letter-spacing:.04em}.evs strong{font-weight:500}.ev-j{font-size:.8rem;color:var(--muted)}"
        ".ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin:0 0 1.6rem}.ficha div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem}"
        ".ficha small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}.ficha b{font-weight:500}"
@@ -691,7 +699,7 @@ def gerar(saida, cal):
     set_txt = (f' O set mais recente é o <a href="{NOV}/sets/{atual["slug"]}/"{P.NOVA}>{html.escape(P.set_nome(atual))}</a>.' if atual else "")
     corpo = (f'<p class="intro-cat">O jogo de cartas colecionáveis de Gundam, da Bandai, junta Mobile Suits e Pilots de todas as séries num só jogo. Na Weatherlight, em Évora, '
              f'joga-se todas as semanas e há sempre lugar para quem está a começar.{set_txt}</p>\n'
-             f'{eventos_html(ev, "gundam", 4, "Próximos eventos de Gundam Card Game")}\n'
+             f'{eventos_html(ev, "gundam", 4, "Eventos marcados de Gundam Card Game")}\n'
              f'<section class="box"><h2>Como se joga</h2><div class="regras">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in regras)}</div>'
              f'<p class="m">Queres aprender? Compra um Starter Deck e aparece num Pilot Lounge: ensinamos-te a jogar. As regras completas estão no '
              f'<a href="https://www.gundam-gcg.com/en/rules/"{P.NOVA}>site oficial</a>. Para te inscreveres nos eventos precisas de conta na aplicação Bandai TCG+.</p></section>\n'
@@ -715,7 +723,7 @@ def gerar(saida, cal):
              ("Mapa e terreno", "Um mapa de jogo e terreno em cartão, com objetivos de cenário."), ("Fichas e dados", "Tudo para resolver os combates, mais o manual e duas folhas de referência.")]
     corpo = (f'<p class="intro-cat">Gundam Assemble é o jogo de miniaturas de Gundam da Bandai: montas e pintas os teus Mobile Suits e levas um Squad para combates rápidos e táticos num mapa com terreno. '
              f'Mais pequeno e mais rápido do que outros jogos de miniaturas, e o primeiro jogo de miniaturas da Weatherlight, em Évora. Nos eventos, cada jogador traz um Squad de 3 Mobile Suits e 9 Tactics Cards.</p>\n'
-             f'{eventos_html(ev, "assemble", 4, "Próximos eventos de Gundam Assemble")}\n'
+             f'{eventos_html(ev, "assemble", 4, "Eventos marcados de Gundam Assemble")}\n'
              f'<section class="box"><h2>O que vem no Starter Set</h2><div class="regras">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in caixa)}</div>'
              f'<p class="m">Tem tudo para dois jogadores começarem a jogar 3 contra 3. Pintar é opcional, mas faz parte da graça: vê as tintas mais abaixo e as '
              f'<a href="/ferramentas/">ferramentas</a>.</p></section>\n'
