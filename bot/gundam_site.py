@@ -773,7 +773,7 @@ def gerar(saida, cal):
              f'arrumados por preço. A lista atualiza-se sozinha. Compra na <a href="{loja("")}"{P.NOVA}>loja online</a>, com envio para todo o país, ou passa pela loja em Évora.</p>\n'
              f'<nav class="gnav">{nav_p}</nav>\n{sec_p}\n'
              + (f'<section class="sec"><h2>Para completar: um alicate</h2><p class="m">Quem recebe o primeiro Gunpla agradece um alicate de corte, a única ferramenta indispensável.</p>{grelha(kit_ini)}</section>\n' if kit_ini else "")
-             + caixa_loja("Também há prendas de anime: figuras, Blind Boxes e peluches de One Piece, Frieren, Jujutsu Kaisen e muitos mais.", [bt(f"{ANIME}/prendas/", "🌸 Prendas de anime")])
+             + caixa_loja("Procuras prendas para outros fãs? Vê o Guia de Prendas Weatherlight, com ideias para cartas colecionáveis, anime e TTRPGs.", [bt(f"{NOV}/prendas/", "🎁 Guia de Prendas Weatherlight"), bt(f"{ANIME}/prendas/", "🌸 Prendas de anime")])
              + f'\n{pedido}\n<section class="box faq"><h2>Perguntas sobre prendas</h2>{P.faq(faq_n)}</section>')
     pagina("prendas/", "Prendas de Gundam em Évora | Gunpla e cartas para o Natal na Weatherlight",
            "Ideias de prendas de Gundam para o Natal, por preço (até 15 €, 30 €, 50 € e para colecionadores): Gunpla, Gundam Card Game, Gundam Assemble e figuras disponíveis na Weatherlight, em Évora.",

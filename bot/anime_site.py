@@ -391,6 +391,7 @@ def gerar(saida):
              f'A lista atualiza-se sozinha. Compra na <a href="{P.loja_url(P.LOJA + "/", UTM)}"{P.NOVA}>loja online</a>, com envio para todo o país, ou passa pela loja em Évora.</p>\n'
              f'<nav class="gnav">{"".join(nav)}</nav>\n{filtros(disp)}\n{seccoes}\n'
              f'<section class="sec"><h2>Prendas por anime</h2><nav class="gnav">{tops}</nav></section>\n{pedido_html()}\n'
+             f'<section class="box sabias"><p class="m">🎁 Procuras prendas para outros fãs? Vê o <a href="{NOV}/prendas/"{P.NOVA}>Guia de Prendas Weatherlight</a>: cartas colecionáveis, Gundam e TTRPGs.</p></section>\n'
              f'<section class="box faq"><h2>Perguntas sobre prendas</h2>{P.faq(PRENDAS_FAQ)}</section>\n{duvidas_html()}\n'
              f'<p class="ver"><a class="insc" href="/">← Anime em Évora</a></p>')
     ld = {"@context": "https://schema.org", "@graph": [ld_loja, {
