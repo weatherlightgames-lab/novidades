@@ -111,7 +111,17 @@ CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".gnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.6rem}.gnav a{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.35rem .8rem;text-decoration:none;color:inherit;font-size:.85rem}"
        ".gnav a:hover{border-color:var(--sea-2)}.gnav span{color:var(--muted);font-size:.78rem;margin-left:.3rem}"
        ".gr{font-weight:500;font-size:1.05rem;margin:0 0 .5rem}.gr a{color:inherit}.gr small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.3rem}"
-       ".sabias{border-left:3px solid var(--brass)}.lks2{display:flex;flex-wrap:wrap;gap:.5rem}")
+       ".sabias{border-left:3px solid var(--brass)}.lks2{display:flex;flex-wrap:wrap;gap:.5rem}"
+       ".flt{display:grid;gap:.55rem;margin:0 0 1.4rem}.flt-t{margin:0;text-align:center;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.flt-t span{text-transform:none;letter-spacing:.02em;font-size:.85rem}"
+       ".filtros-j{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}"
+       ".filtros-j .f{position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;width:7.4rem;height:3.6rem;padding:.45rem .7rem;background:#eef3f3;border:1.5px solid var(--gc);border-radius:10px;color:#1f3d47;font:500 .9rem inherit;cursor:pointer;transition:opacity .15s,transform .15s,box-shadow .15s,filter .15s}"
+       ".filtros-j .f img{display:block;max-width:100%;max-height:2.15rem;object-fit:contain}.filtros-j .f-all img{max-height:1.7rem}"
+       ".filtros-j .f:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px var(--gc)}"
+       ".filtros-j .f[aria-pressed=true]{box-shadow:0 0 0 1px var(--gc),0 8px 18px -10px var(--gc)}"
+       ".filtros-j .f[aria-pressed=true]::after{content:'✓';position:absolute;top:-.5rem;right:-.5rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--gc);color:#fff;font:600 .7rem/1.15rem sans-serif;text-align:center}"
+       ".filtros-j.sel .f[aria-pressed=false]{opacity:.5;filter:grayscale(.7)}.filtros-j.sel .f[aria-pressed=false]:hover{opacity:.85;filter:none}"
+       ".gnav.precos{justify-content:center}.np[hidden],.faixa-p[hidden]{display:none}"
+       "@media(max-width:560px){.filtros-j{gap:.4rem}.filtros-j .f{width:calc((100% - 1.2rem)/4);height:2.9rem;padding:.3rem .35rem;border-radius:8px;font-size:.75rem}.filtros-j .f img{max-height:1.55rem}}")
 
 FAQ_GERAL = [
     ("Não sei o que oferecer. Podem ajudar?", "Claro! Passa pela loja, em Évora, e diz-nos do que a pessoa gosta: ajudamos-te a escolher. Também nos podes perguntar pelo Instagram ou por e-mail."),
@@ -162,25 +172,45 @@ def gerar(ld_loja):
                              "/img/prendas/banner.webp", "50% 45%"),
                          corpo, [lambda u: faq_ld(u, FAQ_GERAL)], ld_loja, f"{P.BASE}/img/prendas/banner.webp"))
 
-    # ---- cartas colecionáveis ----
-    sec, nav = "", ""
-    for j in jogos_ok:
-        gl = sorted([d for d in tcg if d["jogo"] == j[0]], key=lambda d: (next(i for i, (_, rx) in enumerate(ORDEM_TCG) if re.search(rx, d["nome"], re.I)), d["preco"]))
-        nav += f'<a href="#{j[0]}">{j[1]}<span>{len(gl)}</span></a>'
-        sec += (f'<section class="dia sec" id="{j[0]}"><h3 class="gr"><a href="/prendas/{j[0]}/">{j[1]}</a> <small>{len(gl)}</small></h3>{grelha(gl[:8])}'
-                f'<p class="lks2"><a class="insc" href="/prendas/{j[0]}/">🎁 Todas as prendas de {j[1]}</a></p></section>')
-    outros = [d for d in tcg if d["jogo"] not in {j[0] for j in jogos_ok}]
-    if outros: sec += f'<section class="dia sec" id="outros"><h3 class="gr">Outros jogos</h3>{grelha(outros[:8])}</section>'
-    ac = mistura(acess, "jogo")[:16]
-    s_p, n_p = por_preco(tcg + acess, "jogo", 12)
+    # ---- cartas colecionáveis: filtro por jogo (como no calendário) e sugestões por preço ----
+    LOGO = {"pokemon": ("poke", "#a8781a"), "magic": ("magic", "#8a5a2b"), "one-piece": ("op", "#b23a2e"), "yu-gi-oh": ("ygo", "#6b3fa0"),
+            "riftbound": ("rift", "#1f6f8b"), "digimon": ("digi", "#2c6fd1"), "gundam": ("gundam", "#4d5a66"), "cyberpunk": ("cyber", "#b0287a"),
+            "lorcana": (None, "#5a4fa0"), "star-wars-unlimited": (None, "#3a3f44"), "weiss-schwarz": (None, "#b4386f"), "union-arena": (None, "#c45a1a")}
+    todos = tcg + acess
+    presentes = [j for j in JOGOS if any(d["jogo"] == j[0] for d in todos)]
+    chips = "".join(f'<button type="button" class="f" data-g="{j[0]}" aria-pressed="false" title="{html.escape(j[1])}" style="--gc:{LOGO.get(j[0], (None, "#4d5a66"))[1]}">'
+                    + (f'<img src="/img/logos-jogos/{LOGO[j[0]][0]}.webp" alt="{html.escape(j[1])}">' if LOGO.get(j[0], (None,))[0] else html.escape(j[1].split(":")[0]))
+                    + '</button>' for j in presentes)
+    chips += '<button type="button" class="f" data-g="acessorios" aria-pressed="false" style="--gc:#2f7a6b">🛡️ Acessórios</button>'
+    filtro = (f'<div class="flt"><p class="flt-t">Filtra por jogo <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="Filtrar por jogo">'
+              f'<button type="button" class="f f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="/img/logos-jogos/wl.webp" alt="">Todos</button>{chips}</div></div>')
+    def marca(d):
+        tags = " ".join(x for x in [d["jogo"] or "outros", "acessorios" if d["grupo"] == "acessorios" else ""] if x)
+        return P.card(d).replace('<article class="np"', f'<article class="np" data-j="{tags}"', 1)
+    sec = ""
+    for i, (nome, mn, mx) in enumerate(FAIXAS):
+        faixa = [d for d in todos if mn < d["preco"] <= mx]
+        por_j = {}
+        for d in sorted(faixa, key=lambda d: (bool(not re.search(ORDEM_TCG[0][1], d["nome"], re.I)), d.get("data", "")), reverse=False):
+            por_j.setdefault((d["jogo"], d["grupo"]), []).append(d)
+        gl = mistura([d for v in por_j.values() for d in v[:40]], "jogo")
+        if gl: sec += f'<section class="dia sec faixa-p" id="p{i}"><h2>{nome}</h2><div class="grid">{"".join(marca(d) for d in gl)}</div></section>'
+    links_j = "".join(f'<a href="/prendas/{j[0]}/">{j[1]}</a>' for j in jogos_ok)
+    js_f = ("(function(){var b=[].slice.call(document.querySelectorAll('.filtros-j .f')),all=b[0],sel=new Set();"
+            "function ap(){b.forEach(function(x){x.setAttribute('aria-pressed',x===all?String(!sel.size):String(sel.has(x.dataset.g)))});"
+            "document.querySelector('.filtros-j').classList.toggle('sel',sel.size>0);"
+            "document.querySelectorAll('.faixa-p').forEach(function(s){var n=0;s.querySelectorAll('.np').forEach(function(c){var t=(c.dataset.j||'').split(' '),v=!sel.size||t.some(function(x){return sel.has(x)});c.hidden=!v;if(v)n++});s.hidden=!n});"
+            "document.getElementById('sem-p').hidden=!!document.querySelector('.faixa-p:not([hidden])')}"
+            "b.forEach(function(x){x.addEventListener('click',function(){if(x===all)sel.clear();else if(sel.has(x.dataset.g))sel.delete(x.dataset.g);else sel.add(x.dataset.g);ap()})});})();")
     corpo = (f'<p class="intro-cat">Para quem joga ou coleciona cartas: baralhos para começar, Boosters para abrir na noite de Natal e acessórios que qualquer jogador agradece. '
-             f'Escolhe por preço ou por jogo. Se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n'
-             f'<p class="m">Por preço:</p><nav class="gnav">{n_p}</nav>\n<p class="m">Por jogo:</p><nav class="gnav">{nav}<a href="#acessorios">Acessórios</a></nav>\n'
-             f'<section class="sec"><h2>Por preço</h2>{s_p}</section>\n<section class="sec"><h2>Por jogo</h2>{sec}</section>\n'
-             + (f'<section class="dia sec" id="acessorios"><h3 class="gr">Acessórios para quem joga</h3><p class="m gr-t">Sleeves, Deck Boxes, Playmats e Binders servem a qualquer jogo de cartas.</p>{grelha(ac)}</section>\n' if ac else "")
-             + f'{voltar}\n<section class="box faq"><h2>Perguntas</h2>{P.faq(faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)}</section>')
+             f'Escolhe o jogo e vê as sugestões por preço. Se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n{filtro}\n'
+             f'<nav class="gnav precos">{"".join(f'<a href="#p{i}">{n}</a>' for i, (n, _, _) in enumerate(FAIXAS))}</nav>\n{sec}\n'
+             f'<section class="box" id="sem-p" hidden><p class="m">Não há sugestões para esta escolha. Experimenta outro jogo ou fala connosco: vemos o que conseguimos encomendar.</p></section>\n'
+             + (f'<section class="sec"><h2>Página de prendas de cada jogo</h2><nav class="gnav">{links_j}</nav></section>\n' if links_j else "")
+             + f'{voltar}\n<section class="box faq"><h2>Perguntas</h2>{P.faq(faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)}</section>'
+             f'<script>{js_f}</script>')
     urls.append(escrever("prendas/cartas/", "Prendas de Cartas Colecionáveis em Évora | Pokémon, Magic, One Piece na Weatherlight",
-                         "Prendas de Natal para fãs de cartas colecionáveis, em Évora: Pokémon TCG, Magic, One Piece, Riftbound, Yu-Gi-Oh!, Lorcana e mais. Starter Decks, Boosters e acessórios na Weatherlight.",
+                         "Prendas de Natal para fãs de cartas colecionáveis, em Évora: Pokémon TCG, Magic, One Piece, Riftbound, Yu-Gi-Oh!, Lorcana e mais. Filtra por jogo e escolhe por preço na Weatherlight.",
                          cab("Prendas de Cartas Colecionáveis <em>em Évora</em>", "Para quem joga ou coleciona, na Weatherlight, em Évora", migalhas("Cartas Colecionáveis"), "/img/prendas/cartas-natal.webp", "40% 22%"),
                          corpo, [colecao("Prendas de cartas colecionáveis em Évora", P.BASE + "/prendas/cartas/", mistura(tcg, "jogo"), ld_loja),
                                  lambda u: faq_ld(u, faq_jogo("cartas colecionáveis")[:1] + FAQ_GERAL)], ld_loja, f"{P.BASE}/img/prendas/cartas-natal.webp"))
