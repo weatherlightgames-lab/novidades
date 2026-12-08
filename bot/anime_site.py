@@ -412,7 +412,7 @@ def gerar(saida):
              "Ideias de prendas de anime para o Natal, por preço (até 15 €, 30 €, 50 € e para colecionadores): figuras, Blind Boxes e peluches disponíveis agora na Weatherlight, em Évora.",
              url, cab("Prendas de anime <em>em Évora</em>", "Ideias para o Natal, por preço, na Weatherlight, em Évora",
                       '<a href="/">Anime em Évora</a> › Prendas', im.get("src"), im.get("foco", "50% 50%")),
-             corpo, ld, (BASE + im["src"]) if im.get("src") else "", js))
+             PR.CSS_BANNER + corpo, ld, (BASE + im["src"]) if im.get("src") else "", js))
     urls.append(url)
 
     # ---- English ----

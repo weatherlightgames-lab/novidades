@@ -138,6 +138,7 @@ def escrever(rel, titulo, desc, cabecalho, corpo, ld_extra, ld_loja, og=""):
     return url
 
 
+CSS_BANNER = "<style>body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}</style>"  # banner baixo, igual em todas as páginas de prendas
 CSS = ("body .faixa{height:calc(clamp(110px,13vw,190px) + 120px)!important}"
        ".caminhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.8rem;margin:0 0 2.2rem}"
        ".caminho{display:grid;grid-template-rows:9rem auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}"
