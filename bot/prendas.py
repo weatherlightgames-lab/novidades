@@ -32,6 +32,58 @@ TTRPG = [("Livros e jogos de RPG", r"handbook|manual|guide|guia|core|rulebook|re
          ("Para o mestre de jogo e para a mesa", r"screen|ecr[ãa]|bag|saco|tray|torre|tower|map|mapa|token|card|cartas|condition|.")]
 DADOS_RX = r"dice|dados|game-master|gm-screen|dice-bag|dice-tray"
 
+# Preço: botões rápidos (acumulativos: "Até 30 €" inclui os de 15 €) + barra deslizante com dois pontos.
+PASSOS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300, 400, 500]
+ATALHOS = [("Até 15 €", 0, 15), ("Até 30 €", 0, 30), ("Até 50 €", 0, 50), ("Para colecionadores", 50, None)]
+
+
+def filtro_preco(precos):
+    """HTML do filtro de preço: atalhos + barra (só até ao preço mais alto que existe)."""
+    top = max(precos) if precos else 0
+    passos = [v for v in PASSOS if v < top] + [int(-(-top // 10) * 10) if top else 10]
+    at = "".join(f'<button type="button" class="p" data-lo="{lo}" data-hi="{hi if hi is not None else "max"}" aria-pressed="false">{n}</button>'
+                 for n, lo, hi in ATALHOS if lo < top)
+    return ('<div class="flt"><p class="flt-t">E agora escolhe o preço</p>'
+            f'<div class="filtros-p" role="group" aria-label="Filtrar por preço"><button type="button" class="p" data-lo="0" data-hi="max" aria-pressed="true">Todos os preços</button>{at}</div>'
+            f'<div class="slp" data-passos="{",".join(map(str, passos))}"><div class="slp-b"><span class="slp-f"></span>'
+            f'<input type="range" class="slp-lo" min="0" max="{len(passos) - 1}" value="0" step="1" aria-label="Preço mínimo">'
+            f'<input type="range" class="slp-hi" min="0" max="{len(passos) - 1}" value="{len(passos) - 1}" step="1" aria-label="Preço máximo"></div>'
+            '<p class="slp-t" aria-live="polite">Todos os preços</p></div></div>')
+
+
+CSS_SLIDER = (".slp{max-width:30rem;margin:.6rem auto 0;width:100%}.slp-b{position:relative;height:1.6rem}"
+              ".slp-b::before{content:'';position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--line)}"
+              ".slp-f{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#b23a2e}"
+              ".slp input{position:absolute;left:0;top:0;width:100%;height:1.6rem;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}"
+              ".slp input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:1.25rem;height:1.25rem;border-radius:50%;background:#fff;border:2px solid #b23a2e;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:grab}"
+              ".slp input::-moz-range-thumb{pointer-events:auto;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff;border:2px solid #b23a2e;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:grab}"
+              ".slp input::-moz-range-track{background:none}.slp input:focus-visible::-webkit-slider-thumb{outline:2px solid #2f4f5a;outline-offset:2px}"
+              ".slp-t{margin:.35rem 0 0;text-align:center;font-weight:500;color:#b23a2e;font-size:.95rem}")
+
+# Um só JavaScript para todos os filtros de prendas (categoria + preço por valor)
+JS_FILTRO = ("(function(){var N=12,lim=N,b=[].slice.call(document.querySelectorAll('.filtros-j .fj')),all=b[0],sel=new Set(),"
+             "pb=[].slice.call(document.querySelectorAll('.filtros-p .p')),cs=[].slice.call(document.querySelectorAll('#sug .np')),"
+             "sl=document.querySelector('.slp'),P=sl.dataset.passos.split(',').map(Number),L=P.length-1,iLo=sl.querySelector('.slp-lo'),iHi=sl.querySelector('.slp-hi'),"
+             "fi=sl.querySelector('.slp-f'),tx=sl.querySelector('.slp-t'),lo=0,hi=L;"
+             "function eur(v){return v+' €'}"
+             "function idx(v){if(v==='max')return L;v=+v;for(var i=0;i<=L;i++)if(P[i]>=v)return i;return L}"
+             "function ap(){b.forEach(function(x){x.setAttribute('aria-pressed',x===all?String(!sel.size):String(sel.has(x.dataset.g)))});"
+             "document.querySelector('.filtros-j').classList.toggle('sel',sel.size>0);"
+             "iLo.value=lo;iHi.value=hi;fi.style.left=(lo/L*100)+'%';fi.style.right=(100-hi/L*100)+'%';"
+             "var vLo=P[lo],vHi=hi===L?1e9:P[hi];"
+             "tx.textContent=lo===0&&hi===L?'Todos os preços':lo===0?'Até '+eur(P[hi]):hi===L?'A partir de '+eur(P[lo]):'Entre '+eur(P[lo])+' e '+eur(P[hi]);"
+             "pb.forEach(function(x){x.setAttribute('aria-pressed',String(idx(x.dataset.lo)===lo&&idx(x.dataset.hi)===hi))});"
+             "var ok=cs.filter(function(c){var t=(c.dataset.j||'').split(' '),v=+c.dataset.v;return(!sel.size||t.some(function(x){return sel.has(x)}))&&v>=vLo&&v<=vHi});"
+             "cs.forEach(function(c){c.hidden=true});ok.slice(0,lim).forEach(function(c){c.hidden=false});"
+             "document.getElementById('mais').parentNode.hidden=ok.length<=lim;"
+             "document.getElementById('conta').textContent=ok.length?(ok.length+(ok.length===1?' sugestão':' sugestões')):'';"
+             "document.getElementById('sem-p').hidden=ok.length>0}"
+             "b.forEach(function(x){x.addEventListener('click',function(){if(x===all)sel.clear();else if(sel.has(x.dataset.g))sel.delete(x.dataset.g);else sel.add(x.dataset.g);lim=N;ap()})});"
+             "pb.forEach(function(x){x.addEventListener('click',function(){lo=idx(x.dataset.lo);hi=idx(x.dataset.hi);lim=N;ap()})});"
+             "iLo.addEventListener('input',function(){lo=Math.min(+iLo.value,hi-1);lim=N;ap()});"
+             "iHi.addEventListener('input',function(){hi=Math.max(+iHi.value,lo+1);lim=N;ap()});"
+             "document.getElementById('mais').addEventListener('click',function(){lim+=N;ap()});ap()})();")
+
 
 LOGO = {"pokemon": ("poke", "#a8781a"), "magic": ("magic", "#8a5a2b"), "one-piece": ("op", "#b23a2e"), "yu-gi-oh": ("ygo", "#6b3fa0"),
         "riftbound": ("rift", "#1f6f8b"), "digimon": ("digi", "#2c6fd1"), "gundam": ("gundam", "#4d5a66"), "cyberpunk": ("cyber", "#b0287a"),
@@ -43,27 +95,13 @@ def filtro_duplo(itens, cats, titulo_cat="Filtra por jogo", card=None, vazio="Ex
     itens: lista de (produto, [chaves de categoria]); cats: [(chave, html do botão, cor)]. Mostra 12 de cada vez.
     Devolve o HTML com o CSS e o JavaScript incluídos."""
     card = card or P.card
-    faixa = lambda d: next(i for i, (_, mn, mx) in enumerate(FAIXAS) if mn < d["preco"] <= mx)
-    cartoes = "".join(card(d).replace('<article class="np"', f'<article class="np" data-j="{" ".join(ks)}" data-p="{faixa(d)}"', 1) for d, ks in itens)
+    cartoes = "".join(card(d).replace('<article class="np"', f'<article class="np" data-j="{" ".join(ks)}" data-v="{d["preco"]:.2f}"', 1) for d, ks in itens)
     chips = "".join(f'<button type="button" class="fj" data-g="{k}" aria-pressed="false" style="--gc:{c}">{h}</button>' for k, h, c in cats)
-    precos = ("".join(f'<button type="button" class="p" data-p="{i}" aria-pressed="false">{n}</button>' for i, (n, _, _) in enumerate(FAIXAS)))
-    js = ("(function(){var N=12,lim=N,b=[].slice.call(document.querySelectorAll('.filtros-j .fj')),all=b[0],sel=new Set(),pr='all',"
-          "pb=[].slice.call(document.querySelectorAll('.filtros-p .p')),cs=[].slice.call(document.querySelectorAll('#sug .np'));"
-          "function ap(){b.forEach(function(x){x.setAttribute('aria-pressed',x===all?String(!sel.size):String(sel.has(x.dataset.g)))});"
-          "document.querySelector('.filtros-j').classList.toggle('sel',sel.size>0);pb.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.p===pr))});"
-          "var ok=cs.filter(function(c){var t=(c.dataset.j||'').split(' ');return(!sel.size||t.some(function(x){return sel.has(x)}))&&(pr==='all'||c.dataset.p===pr)});"
-          "cs.forEach(function(c){c.hidden=true});ok.slice(0,lim).forEach(function(c){c.hidden=false});"
-          "document.getElementById('mais').parentNode.hidden=ok.length<=lim;"
-          "document.getElementById('conta').textContent=ok.length?(ok.length+(ok.length===1?' sugestão':' sugestões')):'';"
-          "document.getElementById('sem-p').hidden=ok.length>0}"
-          "b.forEach(function(x){x.addEventListener('click',function(){if(x===all)sel.clear();else if(sel.has(x.dataset.g))sel.delete(x.dataset.g);else sel.add(x.dataset.g);lim=N;ap()})});"
-          "pb.forEach(function(x){x.addEventListener('click',function(){pr=x.dataset.p;lim=N;ap()})});"
-          "document.getElementById('mais').addEventListener('click',function(){lim+=N;ap()});ap()})();")
+    js = JS_FILTRO
     return (P.PRAZO_HTML + f'<style>{CSS_FILTRO}</style>'
             f'<div class="flt"><p class="flt-t">{titulo_cat} <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="{titulo_cat}">'
             f'<button type="button" class="fj f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="https://novidades.weatherlightgames.pt/img/logos-jogos/wl.webp" alt="">Todos</button>{chips}</div></div>\n'
-            f'<div class="flt"><p class="flt-t">E agora escolhe o preço</p><div class="filtros-p" role="group" aria-label="Filtrar por preço">'
-            f'<button type="button" class="p" data-p="all" aria-pressed="true">Todos os preços</button>{precos}</div></div>'
+            f'{filtro_preco([d["preco"] for d, _ in itens])}'
             f'<p class="m conta" id="conta"></p><div class="grid" id="sug">{cartoes}</div>'
             f'<p class="lks2 mais"><button type="button" class="insc" id="mais">Ver mais sugestões</button></p>'
             f'<section class="box" id="sem-p" hidden><p class="m">Não há sugestões para esta escolha. {vazio}</p></section><script>{js}</script>')
@@ -163,6 +201,7 @@ CSS_FILTRO = (".lks2.mais{display:flex}.np[hidden]{display:none}.flt{display:gri
        ".filtros-p .p:hover{border-color:#b23a2e}.filtros-p .p[aria-pressed=true]{background:#b23a2e;border-color:#b23a2e;color:#fff}"
        ".conta{text-align:center;margin:.2rem 0 1rem;font-size:.85rem}.mais{justify-content:center;margin-top:1rem}.mais[hidden]{display:none}#mais{cursor:pointer;font:inherit}"
               "@media(max-width:560px){.filtros-j{gap:.4rem}.filtros-j .fj{width:calc((100% - 1.2rem)/4);height:2.9rem;padding:.3rem .35rem;border-radius:8px;font-size:.75rem}.filtros-j .fj img{max-height:1.55rem}}")
+CSS_FILTRO += CSS_SLIDER
 CSS += CSS_FILTRO
 
 FAQ_GERAL = [
@@ -235,26 +274,13 @@ def gerar(ld_loja):
     def faixa_de(d): return next(i for i, (_, mn, mx) in enumerate(FAIXAS) if mn < d["preco"] <= mx)
     def marca(d):
         tags = " ".join(x for x in [d["jogo"] or "outros", "acessorios" if d["grupo"] == "acessorios" else ""] if x)
-        return P.card(d).replace('<article class="np"', f'<article class="np" data-j="{tags}" data-p="{faixa_de(d)}"', 1)
+        return P.card(d).replace('<article class="np"', f'<article class="np" data-j="{tags}" data-v="{d["preco"]:.2f}"', 1)
     ordem = mistura(sorted(todos, key=lambda d: (not re.search(ORDEM_TCG[0][1], d["nome"], re.I), d.get("data", ""))), "jogo")
-    precos = ('<div class="flt"><p class="flt-t">E agora escolhe o preço</p><div class="filtros-p" role="group" aria-label="Filtrar por preço">'
-              '<button type="button" class="p" data-p="all" aria-pressed="true">Todos os preços</button>'
-              + "".join(f'<button type="button" class="p" data-p="{i}" aria-pressed="false">{n}</button>' for i, (n, _, _) in enumerate(FAIXAS)) + '</div></div>')
+    precos = filtro_preco([d['preco'] for d in todos])
     sec = (f'{precos}<p class="m conta" id="conta"></p><div class="grid" id="sug">{"".join(marca(d) for d in ordem)}</div>'
            f'<p class="lks2 mais"><button type="button" class="insc" id="mais">Ver mais sugestões</button></p>')
     links_j = "".join(f'<a href="/prendas/{j[0]}/">{j[1]}</a>' for j in jogos_ok)
-    js_f = ("(function(){var N=12,lim=N,b=[].slice.call(document.querySelectorAll('.filtros-j .fj')),all=b[0],sel=new Set(),pr='all',"
-            "pb=[].slice.call(document.querySelectorAll('.filtros-p .p')),cs=[].slice.call(document.querySelectorAll('#sug .np'));"
-            "function ap(){b.forEach(function(x){x.setAttribute('aria-pressed',x===all?String(!sel.size):String(sel.has(x.dataset.g)))});"
-            "document.querySelector('.filtros-j').classList.toggle('sel',sel.size>0);pb.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.p===pr))});"
-            "var ok=cs.filter(function(c){var t=(c.dataset.j||'').split(' ');return(!sel.size||t.some(function(x){return sel.has(x)}))&&(pr==='all'||c.dataset.p===pr)});"
-            "cs.forEach(function(c){c.hidden=true});ok.slice(0,lim).forEach(function(c){c.hidden=false});"
-            "document.getElementById('mais').parentNode.hidden=ok.length<=lim;"
-            "document.getElementById('conta').textContent=ok.length?(ok.length+(ok.length===1?' sugestão':' sugestões')):'';"
-            "document.getElementById('sem-p').hidden=ok.length>0}"
-            "b.forEach(function(x){x.addEventListener('click',function(){if(x===all)sel.clear();else if(sel.has(x.dataset.g))sel.delete(x.dataset.g);else sel.add(x.dataset.g);lim=N;ap()})});"
-            "pb.forEach(function(x){x.addEventListener('click',function(){pr=x.dataset.p;lim=N;ap()})});"
-            "document.getElementById('mais').addEventListener('click',function(){lim+=N;ap()});ap()})();")
+    js_f = JS_FILTRO
     corpo = (f'<p class="intro-cat">Para quem joga ou coleciona cartas: baralhos para começar, Boosters para abrir na noite de Natal e acessórios que qualquer jogador agradece. '
              f'Escolhe o jogo e depois o preço. Se não sabes qual, um Starter Deck e umas sleeves nunca falham.</p>\n{filtro}\n'
              f'{sec}\n'
@@ -292,13 +318,11 @@ def gerar(ld_loja):
     TIPOS_T = [("livros", "📚 Livros e jogos", "#8a2b2b"), ("dados", "🎲 Dados", "#2f7a6b"), ("mesa", "🗺️ Para a mesa", "#6b4fa0")]
     for d in rpg: d["sub"] = next((i for i, (_, rx) in enumerate(TTRPG) if re.search(rx, d["nome"], re.I)), 2)
     def faixa_de(d): return next(i for i, (_, mn, mx) in enumerate(FAIXAS) if mn < d["preco"] <= mx)
-    cartoes_t = "".join(P.card(d).replace('<article class="np"', f'<article class="np" data-j="{TIPOS_T[d["sub"]][0]}" data-p="{faixa_de(d)}"', 1)
+    cartoes_t = "".join(P.card(d).replace('<article class="np"', f'<article class="np" data-j="{TIPOS_T[d["sub"]][0]}" data-v="{d["preco"]:.2f}"', 1)
                         for d in mistura(rpg, "sub"))
     chips_t = "".join(f'<button type="button" class="fj" data-g="{k}" aria-pressed="false" style="--gc:{c}">{n}</button>'
                       for i, (k, n, c) in enumerate(TIPOS_T) if any(d["sub"] == i for d in rpg))
-    precos = ('<div class="flt"><p class="flt-t">E agora escolhe o preço</p><div class="filtros-p" role="group" aria-label="Filtrar por preço">'
-              '<button type="button" class="p" data-p="all" aria-pressed="true">Todos os preços</button>'
-              + "".join(f'<button type="button" class="p" data-p="{i}" aria-pressed="false">{n}</button>' for i, (n, _, _) in enumerate(FAIXAS)) + '</div></div>')
+    precos = filtro_preco([d['preco'] for d in rpg])
     sec = (f'<div class="flt"><p class="flt-t">Escolhe o tipo de prenda <span>· podes escolher vários</span></p><div class="filtros-j" role="group" aria-label="Filtrar por tipo">'
            f'<button type="button" class="fj f-all" data-g="all" aria-pressed="true" style="--gc:#2f4f5a"><img src="/img/logos-jogos/wl.webp" alt="">Todos</button>{chips_t}</div></div>\n'
            f'{precos}<p class="m conta" id="conta"></p><div class="grid" id="sug">{cartoes_t}</div>'
