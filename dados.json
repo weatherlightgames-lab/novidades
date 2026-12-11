@@ -1,5 +1,31 @@
 [
  {
+  "url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-structure-deck-seto-kaiba-en",
+  "nome": "Yu-Gi-Oh! TCG: Structure Deck - Seto Kaiba - EN",
+  "preco": 11.9,
+  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8d617b1-104332-01_yu-gi-oh-tcg-structure-deck-seto-kaiba-en.jpg",
+  "imagens": [
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8d617b1-104332-01_yu-gi-oh-tcg-structure-deck-seto-kaiba-en.jpg"
+  ],
+  "marca": "Yu-Gi-Oh!",
+  "gtin": "4012927175231",
+  "tipo": "TCG",
+  "data": "2026-12-11T11:18+00:00"
+ },
+ {
+  "url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-structure-deck-yugi-muto-en",
+  "nome": "Yu-Gi-Oh! TCG: Structure Deck - Yugi Muto - EN",
+  "preco": 11.9,
+  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1fb04f4-104356-02_yu-gi-oh-tcg-structure-deck-yugi-muto-en.jpg",
+  "imagens": [
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1fb04f4-104356-02_yu-gi-oh-tcg-structure-deck-yugi-muto-en.jpg"
+  ],
+  "marca": "Yu-Gi-Oh!",
+  "gtin": "4012927175088",
+  "tipo": "TCG",
+  "data": "2026-12-11T11:18+00:00"
+ },
+ {
   "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-g-self-perfect-pack",
   "nome": "Model Kit: HG 1/144 Gundam G-Self Perfect Pack",
   "preco": 30.9,

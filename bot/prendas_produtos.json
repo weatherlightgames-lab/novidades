@@ -1,5 +1,33 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-structure-deck-seto-kaiba-en",
+"nome": "Yu-Gi-Oh! TCG: Structure Deck - Seto Kaiba - EN",
+"preco": 11.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8d617b1-104332-01_yu-gi-oh-tcg-structure-deck-seto-kaiba-en.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8d617b1-104332-01_yu-gi-oh-tcg-structure-deck-seto-kaiba-en.jpg"
+],
+"marca": "Yu-Gi-Oh!",
+"gtin": "4012927175231",
+"stock": "InStock",
+"data": "2026-12-11T11:14:15+00:00",
+"lido": "2026-12-11T11:14:15+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-structure-deck-yugi-muto-en",
+"nome": "Yu-Gi-Oh! TCG: Structure Deck - Yugi Muto - EN",
+"preco": 11.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1fb04f4-104356-02_yu-gi-oh-tcg-structure-deck-yugi-muto-en.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1fb04f4-104356-02_yu-gi-oh-tcg-structure-deck-yugi-muto-en.jpg"
+],
+"marca": "Yu-Gi-Oh!",
+"gtin": "4012927175088",
+"stock": "InStock",
+"data": "2026-12-11T11:14:15+00:00",
+"lido": "2026-12-11T11:14:15+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/weiss-schwarz-rascal-does-not-dream-of-santa-claus-booster-box-en",
 "nome": "Weiß Schwarz: Rascal Does Not Dream of Santa Claus - Booster Box - EN",
 "preco": 65,
@@ -2159,7 +2187,7 @@
 "gtin": "4251715403631",
 "stock": "InStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-10T11:35:05+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-prime-album-18-pocket-green",
@@ -2176,7 +2204,7 @@
 "gtin": "4251715403679",
 "stock": "OutOfStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-10T11:35:05+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-prime-album-18-pocket-purple",
@@ -2193,7 +2221,7 @@
 "gtin": "4251715416136",
 "stock": "InStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-10T11:35:05+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-prime-album-18-pocket-red",
@@ -2210,7 +2238,7 @@
 "gtin": "4251715403655",
 "stock": "InStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-10T11:35:05+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-prime-album-18-pocket-white",
@@ -2583,7 +2611,7 @@
 "gtin": "4251715404416",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-10T11:35:05+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-8-pocket-black",
@@ -2600,7 +2628,7 @@
 "gtin": "4251715404454",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-10T11:35:05+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-8-pocket-blue",
@@ -3363,7 +3391,7 @@
 "gtin": "4251715413609",
 "stock": "InStock",
 "data": "2026-12-08T13:26:30+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-matte-sleeves-turquoise-100-sleeves",
@@ -12738,7 +12766,7 @@
 "gtin": "5706569150549",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-eucalyptus-100",
@@ -12754,7 +12782,7 @@
 "gtin": "5706569150495",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-fury-alaric-crimson-king-100-sleeves",
@@ -12770,7 +12798,7 @@
 "gtin": "5706569150556",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-glacier",
@@ -12786,7 +12814,7 @@
 "gtin": "5706569150310",
 "stock": "OutOfStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-gooseberry-100-sleeves",
@@ -12802,7 +12830,7 @@
 "gtin": "5706569150662",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-justice-100-sleeves",
@@ -12818,7 +12846,7 @@
 "gtin": "5706569150617",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-lagoon-100",
@@ -12834,7 +12862,7 @@
 "gtin": "5706569150488",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-lightning-100",
@@ -12850,7 +12878,7 @@
 "gtin": "5706569150471",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T11:09:58+00:00"
+"lido": "2026-12-11T11:14:15+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-might-100-sleeves",
