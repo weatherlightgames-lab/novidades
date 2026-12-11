@@ -8316,7 +8316,7 @@
 "gtin": "074427383688",
 "stock": "InStock",
 "data": "2026-12-08T06:18:27+00:00",
-"lido": "2026-12-10T21:55:25+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-stitched-playmat-magic-the-gathering-commander-series-2-allied-selvala-heart-of-the-wilds",
@@ -8330,7 +8330,7 @@
 "gtin": "074427384531",
 "stock": "InStock",
 "data": "2026-12-08T06:18:27+00:00",
-"lido": "2026-12-10T21:55:25+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-stitched-playmat-magic-the-gathering-commander-series-2-allied-sythis-harvest-s-hand",
@@ -8344,7 +8344,7 @@
 "gtin": "074427384524",
 "stock": "InStock",
 "data": "2026-12-08T06:18:27+00:00",
-"lido": "2026-12-10T21:55:25+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-stitched-playmat-magic-the-gathering-commander-series-magda",
@@ -8358,7 +8358,7 @@
 "gtin": "074427383008",
 "stock": "InStock",
 "data": "2026-12-08T06:18:27+00:00",
-"lido": "2026-12-10T21:55:25+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-stitched-playmat-magic-the-gathering-commander-series-orvar",
@@ -8797,7 +8797,7 @@
 "gtin": "074427382407",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-10T21:55:25+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-ravnica-remastered-boros-legion-sacred-foundry",
@@ -8811,7 +8811,7 @@
 "gtin": "074427382476",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-10T21:55:25+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-ravnica-remastered-cult-of-rakdos-blood-crypt",
@@ -9162,7 +9162,7 @@
 "gtin": "074427384364",
 "stock": "InStock",
 "data": "2026-12-08T05:23:04+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-modern-horizons-3-satya-aetherflux-genius",
@@ -9176,7 +9176,7 @@
 "gtin": "074427384302",
 "stock": "InStock",
 "data": "2026-12-08T05:23:04+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/magic-the-gathering-the-hobbit-draft-night-en",
@@ -11372,7 +11372,7 @@
 "gtin": "810140605269",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/critical-role-champion-dice-set-yasha-nydoorin-7pcs",
@@ -11388,7 +11388,7 @@
 "gtin": "810140603890",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/cyberpunk-red-gm-screen-en",
@@ -11401,9 +11401,9 @@
 ],
 "marca": null,
 "gtin": "9781950911127",
-"stock": "InStock",
+"stock": "OutOfStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/cyberpunk-tcg-welcome-to-night-city-beta-starter-deck-embracing-power-en",
@@ -11417,7 +11417,7 @@
 "gtin": "850082551095",
 "stock": "OutOfStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/cyberpunk-tcg-welcome-to-night-city-beta-starter-deck-the-heist-en",
@@ -11431,7 +11431,7 @@
 "gtin": "850082551088",
 "stock": "OutOfStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/cyberpunk-tcg-welcome-to-night-city-booster-box-en",
@@ -11446,7 +11446,7 @@
 "gtin": "850082551026",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/cyberpunk-tcg-welcome-to-night-city-booster-en",
@@ -11460,7 +11460,7 @@
 "gtin": "850082551019",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-10T21:31:32+00:00"
+"lido": "2026-12-11T21:46:54+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/cyberpunk-tcg-welcome-to-night-city-pre-release-kit-en",
