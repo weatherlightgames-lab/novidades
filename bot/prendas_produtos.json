@@ -1,5 +1,72 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/gamegenic-playmat-tube-pink",
+"nome": "Gamegenic - Playmat Tube - Pink",
+"preco": 9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f034f68-202213-09_gamegenic-playmat-tube-pink_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f034f68-202213-09_gamegenic-playmat-tube-pink_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/183e235-202216-09_gamegenic-playmat-tube-pink_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/96bc20b-202219-09_gamegenic-playmat-tube-pink_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bcd5e62-202222-09_gamegenic-playmat-tube-pink_d.jpg"
+],
+"marca": "Gamegenic",
+"gtin": "4251715418321",
+"stock": "InStock",
+"data": "2026-12-11T15:54:22+00:00",
+"lido": "2026-12-11T15:54:22+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/gamegenic-playmat-tube-purple",
+"nome": "Gamegenic - Playmat Tube - Purple",
+"preco": 9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/690020a-145152-10_gamegenic-playmat-tube-purple_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/690020a-145152-10_gamegenic-playmat-tube-purple_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/efe0577-145158-10_gamegenic-playmat-tube-purple_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/d79bb2f-145201-10_gamegenic-playmat-tube-purple_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f089d12-145205-10_gamegenic-playmat-tube-purple_d.jpg"
+],
+"marca": "Gamegenic",
+"gtin": "4251715418307",
+"stock": "InStock",
+"data": "2026-12-11T15:54:22+00:00",
+"lido": "2026-12-11T15:54:22+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/gamegenic-playmat-tube-yellow",
+"nome": "Gamegenic - Playmat Tube - Yellow",
+"preco": 9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9261237-145811-11_gamegenic-playmat-tube-yellow_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9261237-145811-11_gamegenic-playmat-tube-yellow_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b6ea77f-145815-11_gamegenic-playmat-tube-yellow_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2ad51d0-145818-11_gamegenic-playmat-tube-yellow_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/ac8331b-145822-11_gamegenic-playmat-tube-yellow_d.jpg"
+],
+"marca": "Gamegenic",
+"gtin": "4251715418314",
+"stock": "InStock",
+"data": "2026-12-11T15:54:22+00:00",
+"lido": "2026-12-11T15:54:22+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/gamegenic-prime-playmat-purple",
+"nome": "Gamegenic - Prime Playmat - Purple",
+"preco": 12,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3f7c570-150417-06_gamegenic-prime-playmat-purple_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3f7c570-150417-06_gamegenic-prime-playmat-purple_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/e9a0a2e-150420-06_gamegenic-prime-playmat-purple_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2166b0a-150423-06_gamegenic-prime-playmat-purple_c.jpg"
+],
+"marca": "Gamegenic",
+"gtin": "4251715407196",
+"stock": "InStock",
+"data": "2026-12-11T15:54:22+00:00",
+"lido": "2026-12-11T15:54:22+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-structure-deck-seto-kaiba-en",
 "nome": "Yu-Gi-Oh! TCG: Structure Deck - Seto Kaiba - EN",
 "preco": 11.9,
@@ -183,7 +250,7 @@
 "gtin": "074427852993",
 "stock": "InStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-10T16:11:21+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-deck-box-solid-white",
@@ -197,7 +264,7 @@
 "gtin": "074427825911",
 "stock": "OutOfStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-10T16:11:21+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-oversize-toploader-6-x-9-clear-un",
@@ -211,7 +278,7 @@
 "gtin": "074427811853",
 "stock": "InStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-10T16:11:21+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-standard-sleeves-pro-matte-non-glare-black-50-sleeves",
@@ -225,7 +292,7 @@
 "gtin": "074427827281",
 "stock": "InStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-10T16:11:21+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-standard-sleeves-pro-matte-non-glare-blue-50-sleeves",
@@ -671,7 +738,7 @@
 "gtin": "4260250073766",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-katana-sleeves-turquoise-100-sleeves",
@@ -687,7 +754,7 @@
 "gtin": "4056133011655",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-katana-sleeves-white-100-sleeves",
@@ -703,7 +770,7 @@
 "gtin": "4260250073803",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-katana-sleeves-yellow-100-sleeves",
@@ -719,7 +786,7 @@
 "gtin": "4056133011662",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-magnetic-card-case-55-pt",
@@ -735,7 +802,7 @@
 "gtin": "4056133017985",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-magnetic-card-case-75-pt",
@@ -751,7 +818,7 @@
 "gtin": "4056133014618",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-zipfolio-360-18-pocket-xenoskin-black",
@@ -767,7 +834,7 @@
 "gtin": "4260250074534",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-10T16:11:21+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-zipfolio-360-18-pocket-xenoskin-blue-2",
@@ -783,7 +850,7 @@
 "gtin": "4260250074565",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-10T16:11:21+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-zipfolio-360-18-pocket-xenoskin-green",
@@ -10779,7 +10846,7 @@
 "gtin": "196214147218",
 "stock": "OutOfStock",
 "data": "2026-12-07T18:26:10+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-sylveon-ex-box-en",
@@ -10793,7 +10860,7 @@
 "gtin": "196214146198",
 "stock": "OutOfStock",
 "data": "2026-12-07T18:26:10+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-sylveon-ex-tin-en",
@@ -10807,7 +10874,7 @@
 "gtin": "196214146891",
 "stock": "OutOfStock",
 "data": "2026-12-07T18:26:10+00:00",
-"lido": "2026-12-10T15:46:51+00:00"
+"lido": "2026-12-11T15:54:22+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-deck-crafter-s-collection-en",
