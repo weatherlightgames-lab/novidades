@@ -6833,7 +6833,7 @@
 "gtin": "9780786970056",
 "stock": "InStock",
 "data": "2026-12-08T08:24:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dungeons-and-dragons-starter-set-heroes-of-the-borderlands-en",
@@ -6849,7 +6849,7 @@
 "gtin": "195166293110",
 "stock": "InStock",
 "data": "2026-12-08T08:24:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dungeons-and-dragons-tasha-s-cauldron-of-everything",
@@ -6861,9 +6861,9 @@
 ],
 "marca": "Dungeons & Dragons",
 "gtin": "9780786967025",
-"stock": "InStock",
+"stock": "OutOfStock",
 "data": "2026-12-08T08:24:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dungeons-and-dragons-the-wild-beyond-the-witchlight-a-feywild-adventure",
@@ -6877,7 +6877,7 @@
 "gtin": "9780786967278",
 "stock": "OutOfStock",
 "data": "2026-12-08T08:24:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dungeons-and-dragons-world-of-warcraft-dungeon-master-s-screen-en",
@@ -6894,7 +6894,7 @@
 "gtin": "9780786970223",
 "stock": "InStock",
 "data": "2026-12-08T08:24:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dungeons-and-dragons-world-of-warcraft-gameplay-expansion-en",
@@ -7226,7 +7226,7 @@
 "gtin": "810155275259",
 "stock": "InStock",
 "data": "2026-12-08T08:11:31+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/riftbound-league-of-legends-tcg-vendetta-art-sleeves-diana-vs-leona-100-sleeves",
@@ -7863,7 +7863,7 @@
 "gtin": "810155274443",
 "stock": "InStock",
 "data": "2026-12-08T07:43:57+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/one-piece-card-game-official-sleeves-tcg-store-edition-vol-2-chopper-70-sleeves",
@@ -11721,7 +11721,7 @@
 "gtin": "810199500881",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-cyber-eden-bt-22-booster",
@@ -11735,7 +11735,7 @@
 "gtin": "810158832558",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-cyber-eden-bt-22-booster-box",
@@ -11750,7 +11750,7 @@
 "gtin": "810158832565",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-dawn-of-liberator-ex-11-extra-booster",
@@ -11764,7 +11764,7 @@
 "gtin": "810158836198",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-dawn-of-liberator-ex-11-extra-booster-box",
@@ -11779,7 +11779,7 @@
 "gtin": "810158836181",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-digital-world-shambala-ex-12-extra-booster-box-en",
@@ -11794,7 +11794,7 @@
 "gtin": "810158839717",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-digital-world-shambala-ex-12-extra-booster-en",
@@ -11808,7 +11808,7 @@
 "gtin": "810158839700",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-dual-revolution-bt-25-booster-box-en",
@@ -11823,7 +11823,7 @@
 "gtin": "810158839687",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T01:07:21+00:00"
+"lido": "2026-12-17T00:42:59+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-dual-revolution-bt-25-booster-en",
