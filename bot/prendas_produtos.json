@@ -1,5 +1,50 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/fanroll-dungeons-and-dragons-ravenloft-halloween-advent-calendar",
+"nome": "FanRoll - Dungeons & Dragons - Ravenloft - Halloween Advent Calendar",
+"preco": 59.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/55b3ff8-203357-01_dungeons-dragons-halloween-advent-calendar-ravenloft_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/55b3ff8-203357-01_dungeons-dragons-halloween-advent-calendar-ravenloft_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/36d80a1-203405-01_dungeons-dragons-halloween-advent-calendar-ravenloft_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/56d9fac-203401-01_dungeons-dragons-halloween-advent-calendar-ravenloft_b.jpg"
+],
+"marca": "FanRoll",
+"gtin": "605468441527",
+"stock": "InStock",
+"data": "2026-12-17T20:46:47+00:00",
+"lido": "2026-12-17T20:46:47+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/dragon-ball-super-card-game-fusion-world-story-booster-01-st01-booster-box-en",
+"nome": "Dragon Ball Super Card Game: Fusion World - Story Booster 01 (ST01) - Booster Box - EN",
+"preco": 239.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/95786aa-201734-01_dragon-ball-super-card-game-fusion-world-story-booster-01-st01-booster-box-en_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/95786aa-201734-01_dragon-ball-super-card-game-fusion-world-story-booster-01-st01-booster-box-en_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4d25a53-201739-01_dragon-ball-super-card-game-fusion-world-story-booster-01-st01-booster-box-en_b.jpg"
+],
+"marca": "Dragon Ball Super Card Game Fusion World",
+"gtin": "810199500843",
+"stock": "InStock",
+"data": "2026-12-17T20:46:47+00:00",
+"lido": "2026-12-17T20:46:47+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/dragon-ball-super-card-game-fusion-world-story-booster-01-st01-booster-en",
+"nome": "Dragon Ball Super Card Game: Fusion World - Story Booster 01 (ST01) - Booster - EN",
+"preco": 15.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4147175-201825-02_dragon-ball-super-card-game-fusion-world-story-booster-01-st01-booster.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4147175-201825-02_dragon-ball-super-card-game-fusion-world-story-booster-01-st01-booster.jpg"
+],
+"marca": "Dragon Ball Super Card Game Fusion World",
+"gtin": "810199500836",
+"stock": "InStock",
+"data": "2026-12-17T20:46:47+00:00",
+"lido": "2026-12-17T20:46:47+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/riftbound-league-of-legends-tcg-gift-of-the-rift-bundle-en",
 "nome": "Riftbound: League of Legends TCG - Gift of the Rift - Bundle - EN",
 "preco": 129.9,
@@ -8729,7 +8774,7 @@
 "gtin": "074427383909",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-outlaws-of-thunder-junction-archangel-of-tithes",
@@ -8743,7 +8788,7 @@
 "gtin": "074427383923",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-outlaws-of-thunder-junction-fblthp-lost-on-the-range",
@@ -8757,7 +8802,7 @@
 "gtin": "074427383947",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-outlaws-of-thunder-junction-kellan-the-kid",
@@ -8771,7 +8816,7 @@
 "gtin": "074427383886",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-outlaws-of-thunder-junction-pitiless-carnage",
@@ -8785,7 +8830,7 @@
 "gtin": "074427383954",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-outlaws-of-thunder-junction-vraska-the-silencer",
@@ -8799,7 +8844,7 @@
 "gtin": "074427383879",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-ravnica-remastered-azorius-senate-hallowed-fountain",
@@ -9164,7 +9209,7 @@
 "gtin": "074427197711",
 "stock": "InStock",
 "data": "2026-12-08T05:23:04+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-modern-horizons-3-flare-of-cultivation",
@@ -9412,7 +9457,7 @@
 "gtin": "074427384517",
 "stock": "InStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-holofoil-playmat-magic-the-gathering-commander-series-3-enemy-sisay-weatherlight-captain",
@@ -9426,7 +9471,7 @@
 "gtin": "074427385767",
 "stock": "InStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-holofoil-playmat-magic-the-gathering-commander-series-kenrith",
@@ -9440,7 +9485,7 @@
 "gtin": "074427383022",
 "stock": "InStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-holofoil-playmat-magic-the-gathering-elspeth-resplendent",
@@ -9454,7 +9499,7 @@
 "gtin": "074427193331",
 "stock": "InStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-holofoil-playmat-magic-the-gathering-murders-at-karlov-manor",
@@ -9468,7 +9513,7 @@
 "gtin": "074427382926",
 "stock": "InStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/magic-the-gathering-marvel-super-heroes-commander-deck-wakanda-forever-en",
@@ -11324,7 +11369,7 @@
 "gtin": "810140603852",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/critical-role-champion-dice-set-jester-lavorre-7pcs",
@@ -11340,7 +11385,7 @@
 "gtin": "810140605047",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/critical-role-champion-dice-set-mollymauk-tealeaf-7pcs",
@@ -11356,7 +11401,7 @@
 "gtin": "810140603883",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-16T20:34:21+00:00"
+"lido": "2026-12-17T20:46:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/critical-role-champion-dice-set-vax-ildan-7pcs",
