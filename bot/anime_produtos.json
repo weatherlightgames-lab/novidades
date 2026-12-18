@@ -131,7 +131,7 @@
 "stock": "InStock",
 "franquia": "slime",
 "data": "2026-12-03T19:45:12+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-keychain-jujutsu-kaisen-puchish-megumi-fushiguro-12-cm",
@@ -651,7 +651,7 @@
 "stock": "InStock",
 "franquia": "one-piece",
 "data": "2026-12-03T19:20:06+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-figure-one-piece-tony-tony-chopper-new-world-ver-20-cm",
@@ -666,7 +666,7 @@
 "stock": "InStock",
 "franquia": "one-piece",
 "data": "2026-12-03T19:20:06+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-figure-one-piece-tony-tony-chopper-x-ace-20-cm",
@@ -2409,7 +2409,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/mini-figura-re-ment-jojo-s-bizarre-adventure-on-desk-desktop-figure-6-cm",
@@ -4967,7 +4967,7 @@
 "stock": "OutOfStock",
 "franquia": "demon-slayer",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-demon-slayer-xross-link-nezuko-kamado-20-cm",
@@ -4985,7 +4985,7 @@
 "stock": "InStock",
 "franquia": "demon-slayer",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-fern-flower-garden-18-cm",
@@ -5002,7 +5002,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-fern-ordinary-offensive-magic-zoltraak-18-cm",
@@ -5020,7 +5020,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-frieren-19-cm",
@@ -5038,7 +5038,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-ubel-spell-that-slashes-almost-anything-ver-27-cm",
@@ -5056,7 +5056,7 @@
 "stock": "OutOfStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-yumemirize-fern-nap-12-cm",
@@ -5074,7 +5074,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-yumemirize-frieren-nap-21-cm",
@@ -5089,10 +5089,10 @@
 ],
 "marca": "SEGA",
 "gtin": "4582733435589",
-"stock": "InStock",
+"stock": "OutOfStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-hatsune-miku-luminasta-conceptual-series-vol-2-21-cm",
@@ -5110,7 +5110,7 @@
 "stock": "InStock",
 "franquia": "hatsune-miku",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-jujutsu-kaisen-culling-game-xstellar-yuji-itadori-22-cm",
@@ -5128,7 +5128,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-jujutsu-kaisen-hidden-inventory-premature-death-luminasta-satoru-gojo-fierce-battle-18-cm",
@@ -5146,7 +5146,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-luminasta-spy-family-yor-forger-thorn-princess-mission-extend-19-cm",
@@ -5164,7 +5164,7 @@
 "stock": "InStock",
 "franquia": "spy-x-family",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/acrylic-figure-megahouse-dandadan-acrylic-chara-catcher-9-cm",
@@ -5182,7 +5182,7 @@
 "stock": "InStock",
 "franquia": "dandadan",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/blind-bag-re-ment-hatsune-miku-surprise-mix",
@@ -5198,7 +5198,7 @@
 "stock": "InStock",
 "franquia": "hatsune-miku",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-17T18:38:44+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-chainsaw-man-glitter-and-glamours-power-20-cm",
@@ -5392,7 +5392,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-17T18:12:02+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-jujutsu-kaisen-yuji-itadori-16-cm",
@@ -5407,7 +5407,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-17T18:12:02+00:00"
+"lido": "2026-12-18T01:37:23+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-mobile-suit-gundam-seed-freedom-glitter-and-glamours-lacus-clyne-pilot-suit-pearl-color-ver-22-cm",
