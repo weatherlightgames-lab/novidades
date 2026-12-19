@@ -1,5 +1,52 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/q-workshop-dice-pouch-the-hobbit-erebor",
+"nome": "Q-workshop - Dice Pouch - The Hobbit: Erebor",
+"preco": 13.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f7c188f-192900-63_q-workshop-dice-pouch-the-hobbit-erebor_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f7c188f-192900-63_q-workshop-dice-pouch-the-hobbit-erebor_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b431e53-192903-63_q-workshop-dice-pouch-the-hobbit-erebor_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/2dc8262-192906-63_q-workshop-dice-pouch-the-hobbit-erebor_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bcff79d-192909-63_q-workshop-dice-pouch-the-hobbit-erebor_d.jpg"
+],
+"marca": "Q-Workshop",
+"gtin": "5907699499069",
+"stock": "InStock",
+"data": "2026-12-19T20:28:35+00:00",
+"lido": "2026-12-19T20:28:35+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/q-workshop-modern-dice-set-cats-waffle-7pcs-2",
+"nome": "Q-workshop - Dice Pouch - CATS: The Mooncat",
+"preco": 15.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/35538b8-171643-61_q-workshop-dice-pouch-cats-the-mooncat_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/35538b8-171643-61_q-workshop-dice-pouch-cats-the-mooncat_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b0ae872-171646-61_q-workshop-dice-pouch-cats-the-mooncat_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/1eb0458-171649-61_q-workshop-dice-pouch-cats-the-mooncat_c.jpg"
+],
+"marca": "Q-Workshop",
+"gtin": "5907699496693",
+"stock": "InStock",
+"data": "2026-12-19T20:28:35+00:00",
+"lido": "2026-12-19T20:28:35+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/paladin-sleeves-kai-premium-square-70-70-mm-55-sleeves",
+"nome": "Paladin Sleeves - Kai - Premium Square 70×70 mm (55 Sleeves)",
+"preco": 2.2,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4eca461-172955-04_paladin-sleeves-kai-premium-square-7070-mm-55-sleeves.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4eca461-172955-04_paladin-sleeves-kai-premium-square-7070-mm-55-sleeves.jpg"
+],
+"marca": "Paladin Sleeves",
+"gtin": "5904087090181",
+"stock": "InStock",
+"data": "2026-12-19T20:28:35+00:00",
+"lido": "2026-12-19T20:28:35+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/riftbound-league-of-legends-tcg-radiance-collector-s-binder",
 "nome": "Riftbound: League of Legends TCG - Radiance - Collector's Binder",
 "preco": 35.9,
@@ -74,7 +121,7 @@
 "gtin": "810155278410",
 "stock": "InStock",
 "data": "2026-12-17T20:21:04+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-playmat-tube-pink",
@@ -8733,7 +8780,7 @@
 "gtin": "074427382889",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-murders-at-karlov-manor-kaya-spirits-justice",
@@ -8747,7 +8794,7 @@
 "gtin": "074427382902",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-murders-at-karlov-manor-nelly-borca-impulsive-accuser",
@@ -8761,7 +8808,7 @@
 "gtin": "074427382773",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-murders-at-karlov-manor-trostani-three-whispers",
@@ -8775,7 +8822,7 @@
 "gtin": "074427382865",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-outlaws-of-thunder-junction-annie-flash-the-veteran",
@@ -9196,7 +9243,7 @@
 "gtin": "074427387525",
 "stock": "InStock",
 "data": "2026-12-08T05:23:04+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-march-of-the-machine-gimbal-gremlin-prodigy",
@@ -9210,7 +9257,7 @@
 "gtin": "074427197742",
 "stock": "InStock",
 "data": "2026-12-08T05:23:04+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-march-of-the-machine-sidar-jabari-of-zhalfir",
@@ -9350,9 +9397,9 @@
 ],
 "marca": "Ultimate Guard",
 "gtin": "4056133050074",
-"stock": "InStock",
+"stock": "OutOfStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-sidewinder-100-xenoskin-magic-the-gathering-secrets-of-strixhaven-veil-of-summer",
@@ -9367,7 +9414,7 @@
 "gtin": "4056133049979",
 "stock": "InStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-100-deck-box-magic-the-gathering-aetherdrift-avishkar-living-energy-commander",
@@ -9382,7 +9429,7 @@
 "gtin": "074427386719",
 "stock": "InStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-100-deck-box-magic-the-gathering-tarkir-dragonstorm-felothar-the-steadfast-betor-ancestor-s-voice",
@@ -9397,7 +9444,7 @@
 "gtin": "074427388072",
 "stock": "InStock",
 "data": "2026-12-08T04:53:43+00:00",
-"lido": "2026-12-18T20:27:21+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-100-deck-box-magic-the-gathering-tarkir-dragonstorm-kotis-sibsig-champion-teval-the-balanced-scale",
@@ -11304,7 +11351,7 @@
 "gtin": "810140605252",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-18T20:03:54+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/critical-role-champion-dice-set-caduceus-clay-7pcs",
@@ -11320,7 +11367,7 @@
 "gtin": "810140603913",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-18T20:03:54+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/critical-role-champion-dice-set-caleb-widogast-7pcs",
@@ -11336,7 +11383,7 @@
 "gtin": "810140605054",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-18T20:03:54+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/critical-role-champion-dice-set-essek-thelyss-7pcs",
@@ -11352,7 +11399,7 @@
 "gtin": "810140603876",
 "stock": "OutOfStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-18T20:03:54+00:00"
+"lido": "2026-12-19T20:28:35+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/critical-role-champion-dice-set-fjord-stone-7pcs",
