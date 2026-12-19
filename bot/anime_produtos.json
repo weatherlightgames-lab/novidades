@@ -1,5 +1,40 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/figura-banpresto-the-apothecary-diaries-maomao-poncho-20-cm",
+"nome": "Figura Banpresto: The Apothecary Diaries - Maomao - Poncho (20 cm)",
+"preco": 34.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f577cfb-143304-570_figura-banpresto-the-apothecary-diaries-maomao-poncho-20-cm_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f577cfb-143304-570_figura-banpresto-the-apothecary-diaries-maomao-poncho-20-cm_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/566a3fd-143308-570_figura-banpresto-the-apothecary-diaries-maomao-poncho-20-cm_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7599a85-143312-570_figura-banpresto-the-apothecary-diaries-maomao-poncho-20-cm_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a5ba3b0-143315-570_figura-banpresto-the-apothecary-diaries-maomao-poncho-20-cm_d.jpg"
+],
+"marca": "Banpresto",
+"gtin": "4983164294873",
+"stock": "InStock",
+"franquia": "apothecary-diaries",
+"data": "2026-12-19T15:20:55+00:00",
+"lido": "2026-12-19T15:20:55+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/figura-banpresto-the-apothecary-diaries-maomao-sitting-ver-17-cm",
+"nome": "Figura Banpresto: The Apothecary Diaries - Maomao - Sitting Ver. (17 cm)",
+"preco": 34.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/27adc1c-144015-571_figura-banpresto-the-apothecary-diaries-maomao-sitting-ver-17-cm_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/27adc1c-144015-571_figura-banpresto-the-apothecary-diaries-maomao-sitting-ver-17-cm_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/0b69133-144019-571_figura-banpresto-the-apothecary-diaries-maomao-sitting-ver-17-cm_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4e7f9b8-144022-571_figura-banpresto-the-apothecary-diaries-maomao-sitting-ver-17-cm_c.jpg"
+],
+"marca": "Banpresto",
+"gtin": "4983164286571",
+"stock": "InStock",
+"franquia": "apothecary-diaries",
+"data": "2026-12-19T15:20:55+00:00",
+"lido": "2026-12-19T15:20:55+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/acrylic-figure-megahouse-jujutsu-kaisen-chara-catcher-anime-5th-anniversary-9-cm",
 "nome": "Acrylic Figure MegaHouse: Jujutsu Kaisen - Chara Catcher - Anime 5th Anniversary (9 cm)",
 "preco": 9.9,
@@ -152,7 +187,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-11T10:37:30+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-reborns-gundam",
@@ -170,7 +205,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-11T10:37:30+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/mini-figura-megahouse-the-apothecary-diaries-mega-cat-project-cats-in-the-palace-3-cm",
@@ -336,7 +371,7 @@
 "stock": "InStock",
 "franquia": "one-piece",
 "data": "2026-12-03T19:45:12+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/sakami-merchandise-playing-cards-chainsaw-man-54-card",
@@ -351,7 +386,7 @@
 "stock": "InStock",
 "franquia": "chainsaw-man",
 "data": "2026-12-03T19:45:12+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/sakami-merchandise-playing-cards-dandadan-52-card",
@@ -1151,7 +1186,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-gundam-fenice-rinascita",
@@ -1168,7 +1203,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-kamiki-burning-gundam",
@@ -1186,7 +1221,7 @@
 "stock": "OutOfStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-lightning-z-gundam",
@@ -1204,7 +1239,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-qubeley-papillon",
@@ -1826,7 +1861,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-bocata-s-gelgoog-gq",
@@ -1844,7 +1879,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-challia-s-rick-dom-gq",
@@ -1862,7 +1897,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-exia",
@@ -1880,7 +1915,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gaia-s-ortega-s-rick-dom-gq",
@@ -1898,7 +1933,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gfred",
@@ -1916,7 +1951,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gouf-ignited-heine-westenfluss-custom",
@@ -1934,7 +1969,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gquuuuuux-endymion-unit-awakened",
@@ -1952,7 +1987,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-deathscythe-hell",
@@ -2546,7 +2581,7 @@
 "stock": "InStock",
 "franquia": "jojo",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/mini-figura-re-ment-jojo-s-bizarre-adventure-stardust-crusaders-stand-on-desk-destiny-part-3-6-cm",
@@ -2562,7 +2597,7 @@
 "stock": "InStock",
 "franquia": "jojo",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-19T08:09:59+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/mini-figura-stasto-chainsaw-man-gashapon-capsule-onemutan-5-cm",
@@ -5544,7 +5579,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-naruto-shippuden-vibration-stars-special-ver-naruto-shippuden-uzumaki-naruto-21-cm",
@@ -5562,7 +5597,7 @@
 "stock": "InStock",
 "franquia": "naruto",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-19T07:44:08+00:00"
+"lido": "2026-12-19T15:20:55+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-one-piece-battle-record-collection-boa-hancock-17-cm",
