@@ -562,10 +562,10 @@ def gerar(saida, cal):
              + (f'<section class="sec"><h2>Escolhe por série</h2><div class="tiles">{series_t}</div></section>\n' if series_t else "")
              + (f'<section class="sec"><h2>Figuras e outros produtos de Gundam</h2>{grelha(recentes(figuras, 8))}</section>\n' if figuras else "")
              + f'{pedido}\n<section class="box faq"><h2>Perguntas frequentes sobre Gundam em Évora</h2>{P.faq(FAQ_GUNPLA + FAQ_CARTAS[:1] + FAQ_ASSEMBLE[:1])}</section>\n{novos}')
-    pagina("", "Gundam em Évora | Gunpla, Gundam Card Game e Gundam Assemble na Weatherlight",
-           f"O universo Gundam em Évora: {len(gunpla)} Gunpla em stock (EG, HG, RG, MG), Gundam Card Game e Gundam Assemble com eventos semanais, "
+    pagina("", "Gundam na Weatherlight em Évora | Gunpla, Gundam Card Game e Gundam Assemble",
+           f"O universo Gundam na Weatherlight, em Évora: {len(gunpla)} Gunpla em stock (EG, HG, RG, MG), Gundam Card Game e Gundam Assemble com eventos semanais, "
            "ferramentas e figuras, na Weatherlight, loja de hobby no Alentejo.",
-           cab_home, corpo, [colecao_ld("Gundam em Évora — Weatherlight", BASE + "/", recentes(gunpla), ld_loja),
+           cab_home, corpo, [colecao_ld("Gundam na Weatherlight em Évora", BASE + "/", recentes(gunpla), ld_loja),
                              lambda u: faq_ld(u, FAQ_GUNPLA + FAQ_CARTAS[:1] + FAQ_ASSEMBLE[:1])] + eventos_ld(ev, ld_loja))
 
     # ---- Gunpla (todos) ----
