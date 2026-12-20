@@ -186,7 +186,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-11T10:37:30+00:00",
-"lido": "2026-12-20T11:52:40+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-throne-eins",
@@ -371,7 +371,7 @@
 "stock": "InStock",
 "franquia": "jujutsu-kaisen",
 "data": "2026-12-03T19:45:12+00:00",
-"lido": "2026-12-20T11:52:40+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/sakami-merchandise-japanese-wind-chime-edo-furin-one-piece-gomu-gomu-no-mi-and-luffy-gear-5",
@@ -1008,7 +1008,7 @@
 "stock": "InStock",
 "franquia": "pokemon",
 "data": "2026-12-03T19:20:06+00:00",
-"lido": "2026-12-20T11:52:40+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-figure-pokemon-lucario-30-cm",
@@ -1020,10 +1020,10 @@
 ],
 "marca": "Jazwares",
 "gtin": "191726830764",
-"stock": "InStock",
+"stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T19:20:06+00:00",
-"lido": "2026-12-20T11:52:40+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-figure-pokemon-mew-20-cm",
@@ -1039,7 +1039,7 @@
 "stock": "InStock",
 "franquia": "pokemon",
 "data": "2026-12-03T19:20:06+00:00",
-"lido": "2026-12-20T11:52:40+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-figure-pokemon-mudkip-20-cm",
@@ -1056,7 +1056,7 @@
 "stock": "OutOfStock",
 "franquia": "pokemon",
 "data": "2026-12-03T19:20:06+00:00",
-"lido": "2026-12-20T11:52:40+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-figure-pokemon-pikachu-20-cm",
@@ -1071,7 +1071,7 @@
 "stock": "InStock",
 "franquia": "pokemon",
 "data": "2026-12-03T19:20:06+00:00",
-"lido": "2026-12-20T11:52:40+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-figure-pokemon-piplup-20-cm",
@@ -1087,7 +1087,7 @@
 "stock": "InStock",
 "franquia": "pokemon",
 "data": "2026-12-03T19:20:06+00:00",
-"lido": "2026-12-20T11:52:40+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/plush-figure-pokemon-umbreon-20-cm",
@@ -1648,7 +1648,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hguc-1-144-rx-178-gundam-mk-titans",
@@ -1666,7 +1666,7 @@
 "stock": "OutOfStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hguc-1-144-rx-78-2-gundam",
@@ -1684,7 +1684,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hguc-1-144-rx-79-g-gundam-ground-type",
@@ -5138,7 +5138,7 @@
 "stock": "OutOfStock",
 "franquia": "demon-slayer",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-demon-slayer-xross-link-nezuko-kamado-20-cm",
@@ -5156,7 +5156,7 @@
 "stock": "InStock",
 "franquia": "demon-slayer",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-fern-flower-garden-18-cm",
@@ -5173,7 +5173,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-fern-ordinary-offensive-magic-zoltraak-18-cm",
@@ -5191,7 +5191,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-frieren-19-cm",
@@ -5209,7 +5209,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-luminasta-ubel-spell-that-slashes-almost-anything-ver-27-cm",
@@ -5227,7 +5227,7 @@
 "stock": "OutOfStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-yumemirize-fern-nap-12-cm",
@@ -5245,7 +5245,7 @@
 "stock": "InStock",
 "franquia": "frieren",
 "data": "2026-12-03T16:52:15+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-sega-frieren-beyond-journey-s-end-yumemirize-frieren-nap-21-cm",
@@ -5420,7 +5420,7 @@
 "stock": "InStock",
 "franquia": "dandadan",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-demon-slayer-vibration-stars-nezuko-kamado-12-cm",
@@ -5438,7 +5438,7 @@
 "stock": "InStock",
 "franquia": "demon-slayer",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-20T11:28:04+00:00"
+"lido": "2026-12-20T18:57:29+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-gundam-x-hatsune-miku-evolve-45th-anniversary-gundam-collaboration-21-cm",
