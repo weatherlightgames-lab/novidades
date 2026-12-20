@@ -564,7 +564,7 @@ def gerar(saida, cal):
              + f'{pedido}\n<section class="box faq"><h2>Perguntas frequentes sobre Gundam em Évora</h2>{P.faq(FAQ_GUNPLA + FAQ_CARTAS[:1] + FAQ_ASSEMBLE[:1])}</section>\n{novos}')
     pagina("", "Gundam na Weatherlight em Évora | Gunpla, Gundam Card Game e Gundam Assemble",
            f"O universo Gundam na Weatherlight, em Évora: {len(gunpla)} Gunpla em stock (EG, HG, RG, MG), Gundam Card Game e Gundam Assemble com eventos semanais, "
-           "ferramentas e figuras, na Weatherlight, loja de hobby no Alentejo.",
+           "ferramentas e figuras, numa loja de hobby no Alentejo.",
            cab_home, corpo, [colecao_ld("Gundam na Weatherlight em Évora", BASE + "/", recentes(gunpla), ld_loja),
                              lambda u: faq_ld(u, FAQ_GUNPLA + FAQ_CARTAS[:1] + FAQ_ASSEMBLE[:1])] + eventos_ld(ev, ld_loja))
 
