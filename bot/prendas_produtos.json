@@ -2734,7 +2734,7 @@
 "gtin": "4251715413623",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-20T10:08:25+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-18-pocket-green",
@@ -2751,7 +2751,7 @@
 "gtin": "4251715404317",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-20T10:08:25+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-18-pocket-purple",
@@ -2768,7 +2768,7 @@
 "gtin": "4251715404379",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-20T10:08:25+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-18-pocket-red",
@@ -2785,7 +2785,7 @@
 "gtin": "4251715404294",
 "stock": "OutOfStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-20T10:08:25+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-18-pocket-yellow",
@@ -3404,9 +3404,9 @@
 ],
 "marca": "Dragon Shield",
 "gtin": "5706569110284",
-"stock": "InStock",
+"stock": "OutOfStock",
 "data": "2026-12-08T13:26:30+00:00",
-"lido": "2026-12-20T10:08:25+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-sleeves-silver-100",
@@ -3422,7 +3422,7 @@
 "gtin": "5706569110086",
 "stock": "InStock",
 "data": "2026-12-08T13:26:30+00:00",
-"lido": "2026-12-20T10:08:25+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-sleeves-white-100",
@@ -3847,7 +3847,7 @@
 "gtin": "5706569380106",
 "stock": "InStock",
 "data": "2026-12-08T12:59:03+00:00",
-"lido": "2026-12-20T09:43:47+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-perfect-fit-sealable-sleeves-clear-100-sleeves",
@@ -3863,7 +3863,7 @@
 "gtin": "5706569132019",
 "stock": "InStock",
 "data": "2026-12-08T12:59:03+00:00",
-"lido": "2026-12-20T09:43:47+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-perfect-fit-sealable-sleeves-smoke-100-sleeves",
@@ -3879,7 +3879,7 @@
 "gtin": "5706569132231",
 "stock": "InStock",
 "data": "2026-12-08T12:59:03+00:00",
-"lido": "2026-12-20T09:43:47+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-perfect-fit-sideloading-sleeves-clear-clear-100-sleeves",
@@ -3894,7 +3894,7 @@
 "gtin": "5706569131012",
 "stock": "InStock",
 "data": "2026-12-08T12:59:03+00:00",
-"lido": "2026-12-20T09:43:47+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-perfect-fit-sideloading-sleeves-clear-smoke-100-sleeves",
@@ -3909,7 +3909,7 @@
 "gtin": "5706569131234",
 "stock": "InStock",
 "data": "2026-12-08T12:59:03+00:00",
-"lido": "2026-12-20T10:08:25+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-perfect-fit-sleeves-clear-100-sleeves",
@@ -4255,7 +4255,7 @@
 "gtin": "5706569110505",
 "stock": "InStock",
 "data": "2026-12-08T12:46:27+00:00",
-"lido": "2026-12-20T09:43:47+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-matte-sleeves-blue-100-sleeves",
@@ -4271,7 +4271,7 @@
 "gtin": "5706569110031",
 "stock": "InStock",
 "data": "2026-12-08T12:46:27+00:00",
-"lido": "2026-12-20T09:43:47+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-matte-sleeves-forest-green-100-sleeves",
@@ -4287,7 +4287,7 @@
 "gtin": "5706569110567",
 "stock": "OutOfStock",
 "data": "2026-12-08T12:46:27+00:00",
-"lido": "2026-12-20T09:43:47+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-matte-sleeves-midnight-blue-100-sleeves",
@@ -12765,7 +12765,7 @@
 "gtin": "5706569121273",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-20T09:43:47+00:00"
+"lido": "2026-12-21T13:55:47+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-brushed-art-sleeves-the-dragowlis-100-sleeves",
