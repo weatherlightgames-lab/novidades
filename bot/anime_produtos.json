@@ -482,7 +482,7 @@
 "stock": "OutOfStock",
 "franquia": "hatsune-miku",
 "data": "2026-12-03T19:45:12+00:00",
-"lido": "2026-12-22T18:48:17+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/sakami-merchandise-playing-cards-jojo-s-bizarre-adventure-part-5-golden-wind-52-card",
@@ -497,7 +497,7 @@
 "stock": "InStock",
 "franquia": "jojo",
 "data": "2026-12-03T19:45:12+00:00",
-"lido": "2026-12-22T18:48:17+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/sakami-merchandise-playing-cards-spy-x-family-54-card",
@@ -1234,7 +1234,7 @@
 "stock": "OutOfStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-gundam-amazing-exia",
@@ -1252,7 +1252,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-gundam-fenice-rinascita",
@@ -1269,7 +1269,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-kamiki-burning-gundam",
@@ -1287,7 +1287,7 @@
 "stock": "OutOfStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-22T18:48:17+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-lightning-z-gundam",
@@ -1305,7 +1305,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-22T18:48:17+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-qubeley-papillon",
@@ -1323,7 +1323,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:56:19+00:00",
-"lido": "2026-12-22T18:48:17+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hgbf-1-144-transient-gundam",
@@ -2377,7 +2377,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-mighty-strike-freedom-gundam",
@@ -2395,7 +2395,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-ms-06s-zaku-ii",
@@ -2413,7 +2413,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:28:21+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-murasame-kai",
@@ -3232,7 +3232,7 @@
 "stock": "OutOfStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-aerial-rebuild",
@@ -3250,7 +3250,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-astaroth",
@@ -3265,10 +3265,10 @@
 ],
 "marca": "Bandai Spirits",
 "gtin": "4573102591555",
-"stock": "InStock",
+"stock": "OutOfStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-barbatos",
@@ -3286,7 +3286,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-barbatos-lupus",
@@ -3303,7 +3303,7 @@
 "stock": "InStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-beguir-beu",
@@ -3321,7 +3321,7 @@
 "stock": "OutOfStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/model-kit-hg-1-144-gundam-calibarn",
@@ -3339,7 +3339,7 @@
 "stock": "OutOfStock",
 "franquia": "gundam",
 "data": "2026-12-03T18:01:56+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/funko-pop-one-piece-sabo",
@@ -5958,7 +5958,7 @@
 "stock": "InStock",
 "franquia": "slime",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-that-time-i-got-reincarnated-as-a-slime-shion-maid-ver-18-cm",
@@ -5975,7 +5975,7 @@
 "stock": "InStock",
 "franquia": "slime",
 "data": "2026-12-03T16:22:37+00:00",
-"lido": "2026-12-22T18:22:26+00:00"
+"lido": "2026-12-23T01:47:32+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/figura-banpresto-the-apothecary-diaries-maomao-moon-fairy-22-cm",
