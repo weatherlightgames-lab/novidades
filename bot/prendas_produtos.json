@@ -1,5 +1,34 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/digimon-card-game-digimon-generation-ad-01-advanced-booster-box-en",
+"nome": "Digimon Card Game: Digimon Generation (AD-01) - Advanced Booster Box - EN",
+"preco": 79.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6b8c836-112737-01_digimon-card-game-digimon-generation-ad-01-advanced-booster-box-display_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6b8c836-112737-01_digimon-card-game-digimon-generation-ad-01-advanced-booster-box-display_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9b7c8d8-112732-01_digimon-card-game-digimon-generation-ad-01-advanced-booster-box-display_b.jpg"
+],
+"marca": "Digimon Card Game",
+"gtin": "810199500270",
+"stock": "InStock",
+"data": "2026-12-23T19:29:16+00:00",
+"lido": "2026-12-23T19:29:16+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/digimon-card-game-digimon-generation-ad-01-advanced-booster-en",
+"nome": "Digimon Card Game: Digimon Generation (AD-01) - Advanced Booster - EN",
+"preco": 6.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/0d8fe98-112756-02_digimon-card-game-digimon-generation-ad-01-advanced-booster.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/0d8fe98-112756-02_digimon-card-game-digimon-generation-ad-01-advanced-booster.jpg"
+],
+"marca": "Digimon Card Game",
+"gtin": "810199500263",
+"stock": "InStock",
+"data": "2026-12-23T19:29:16+00:00",
+"lido": "2026-12-23T19:29:16+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-pouch-the-hobbit-erebor",
 "nome": "Q-workshop - Dice Pouch - The Hobbit: Erebor",
 "preco": 13.9,
@@ -374,7 +403,7 @@
 "gtin": "074427852993",
 "stock": "InStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-22T19:49:27+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-deck-box-solid-white",
@@ -388,7 +417,7 @@
 "gtin": "074427825911",
 "stock": "OutOfStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-22T19:49:27+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-oversize-toploader-6-x-9-clear-un",
@@ -402,7 +431,7 @@
 "gtin": "074427811853",
 "stock": "InStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-22T19:49:27+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-standard-sleeves-pro-matte-non-glare-black-50-sleeves",
@@ -416,7 +445,7 @@
 "gtin": "074427827281",
 "stock": "InStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-22T19:49:27+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-standard-sleeves-pro-matte-non-glare-blue-50-sleeves",
@@ -846,7 +875,7 @@
 "gtin": "4056133028271",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-22T19:49:27+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-katana-sleeves-transparent-100-sleeves",
@@ -862,7 +891,7 @@
 "gtin": "4260250073766",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-22T19:49:27+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-katana-sleeves-turquoise-100-sleeves",
@@ -1330,7 +1359,7 @@
 "gtin": "4056133026680",
 "stock": "InStock",
 "data": "2026-12-08T16:18:18+00:00",
-"lido": "2026-12-22T19:49:27+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-katana-sleeves-great-wave-100-sleeves",
@@ -1570,7 +1599,7 @@
 "gtin": "4260250075081",
 "stock": "InStock",
 "data": "2026-12-08T15:50:53+00:00",
-"lido": "2026-12-22T19:23:23+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-deck-case-100-yellow",
@@ -1586,7 +1615,7 @@
 "gtin": "4260250075579",
 "stock": "InStock",
 "data": "2026-12-08T15:50:53+00:00",
-"lido": "2026-12-22T19:23:23+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-deck-case-133-black",
@@ -1602,7 +1631,7 @@
 "gtin": "4056133023481",
 "stock": "InStock",
 "data": "2026-12-08T15:50:53+00:00",
-"lido": "2026-12-22T19:23:23+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-deck-case-133-blue",
@@ -1618,7 +1647,7 @@
 "gtin": "4056133023566",
 "stock": "InStock",
 "data": "2026-12-08T15:50:53+00:00",
-"lido": "2026-12-22T19:23:23+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-deck-case-133-green",
@@ -10812,7 +10841,7 @@
 "gtin": "196214141902",
 "stock": "InStock",
 "data": "2026-12-07T18:26:10+00:00",
-"lido": "2026-12-22T19:23:23+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-2-pack-blister-en",
@@ -10826,7 +10855,7 @@
 "gtin": "196214152281",
 "stock": "OutOfStock",
 "data": "2026-12-07T18:26:10+00:00",
-"lido": "2026-12-22T19:23:23+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-battle-deck-espeon-ex-en",
@@ -10841,7 +10870,7 @@
 "gtin": "196214147270",
 "stock": "InStock",
 "data": "2026-12-07T18:26:10+00:00",
-"lido": "2026-12-22T19:23:23+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-battle-deck-umbreon-ex-en",
@@ -13243,7 +13272,7 @@
 "gtin": "5706569150709",
 "stock": "OutOfStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-22T19:23:23+00:00"
+"lido": "2026-12-23T19:29:16+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-truth-100-sleeves",
