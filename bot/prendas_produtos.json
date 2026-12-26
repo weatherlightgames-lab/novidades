@@ -44,7 +44,7 @@
 "gtin": "810199500270",
 "stock": "InStock",
 "data": "2026-12-23T19:29:16+00:00",
-"lido": "2026-12-25T19:19:03+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-digimon-generation-ad-01-advanced-booster-en",
@@ -58,7 +58,7 @@
 "gtin": "810199500263",
 "stock": "InStock",
 "data": "2026-12-23T19:29:16+00:00",
-"lido": "2026-12-25T19:19:03+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-pouch-the-hobbit-erebor",
@@ -435,7 +435,7 @@
 "gtin": "074427852993",
 "stock": "InStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-25T19:19:03+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-deck-box-solid-white",
@@ -449,7 +449,7 @@
 "gtin": "074427825911",
 "stock": "OutOfStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-25T19:19:03+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-oversize-toploader-6-x-9-clear-un",
@@ -463,7 +463,7 @@
 "gtin": "074427811853",
 "stock": "InStock",
 "data": "2026-12-08T17:14:28+00:00",
-"lido": "2026-12-25T19:19:03+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-standard-sleeves-pro-matte-non-glare-black-50-sleeves",
@@ -1343,7 +1343,7 @@
 "gtin": "4056133028240",
 "stock": "InStock",
 "data": "2026-12-08T16:18:18+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-katana-sleeves-black-100-sleeves",
@@ -1615,7 +1615,7 @@
 "gtin": "4260250075609",
 "stock": "InStock",
 "data": "2026-12-08T15:50:53+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-deck-case-100-white",
@@ -2389,7 +2389,7 @@
 "gtin": "4251715403518",
 "stock": "OutOfStock",
 "data": "2026-12-08T14:55:07+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-zip-up-album-18-pocket-green",
@@ -2406,7 +2406,7 @@
 "gtin": "4251715403570",
 "stock": "OutOfStock",
 "data": "2026-12-08T14:55:07+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-zip-up-album-18-pocket-pink",
@@ -2422,7 +2422,7 @@
 "gtin": "4251715416242",
 "stock": "InStock",
 "data": "2026-12-08T14:55:07+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-prime-album-18-pocket-blue",
@@ -2725,7 +2725,7 @@
 "gtin": "4251715415870",
 "stock": "InStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-sidekick-pro-100-xl-green",
@@ -2743,7 +2743,7 @@
 "gtin": "4251715415894",
 "stock": "InStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-sidekick-pro-100-xl-red",
@@ -2761,7 +2761,7 @@
 "gtin": "4251715415887",
 "stock": "InStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-sidekick-pro-100-xl-teal-pink",
@@ -2777,9 +2777,9 @@
 ],
 "marca": "Gamegenic",
 "gtin": "4251715418475",
-"stock": "InStock",
+"stock": "OutOfStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-bastion-100-xl-yellow",
@@ -13161,7 +13161,7 @@
 "gtin": "5706569150754",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-25T18:49:07+00:00"
+"lido": "2026-12-26T19:46:10+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-orchid-100",
