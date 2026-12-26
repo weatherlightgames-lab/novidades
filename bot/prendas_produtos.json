@@ -1,5 +1,37 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-tech-sticker-collection-alolan-exeggutor-en",
+"nome": "Pokémon TCG: 30th Celebration - Tech Sticker Collection - Alolan Exeggutor - EN",
+"preco": 29.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/953db51-102838-17_pokemon-tcg-30th-celebration-tech-sticker-collection-exeggutor_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/953db51-102838-17_pokemon-tcg-30th-celebration-tech-sticker-collection-exeggutor_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3e70880-102834-17_pokemon-tcg-30th-celebration-tech-sticker-collection-exeggutor_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/02a5a05-102830-17_pokemon-tcg-30th-celebration-tech-sticker-collection-exeggutor_c.jpg"
+],
+"marca": "Pokémon TCG",
+"gtin": null,
+"stock": "InStock",
+"data": "2026-12-26T10:51:28+00:00",
+"lido": "2026-12-26T10:51:28+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-tech-sticker-collection-lucario-en",
+"nome": "Pokémon TCG: 30th Celebration - Tech Sticker Collection - Lucario - EN",
+"preco": 29.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/88ca631-103008-16_pokemon-tcg-30th-celebration-tech-sticker-collection-lucario_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/88ca631-103008-16_pokemon-tcg-30th-celebration-tech-sticker-collection-lucario_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/255e6d7-103003-16_pokemon-tcg-30th-celebration-tech-sticker-collection-lucario_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/04bd03e-102959-16_pokemon-tcg-30th-celebration-tech-sticker-collection-lucario_c.jpg"
+],
+"marca": "Pokémon TCG",
+"gtin": null,
+"stock": "InStock",
+"data": "2026-12-26T10:51:28+00:00",
+"lido": "2026-12-26T10:51:28+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-digimon-generation-ad-01-advanced-booster-box-en",
 "nome": "Digimon Card Game: Digimon Generation (AD-01) - Advanced Booster Box - EN",
 "preco": 79.9,
@@ -4362,7 +4394,7 @@
 "gtin": "810199502663",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-25T10:29:11+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-starter-deck-wings-of-advance-st02",
@@ -4376,7 +4408,7 @@
 "gtin": "810158833166",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-25T10:29:11+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-steel-requiem-gd03-booster-box-en",
@@ -4391,7 +4423,7 @@
 "gtin": "810158837157",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-25T10:29:11+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-steel-requiem-gd03-booster-en",
@@ -4405,7 +4437,7 @@
 "gtin": "810158837140",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-25T10:29:11+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-ultimate-deck-destiny-ignition-st09-en",
@@ -4782,7 +4814,7 @@
 "gtin": "810199502755",
 "stock": "InStock",
 "data": "2026-12-08T11:49:21+00:00",
-"lido": "2026-12-25T10:29:11+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-stardust-trails-gd06-booster-en",
@@ -5078,7 +5110,7 @@
 "gtin": "4012927194980",
 "stock": "InStock",
 "data": "2026-12-08T11:16:53+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-supreme-darkness-booster",
@@ -5460,7 +5492,7 @@
 "gtin": "4012927199343",
 "stock": "InStock",
 "data": "2026-12-08T10:47:42+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/yu-gi-oh-tcg-chaos-origins-booster-en",
@@ -6133,7 +6165,7 @@
 "gtin": "5907699496471",
 "stock": "OutOfStock",
 "data": "2026-12-08T09:50:21+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-set-dogs-luna-7pcs",
@@ -6150,7 +6182,7 @@
 "gtin": "5907699496815",
 "stock": "InStock",
 "data": "2026-12-08T09:50:21+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-set-dragons-nephrite-7pcs",
@@ -6167,7 +6199,7 @@
 "gtin": "5907699493999",
 "stock": "InStock",
 "data": "2026-12-08T09:50:21+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-set-dragons-quartz-7pcs",
@@ -6184,7 +6216,7 @@
 "gtin": "5907699496624",
 "stock": "OutOfStock",
 "data": "2026-12-08T09:50:21+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-set-dwarven-jewels-7pcs",
@@ -6668,7 +6700,7 @@
 "gtin": "5907699498703",
 "stock": "InStock",
 "data": "2026-12-08T09:21:13+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-set-capybara-sleepie-7pcs",
@@ -6685,7 +6717,7 @@
 "gtin": "5907699498710",
 "stock": "InStock",
 "data": "2026-12-08T09:21:13+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-set-cats-mittens-7pcs",
@@ -6702,7 +6734,7 @@
 "gtin": "5907699499175",
 "stock": "InStock",
 "data": "2026-12-08T09:21:13+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-dice-set-cats-muffin-7pcs",
@@ -12249,7 +12281,7 @@
 "gtin": "810199503509",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-25T10:02:32+00:00"
+"lido": "2026-12-26T10:51:28+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-starter-deck-digimon-alysion-yukinamon-st-26-en",

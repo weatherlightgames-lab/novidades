@@ -1,5 +1,35 @@
 [
  {
+  "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-tech-sticker-collection-alolan-exeggutor-en",
+  "nome": "Pokémon TCG: 30th Celebration - Tech Sticker Collection - Alolan Exeggutor - EN",
+  "preco": 29.9,
+  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/953db51-102838-17_pokemon-tcg-30th-celebration-tech-sticker-collection-exeggutor_a.jpg",
+  "imagens": [
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/953db51-102838-17_pokemon-tcg-30th-celebration-tech-sticker-collection-exeggutor_a.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/3e70880-102834-17_pokemon-tcg-30th-celebration-tech-sticker-collection-exeggutor_b.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/02a5a05-102830-17_pokemon-tcg-30th-celebration-tech-sticker-collection-exeggutor_c.jpg"
+  ],
+  "marca": "Pokémon TCG",
+  "gtin": null,
+  "tipo": "TCG",
+  "data": "2026-12-26T10:55+00:00"
+ },
+ {
+  "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-tech-sticker-collection-lucario-en",
+  "nome": "Pokémon TCG: 30th Celebration - Tech Sticker Collection - Lucario - EN",
+  "preco": 29.9,
+  "imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/88ca631-103008-16_pokemon-tcg-30th-celebration-tech-sticker-collection-lucario_a.jpg",
+  "imagens": [
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/88ca631-103008-16_pokemon-tcg-30th-celebration-tech-sticker-collection-lucario_a.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/255e6d7-103003-16_pokemon-tcg-30th-celebration-tech-sticker-collection-lucario_b.jpg",
+   "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/04bd03e-102959-16_pokemon-tcg-30th-celebration-tech-sticker-collection-lucario_c.jpg"
+  ],
+  "marca": "Pokémon TCG",
+  "gtin": null,
+  "tipo": "TCG",
+  "data": "2026-12-26T10:55+00:00"
+ },
+ {
   "url": "https://www.weatherlightgames.pt/product/digimon-card-game-digimon-generation-ad-01-advanced-booster-box-en",
   "nome": "Digimon Card Game: Digimon Generation (AD-01) - Advanced Booster Box - EN",
   "preco": 79.9,
