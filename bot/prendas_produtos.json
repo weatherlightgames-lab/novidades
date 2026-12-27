@@ -75,7 +75,7 @@
 "gtin": "5907699499069",
 "stock": "OutOfStock",
 "data": "2026-12-19T20:28:35+00:00",
-"lido": "2026-12-26T00:18:10+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-modern-dice-set-cats-waffle-7pcs-2",
@@ -89,9 +89,9 @@
 ],
 "marca": "Q-Workshop",
 "gtin": "5907699496693",
-"stock": "InStock",
+"stock": "OutOfStock",
 "data": "2026-12-19T20:28:35+00:00",
-"lido": "2026-12-26T00:18:10+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/paladin-sleeves-kai-premium-square-70-70-mm-55-sleeves",
@@ -105,7 +105,7 @@
 "gtin": "5904087090181",
 "stock": "InStock",
 "data": "2026-12-19T20:28:35+00:00",
-"lido": "2026-12-26T00:18:10+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/riftbound-league-of-legends-tcg-radiance-collector-s-binder",
@@ -182,7 +182,7 @@
 "gtin": "810155278410",
 "stock": "InStock",
 "data": "2026-12-17T20:21:04+00:00",
-"lido": "2026-12-26T00:18:10+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-playmat-tube-pink",
@@ -8841,7 +8841,7 @@
 "gtin": "074427382889",
 "stock": "InStock",
 "data": "2026-12-08T05:49:38+00:00",
-"lido": "2026-12-26T00:18:10+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/up-playmat-magic-the-gathering-murders-at-karlov-manor-kaya-spirits-justice",
@@ -9791,7 +9791,7 @@
 "gtin": "195166301846",
 "stock": "OutOfStock",
 "data": "2026-12-08T04:25:54+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/magic-the-gathering-star-trek-commander-deck-federation-fleet-en",
@@ -10127,7 +10127,7 @@
 "gtin": "195166362014",
 "stock": "OutOfStock",
 "data": "2026-12-08T03:56:50+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/magic-the-gathering-foundations-commander-deck-tramplesaurus-rex-en",
@@ -10692,7 +10692,7 @@
 "gtin": "196214137127",
 "stock": "OutOfStock",
 "data": "2026-12-07T21:51:53+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-mega-evolution-pitch-black-booster-box-en",
@@ -10706,7 +10706,7 @@
 "gtin": "196214142893",
 "stock": "InStock",
 "data": "2026-12-07T21:51:53+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-mega-evolution-pitch-black-booster-en",
@@ -10720,7 +10720,7 @@
 "gtin": "196214142886",
 "stock": "InStock",
 "data": "2026-12-07T21:51:53+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-mega-forces-tin-mega-darkrai-ex-en",
@@ -10735,7 +10735,7 @@
 "gtin": null,
 "stock": "InStock",
 "data": "2026-12-07T21:51:53+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-mega-forces-tin-mega-dragonite-ex-en",
@@ -10750,7 +10750,7 @@
 "gtin": null,
 "stock": "InStock",
 "data": "2026-12-07T21:51:53+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-mega-forces-tin-mega-zeraora-ex-en",
@@ -10765,7 +10765,7 @@
 "gtin": null,
 "stock": "InStock",
 "data": "2026-12-07T21:51:53+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-mega-lucario-ex-league-battle-deck-en",
@@ -10780,7 +10780,7 @@
 "gtin": "196214135079",
 "stock": "InStock",
 "data": "2026-12-07T21:51:53+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-team-rocket-s-mewtwo-ex-league-battle-deck",
@@ -11150,7 +11150,7 @@
 "gtin": "810073844636",
 "stock": "OutOfStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-25T23:53:51+00:00"
+"lido": "2026-12-27T00:34:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/bells-hells-dice-set-dorian-storm-7pcs",
