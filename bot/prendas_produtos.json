@@ -1,5 +1,50 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/up-holofoil-playmat-magic-the-gathering-final-fantasy-chocobo-parade",
+"nome": "UP - Holofoil Playmat - Magic: The Gathering - Final Fantasy \"Chocobo Parade\"",
+"preco": 29.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/50b8046-151612-300_up-holofoil-playmat-magic-the-gathering-final-fantasy-22chocobo-parade22.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/50b8046-151612-300_up-holofoil-playmat-magic-the-gathering-final-fantasy-22chocobo-parade22.jpg"
+],
+"marca": "Ultra PRO",
+"gtin": null,
+"stock": "InStock",
+"data": "2026-12-29T17:01:38+00:00",
+"lido": "2026-12-29T17:01:38+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/fanroll-dragon-storm-velvet-compartment-dice-bag-green-dragon-scales",
+"nome": "FanRoll - Dragon Storm - Velvet Compartment Dice Bag - Green Dragon Scales",
+"preco": 19.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7adab20-135412-26_fanroll-dragon-storm-velvet-compartment-dice-bag-green-dragon-scales_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/7adab20-135412-26_fanroll-dragon-storm-velvet-compartment-dice-bag-green-dragon-scales_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/6c4a4e9-135416-26_fanroll-dragon-storm-velvet-compartment-dice-bag-green-dragon-scales_b.jpg"
+],
+"marca": "FanRoll",
+"gtin": "687700234326",
+"stock": "InStock",
+"data": "2026-12-29T17:01:38+00:00",
+"lido": "2026-12-29T17:01:38+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/fanroll-resin-dice-set-eternal-purple-blue-7pcs",
+"nome": "FanRoll - Resin Dice Set - Eternal Purple/Blue (7pcs)",
+"preco": 16.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8d12192-150741-25_fanroll-resin-dice-set-eternal-purpleblue-7pcs_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8d12192-150741-25_fanroll-resin-dice-set-eternal-purpleblue-7pcs_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/a0eb226-150745-25_fanroll-resin-dice-set-eternal-purpleblue-7pcs_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bf7b2ba-150748-25_fanroll-resin-dice-set-eternal-purpleblue-7pcs_c.jpg"
+],
+"marca": "FanRoll",
+"gtin": "687700231554",
+"stock": "InStock",
+"data": "2026-12-29T17:01:38+00:00",
+"lido": "2026-12-29T17:01:38+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-tech-sticker-collection-alolan-exeggutor-en",
 "nome": "Pokémon TCG: 30th Celebration - Tech Sticker Collection - Alolan Exeggutor - EN",
 "preco": 29.9,
@@ -1856,7 +1901,7 @@
 "gtin": "4251715416228",
 "stock": "InStock",
 "data": "2026-12-08T15:22:42+00:00",
-"lido": "2026-12-28T16:29:17+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-zip-up-album-18-pocket-yellow",
@@ -1873,7 +1918,7 @@
 "gtin": "4251715416235",
 "stock": "OutOfStock",
 "data": "2026-12-08T15:22:42+00:00",
-"lido": "2026-12-28T16:29:17+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-zip-up-album-8-pocket-black",
@@ -2216,7 +2261,7 @@
 "gtin": "4251715402115",
 "stock": "InStock",
 "data": "2026-12-08T14:55:07+00:00",
-"lido": "2026-12-28T16:29:17+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-squire-100-convertible-yellow",
@@ -2507,7 +2552,7 @@
 "gtin": "4251715403693",
 "stock": "InStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-prime-album-8-pocket-black",
@@ -2524,7 +2569,7 @@
 "gtin": "4251715403815",
 "stock": "InStock",
 "data": "2026-12-08T14:24:02+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-prime-album-8-pocket-blue",
@@ -3451,7 +3496,7 @@
 "gtin": "5706569110376",
 "stock": "InStock",
 "data": "2026-12-08T13:26:30+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-sleeves-sapphire-100",
@@ -3846,7 +3891,7 @@
 "gtin": "5706569380120",
 "stock": "InStock",
 "data": "2026-12-08T12:59:03+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-portfolio-card-codex-zipster-regular-blood-red",
@@ -4547,7 +4592,7 @@
 "gtin": "5706569151546",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-japanese-matte-sleeves-black",
@@ -4563,7 +4608,7 @@
 "gtin": "5706569111021",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-japanese-matte-sleeves-blood-red-60-sleeves",
@@ -4579,7 +4624,7 @@
 "gtin": "5706569111502",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-japanese-matte-sleeves-crimson-60-sleeves",
@@ -4595,7 +4640,7 @@
 "gtin": "5706569111212",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-japanese-matte-sleeves-forest-green-60-sleeves",
@@ -12609,7 +12654,7 @@
 "gtin": "4050368982438",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/disney-lorcana-rise-of-the-floodborn-starter-deck-amber-and-sapphire",
@@ -12624,7 +12669,7 @@
 "gtin": "4050368982353",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/disney-lorcana-shimmering-skies-booster",
@@ -12638,7 +12683,7 @@
 "gtin": "4050368983909",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/disney-lorcana-shimmering-skies-deck-box-tiana-celebrating-princess",
@@ -12652,7 +12697,7 @@
 "gtin": "4050368984067",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-28T16:00:24+00:00"
+"lido": "2026-12-29T17:01:38+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/disney-lorcana-the-first-chapter-portfolio-the-queen",
