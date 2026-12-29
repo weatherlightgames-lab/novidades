@@ -1,5 +1,21 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/dragon-shield-matte-dual-art-sleeves-signature-series-the-raid-100-sleeves",
+"nome": "Dragon Shield Matte Dual Art Sleeves - Signature Series - The Raid (100 Sleeves)",
+"preco": 16.9,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f3e7681-192430-106_dragon-shield-matte-dual-art-sleeves-signature-series-the-raid-100-sleeves_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/f3e7681-192430-106_dragon-shield-matte-dual-art-sleeves-signature-series-the-raid-100-sleeves_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/502deea-192434-106_dragon-shield-matte-dual-art-sleeves-signature-series-the-raid-100-sleeves_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c42b4c8-192437-106_dragon-shield-matte-dual-art-sleeves-signature-series-the-raid-100-sleeves_c.jpg"
+],
+"marca": "Dragon Shield",
+"gtin": "5706569121310",
+"stock": "InStock",
+"data": "2026-12-29T20:42:19+00:00",
+"lido": "2026-12-29T20:42:19+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/up-holofoil-playmat-magic-the-gathering-final-fantasy-chocobo-parade",
 "nome": "UP - Holofoil Playmat - Magic: The Gathering - Final Fantasy \"Chocobo Parade\"",
 "preco": 29.9,
@@ -244,7 +260,7 @@
 "gtin": "4251715418321",
 "stock": "InStock",
 "data": "2026-12-11T15:54:22+00:00",
-"lido": "2026-12-28T19:50:22+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-playmat-tube-purple",
@@ -261,7 +277,7 @@
 "gtin": "4251715418307",
 "stock": "InStock",
 "data": "2026-12-11T15:54:22+00:00",
-"lido": "2026-12-28T19:50:22+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-playmat-tube-yellow",
@@ -888,7 +904,7 @@
 "gtin": "4056133011679",
 "stock": "InStock",
 "data": "2026-12-08T16:46:18+00:00",
-"lido": "2026-12-28T19:50:22+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-katana-sleeves-radiant-plum-100-sleeves",
@@ -1340,7 +1356,7 @@
 "gtin": "4260250074961",
 "stock": "InStock",
 "data": "2026-12-08T16:18:18+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-deck-case-80-white",
@@ -1628,7 +1644,7 @@
 "gtin": "4260250075586",
 "stock": "InStock",
 "data": "2026-12-08T15:50:53+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/ultimate-guard-deck-case-100-red",
@@ -2357,7 +2373,7 @@
 "gtin": "4251715416631",
 "stock": "InStock",
 "data": "2026-12-08T14:55:07+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-star-wars-unlimited-deck-pod-blue",
@@ -2372,7 +2388,7 @@
 "gtin": "4251715413784",
 "stock": "InStock",
 "data": "2026-12-08T14:55:07+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-star-wars-unlimited-game-mat-darth-maul",
@@ -3010,7 +3026,7 @@
 "gtin": "4251715404553",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-8-pocket-red",
@@ -3027,7 +3043,7 @@
 "gtin": "4251715404478",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-8-pocket-white",
@@ -3044,7 +3060,7 @@
 "gtin": "4251715404539",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-dungeon-1100-convertible-red",
@@ -3061,7 +3077,7 @@
 "gtin": "4251715412251",
 "stock": "InStock",
 "data": "2026-12-08T13:55:33+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-dungeon-pro",
@@ -13046,7 +13062,7 @@
 "gtin": "5706569150525",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-ember-alaric-revolution-kindler-100-sleeves",
@@ -13062,7 +13078,7 @@
 "gtin": "5706569150549",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-eucalyptus-100",
@@ -13078,7 +13094,7 @@
 "gtin": "5706569150495",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-fury-alaric-crimson-king-100-sleeves",
@@ -13094,7 +13110,7 @@
 "gtin": "5706569150556",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-28T19:22:43+00:00"
+"lido": "2026-12-29T20:42:19+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-glacier",
