@@ -347,7 +347,7 @@
 "gtin": null,
 "stock": "InStock",
 "data": "2026-12-29T17:01:38+00:00",
-"lido": "2026-12-30T18:06:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/fanroll-dragon-storm-velvet-compartment-dice-bag-green-dragon-scales",
@@ -362,7 +362,7 @@
 "gtin": "687700234326",
 "stock": "InStock",
 "data": "2026-12-29T17:01:38+00:00",
-"lido": "2026-12-30T18:06:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/fanroll-resin-dice-set-eternal-purple-blue-7pcs",
@@ -378,7 +378,7 @@
 "gtin": "687700231554",
 "stock": "InStock",
 "data": "2026-12-29T17:01:38+00:00",
-"lido": "2026-12-30T18:06:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-tech-sticker-collection-alolan-exeggutor-en",
@@ -2235,9 +2235,9 @@
 ],
 "marca": "Gamegenic",
 "gtin": "4251715416228",
-"stock": "InStock",
+"stock": "OutOfStock",
 "data": "2026-12-08T15:22:42+00:00",
-"lido": "2026-12-30T18:06:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-zip-up-album-18-pocket-yellow",
@@ -2254,7 +2254,7 @@
 "gtin": "4251715416235",
 "stock": "OutOfStock",
 "data": "2026-12-08T15:22:42+00:00",
-"lido": "2026-12-30T18:06:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-zip-up-album-8-pocket-black",
@@ -2597,7 +2597,7 @@
 "gtin": "4251715402115",
 "stock": "InStock",
 "data": "2026-12-08T14:55:07+00:00",
-"lido": "2026-12-30T18:06:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gamegenic-squire-100-convertible-yellow",
@@ -4585,7 +4585,7 @@
 "gtin": "5706569165383",
 "stock": "InStock",
 "data": "2026-12-08T12:46:27+00:00",
-"lido": "2026-12-30T18:06:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-matte-dual-art-sleeves-legendary-series-wilhelt-the-rotcleaver-100-sleeves",
@@ -5265,7 +5265,7 @@
 "gtin": "810158837447",
 "stock": "InStock",
 "data": "2026-12-08T11:49:21+00:00",
-"lido": "2026-12-30T17:41:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-starter-deck-generation-pulse-st-10-en",
@@ -5279,7 +5279,7 @@
 "gtin": "810199501277",
 "stock": "InStock",
 "data": "2026-12-08T11:49:21+00:00",
-"lido": "2026-12-30T17:41:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-starter-deck-heavy-dominion-st-14-en",
@@ -5293,7 +5293,7 @@
 "gtin": "810199502694",
 "stock": "InStock",
 "data": "2026-12-08T11:49:21+00:00",
-"lido": "2026-12-30T17:41:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-starter-deck-iron-bloom-st-05",
@@ -5307,7 +5307,7 @@
 "gtin": "810158835054",
 "stock": "InStock",
 "data": "2026-12-08T11:49:21+00:00",
-"lido": "2026-12-30T17:41:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-starter-deck-raging-onslaught-st-12-en",
@@ -12876,7 +12876,7 @@
 "gtin": "4050368984975",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-30T17:41:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/disney-lorcana-archazia-s-island-booster-box",
@@ -12891,7 +12891,7 @@
 "gtin": "9501315864345",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-30T17:41:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/disney-lorcana-attack-of-the-vine-illumineer-s-quest-the-great-hunny-rescue-en",
@@ -12905,7 +12905,7 @@
 "gtin": "4050368900616",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-30T17:41:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/disney-lorcana-azurite-sea-booster",
@@ -12919,7 +12919,7 @@
 "gtin": "4050368984227",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-30T17:41:21+00:00"
+"lido": "2026-12-31T18:50:51+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/disney-lorcana-hyperia-city-booster-box-en",
