@@ -1,5 +1,56 @@
 [
 {
+"url": "https://www.weatherlightgames.pt/product/gamegenic-casual-album-18-pocket-black",
+"nome": "Gamegenic - Casual Album 18-Pocket Black",
+"preco": 16,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b524abf-124554-01_album9_black_a.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b524abf-124554-01_album9_black_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/64d3ce0-124558-01_album9_black_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/653d008-124556-01_album9_black_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/b216b1f-124551-01_album9_black_d.jpg"
+],
+"marca": "Gamegenic",
+"gtin": "4251715404270",
+"stock": "InStock",
+"data": "2027-01-01T17:48:33+00:00",
+"lido": "2027-01-01T17:48:33+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/gamegenic-zip-up-album-18-pocket-blue",
+"nome": "Gamegenic - Zip-Up Album 18-Pocket Blue",
+"preco": 25,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8f7e1bf-102829-08_gamegenic-zip-up-album-9-18-pocket_blue_c.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/8f7e1bf-102829-08_gamegenic-zip-up-album-9-18-pocket_blue_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/570f5f0-102837-08_gamegenic-zip-up-album-9-18-pocket_blue_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/4888d4c-102818-08_gamegenic-zip-up-album-9-18-pocket_blue_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/ec6772a-102811-08_gamegenic-zip-up-album-9-18-pocket_blue_d.jpg"
+],
+"marca": "Gamegenic",
+"gtin": "4251715403532",
+"stock": "InStock",
+"data": "2027-01-01T17:48:33+00:00",
+"lido": "2027-01-01T17:48:33+00:00"
+},
+{
+"url": "https://www.weatherlightgames.pt/product/gamegenic-zip-up-album-18-pocket-red",
+"nome": "Gamegenic - Zip-Up Album 18-Pocket Red",
+"preco": 25,
+"imagem": "https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/0cad5e4-103245-07_gamegenic-zip-up-album-9-18-pocket_red_c.jpg",
+"imagens": [
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/0cad5e4-103245-07_gamegenic-zip-up-album-9-18-pocket_red_c.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/bbc463f-103232-07_gamegenic-zip-up-album-9-18-pocket_red_a.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/c80d202-103238-07_gamegenic-zip-up-album-9-18-pocket_red_b.jpg",
+"https://cdn-shopkit.com/usercontent/weatherlightgames/media/images/9c4a164-103226-07_gamegenic-zip-up-album-9-18-pocket_red_d.jpg"
+],
+"marca": "Gamegenic",
+"gtin": "4251715403556",
+"stock": "InStock",
+"data": "2027-01-01T17:48:33+00:00",
+"lido": "2027-01-01T17:48:33+00:00"
+},
+{
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-storm-emeralda-booster-box-jp",
 "nome": "Pokémon TCG: Storm Emeralda - Booster Box - JP",
 "preco": 129.9,
@@ -231,7 +282,7 @@
 "gtin": "6942600405783",
 "stock": "InStock",
 "data": "2026-12-30T16:11:12+00:00",
-"lido": "2026-12-31T16:53:28+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-30th-celebration-booster-cn",
@@ -245,7 +296,7 @@
 "gtin": "6942600405776",
 "stock": "InStock",
 "data": "2026-12-30T16:11:12+00:00",
-"lido": "2026-12-31T16:53:28+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/pokemon-tcg-abyss-eye-booster-box-jp",
@@ -3851,7 +3902,7 @@
 "gtin": "5706569110017",
 "stock": "InStock",
 "data": "2026-12-08T13:26:30+00:00",
-"lido": "2026-12-31T16:53:28+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-standard-sleeves-mint-100",
@@ -4280,7 +4331,7 @@
 "gtin": "5706569393120",
 "stock": "InStock",
 "data": "2026-12-08T12:59:03+00:00",
-"lido": "2026-12-31T16:53:28+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-portfolio-card-codex-360-blood-red",
@@ -4295,7 +4346,7 @@
 "gtin": "5706569393717",
 "stock": "InStock",
 "data": "2026-12-08T12:59:03+00:00",
-"lido": "2026-12-31T16:53:28+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-portfolio-card-codex-360-forest-green",
@@ -4996,7 +5047,7 @@
 "gtin": "5706569150563",
 "stock": "InStock",
 "data": "2026-12-08T12:16:51+00:00",
-"lido": "2026-12-31T16:53:28+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/dragon-shield-dual-matte-sleeves-yellow-and-silver-100-sleeves",
@@ -5368,7 +5419,7 @@
 "gtin": "810158837416",
 "stock": "InStock",
 "data": "2026-12-08T11:49:21+00:00",
-"lido": "2026-12-31T16:53:28+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/gundam-card-game-starter-deck-clan-unity-st-06",
@@ -6426,7 +6477,7 @@
 "gtin": "5907699497102",
 "stock": "InStock",
 "data": "2026-12-08T10:19:22+00:00",
-"lido": "2026-12-31T16:26:09+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-modern-dice-set-dragons-obsidian-7pcs",
@@ -6443,7 +6494,7 @@
 "gtin": "5907699496280",
 "stock": "OutOfStock",
 "data": "2026-12-08T10:19:22+00:00",
-"lido": "2026-12-31T16:26:09+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-modern-dice-set-dragons-ruby-7pcs",
@@ -6460,7 +6511,7 @@
 "gtin": "5907699496297",
 "stock": "InStock",
 "data": "2026-12-08T10:19:22+00:00",
-"lido": "2026-12-31T16:26:09+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-modern-dice-set-steampunk-clockwork-nautical-apparatus-7pcs",
@@ -6477,7 +6528,7 @@
 "gtin": "5907699496334",
 "stock": "InStock",
 "data": "2026-12-08T10:19:22+00:00",
-"lido": "2026-12-31T16:26:09+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/q-workshop-modern-dice-set-viking-mjolnir-7pcs",
@@ -12863,7 +12914,7 @@
 "gtin": "810158830769",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-31T16:26:09+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-susanoomon-official-sleeves-60-sleeves",
@@ -12877,7 +12928,7 @@
 "gtin": "4549660823209",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-31T16:26:09+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-time-stranger-bt-24-booster-box-en",
@@ -12892,7 +12943,7 @@
 "gtin": "810158835429",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-31T16:26:09+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-time-stranger-bt-24-booster-en",
@@ -12906,7 +12957,7 @@
 "gtin": "810158835412",
 "stock": "InStock",
 "data": "2026-12-07T17:28:47+00:00",
-"lido": "2026-12-31T16:26:09+00:00"
+"lido": "2027-01-01T17:48:33+00:00"
 },
 {
 "url": "https://www.weatherlightgames.pt/product/digimon-card-game-timeless-bonds-bt-26-booster-box-en",
